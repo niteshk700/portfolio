@@ -4,6 +4,7 @@ export interface Publication {
   date: string;
   type: "Conference" | "Journal";
   venue: string;
+  url?: string;
 }
 
 export interface ExperienceItem {
@@ -66,7 +67,7 @@ export const PROFILE = {
   ],
   metrics: [
     { label: "UGC-NET Percentile", value: "92.58" },
-    { label: "Publications", value: "06" },
+    { label: "Publications", value: "07" },
     { label: "Live Products", value: "04" },
     { label: "Apps Deployed", value: "25+" },
   ],
@@ -91,40 +92,49 @@ export const PUBLICATIONS: Publication[] = [
   {
     id: 1,
     title: "Artificial Intelligence-Based Dashboard for Solar Energy Generation Data Prediction",
+    date: "September 2026",
+    type: "Journal",
+    venue:
+      "Journal of Informatics Electrical and Electronics Engineering (JIEEE), Vol. 7, Issue 3, pp. 1–13 • DOI: 10.54060/a2zjournals.jieee.231",
+    url: "https://jieee.a2zjournals.com/index.php/ieee/article/view/231",
+  },
+  {
+    id: 2,
+    title: "Artificial Intelligence-Based Dashboard for Solar Energy Generation Data Prediction",
     date: "July 2026",
     type: "Conference",
     venue: "ICETA-2026, NITRA Technical Campus, Ghaziabad",
   },
   {
-    id: 2,
+    id: 3,
     title: "Effective Utilization of Predictive AI and Aerial Traffic Intelligence System for Urban Traffic Management",
     date: "February 2026",
     type: "Conference",
     venue: "7th ICTDISBP 2026, IMS Ghaziabad",
   },
   {
-    id: 3,
+    id: 4,
     title: "Public Transport and Traffic System Using AI Techniques with Drone-Based Traffic Monitoring",
     date: "December 2025",
     type: "Conference",
     venue: "International Conference on Advanced Computing & Emerging Technologies, GNIOT",
   },
   {
-    id: 4,
+    id: 5,
     title: "A SMART MILK PAN: An IoT-Based Project",
     date: "May 2025",
     type: "Journal",
     venue: "International Journal of Innovative Research in Technology (IJIRT)",
   },
   {
-    id: 5,
+    id: 6,
     title: "A Review on Public Transport and Traffic System Using AI Techniques",
     date: "February 2025",
     type: "Conference",
     venue: "Multidisciplinary International Conference on Sustainable Future",
   },
   {
-    id: 6,
+    id: 7,
     title: "Cyberwar as a New Battlefield",
     date: "April 2024",
     type: "Conference",

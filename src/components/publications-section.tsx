@@ -5,7 +5,7 @@ import { PUBLICATIONS, type Publication } from "@/data/portfolio";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { BookOpen, Calendar, FileText, MapPin } from "lucide-react";
+import { BookOpen, Calendar, ExternalLink, FileText, MapPin } from "lucide-react";
 
 type FilterType = "All" | "Conference" | "Journal";
 
@@ -77,11 +77,22 @@ export function PublicationsSection() {
                 {pub.id}. {pub.title}
               </CardTitle>
             </CardHeader>
-            <CardContent className="pt-0">
+            <CardContent className="space-y-2 pt-0">
               <div className="flex items-start gap-2 text-sm text-foreground/80">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                 <span>{pub.venue}</span>
               </div>
+              {pub.url && (
+                <a
+                  href={pub.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-mono text-xs font-medium text-primary hover:underline"
+                >
+                  <span>View Publication</span>
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              )}
             </CardContent>
           </Card>
         ))}
