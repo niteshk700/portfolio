@@ -20,14 +20,13 @@ RewriteRule ^(.+)$ $1.html [L]
   AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
 </IfModule>
 
-# Cache static assets
+# Cache static assets (short TTL so updates appear quickly)
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType text/html "access plus 0 seconds"
-  ExpiresByType text/css "access plus 1 year"
-  ExpiresByType application/javascript "access plus 1 year"
-  ExpiresByType image/jpeg "access plus 1 year"
-  ExpiresByType image/png "access plus 1 year"
-  ExpiresByType image/svg+xml "access plus 1 year"
-  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType text/css "access plus 5 minutes"
+  ExpiresByType application/javascript "access plus 5 minutes"
+  ExpiresByType image/jpeg "access plus 5 minutes"
+  ExpiresByType image/png "access plus 5 minutes"
+  ExpiresByType image/svg+xml "access plus 5 minutes"
 </IfModule>
