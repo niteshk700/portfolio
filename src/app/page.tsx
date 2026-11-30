@@ -101,7 +101,7 @@ export default function Home() {
                     alt={PROFILE.name}
                     fill
                     priority
-                    className="object-cover"
+                    className="object-cover grayscale transition-all duration-300 hover:grayscale-0"
                     sizes="(max-width: 768px) 256px, 288px"
                   />
                 </div>
