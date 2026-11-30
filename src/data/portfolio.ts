@@ -46,7 +46,7 @@ export const PROFILE = {
   linkedinDisplay: "linkedin.com/in/niteshk700",
   website: "https://nitesh.yourdev.in",
   websiteDisplay: "nitesh.yourdev.in",
-  photo: "/images/profile.jpg",
+  photo: "/images/profile-emerald.jpg",
   objective:
     "Prospective Ph.D. applicant in Computer Science & Engineering and AI, currently in the final year of M.Tech (CSE) at RD Engineering College and serving as Assistant Programmer at NITRA Technical Campus. Qualified UGC-NET (June 2026, 92.58 Percentile). Research focuses on TinyML, Edge AI, reproducible microcontroller benchmarking (ESP32/ESP8266), and IoT systems.",
   ugcNet: {
