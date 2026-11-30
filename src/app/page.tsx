@@ -32,14 +32,14 @@ import {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
       <Navbar />
 
       <main className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Hero Section */}
         <section className="py-8 sm:py-12">
           <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="space-y-4 lg:col-span-8">
+            <div className="space-y-4 min-w-0 lg:col-span-8">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge className="font-mono text-xs">
                   <Award className="mr-1.5 h-3.5 w-3.5" />
@@ -102,7 +102,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="flex justify-center lg:col-span-4 lg:justify-end">
+            <div className="flex justify-center min-w-0 lg:col-span-4 lg:justify-end">
               <div className="relative w-64 overflow-hidden rounded-xl border-2 border-primary bg-secondary p-2 sm:w-72">
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg">
                   <Image
@@ -150,7 +150,7 @@ export default function Home() {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-12">
-            <Card className="border-2 border-primary bg-secondary/40 lg:col-span-5">
+            <Card className="border-2 border-primary bg-secondary/40 min-w-0 lg:col-span-5">
               <CardHeader>
                 <div className="mb-2 flex items-center gap-2 text-primary">
                   <Award className="h-5 w-5" />
@@ -177,7 +177,7 @@ export default function Home() {
               </CardContent>
             </Card>
 
-            <Card className="border border-border bg-card lg:col-span-7">
+            <Card className="border border-border bg-card min-w-0 lg:col-span-7">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-lg text-foreground">
                   <FlaskConical className="h-5 w-5 text-primary" />

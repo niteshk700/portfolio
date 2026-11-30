@@ -39,7 +39,7 @@ export function PublicationsSection() {
           value={filter}
           onValueChange={(val) => setFilter(val as FilterType)}
         >
-          <TabsList className="bg-secondary text-secondary-foreground">
+          <TabsList className="flex h-auto flex-wrap bg-secondary p-1 text-secondary-foreground">
             <TabsTrigger value="All">
               All ({PUBLICATIONS.length})
             </TabsTrigger>
