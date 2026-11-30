@@ -42,7 +42,7 @@ export default function Home() {
               <div className="flex flex-wrap items-center gap-2">
                 <Badge className="font-mono text-xs">
                   <Award className="mr-1.5 h-3.5 w-3.5" />
-                  UGC-NET Qualified (92.58 Percentile)
+                  UGC-NET Qualified — Assistant Professor &amp; Ph.D. (92.58%ile)
                 </Badge>
                 <Badge variant="secondary" className="font-mono text-xs">
                   <MapPin className="mr-1.5 h-3.5 w-3.5 text-primary" />

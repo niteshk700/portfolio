@@ -38,7 +38,7 @@ export interface VentureProduct {
 export const PROFILE = {
   name: "Nitesh Kumar",
   tagline:
-    "M.Tech Scholar (CSE) | UGC-NET Qualified | Edge AI & IoT Researcher",
+    "M.Tech Scholar (CSE) | UGC-NET Qualified (Assistant Professor & Ph.D.) | Edge AI & IoT Researcher",
   location: "Ghaziabad, UP, India",
   email: "niteshkumar.gkp@gmail.com",
   phone: "+91-7007943478",
@@ -48,10 +48,11 @@ export const PROFILE = {
   websiteDisplay: "nitesh.yourdev.in",
   photo: "/images/profile-emerald.jpg",
   objective:
-    "Prospective Ph.D. applicant in Computer Science & Engineering and AI, currently in the final year of M.Tech (CSE) at RD Engineering College and serving as Assistant Programmer at NITRA Technical Campus. Qualified UGC-NET (June 2026, 92.58 Percentile). Research focuses on TinyML, Edge AI, reproducible microcontroller benchmarking (ESP32/ESP8266), and IoT systems.",
+    "Prospective Assistant Professor and Full-Time Ph.D. applicant in Computer Science & Engineering and AI, currently in the final year of M.Tech (CSE) at RD Engineering College and serving as Assistant Programmer at NITRA Technical Campus. Qualified UGC-NET in Computer Science & Applications (June 2026, 92.58 Percentile) for Assistant Professor and Ph.D. admission. Research focuses on TinyML, Edge AI, reproducible microcontroller benchmarking (ESP32/ESP8266), and IoT systems.",
   ugcNet: {
-    title: "UGC-NET Qualified (June 2026)",
-    subtitle: "Computer Science & Applications — Assistant Professor & Ph.D. Eligibility",
+    title: "UGC-NET Qualified (June 2026) — Assistant Professor & Ph.D.",
+    subtitle:
+      "Qualified for Assistant Professor & Ph.D. Admission in Computer Science & Applications",
     percentile: "92.58 Percentile",
     agency: "NTA",
   },
