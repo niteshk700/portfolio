@@ -35,12 +35,12 @@
   --radius-xl: calc(var(--radius) * 1.4);
 }
 
-/* Strictly 2 Colors (Charcoal/Paper + Slate) across 4 Shades */
+/* Strictly 2 Colors (Stone/Pine-Black + Deep Emerald) across 4 Shades */
 :root {
-  --shade-light: #FAFAFA;
-  --shade-dark: #18181B;
-  --shade-accent: #334155;
-  --shade-tint: #E2E8F0;
+  --shade-light: #FAFAF9;
+  --shade-dark: #141715;
+  --shade-accent: #065F46;
+  --shade-tint: #E6F4EF;
 
   --background: var(--shade-light);
   --foreground: var(--shade-dark);
