@@ -1,4 +1,6 @@
+DirectoryIndex index.html
 RewriteEngine On
+RewriteBase /
 
 # Force HTTPS
 RewriteCond %{HTTPS} off
@@ -11,10 +13,7 @@ ErrorDocument 404 /404.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f
-RewriteRule ^(.*)$ $1.html [L]
-
-# Prevent directory listing
-Options -Indexes
+RewriteRule ^(.+)$ $1.html [L]
 
 # Enable GZIP compression
 <IfModule mod_deflate.c>
