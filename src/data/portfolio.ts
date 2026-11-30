@@ -1,0 +1,250 @@
+export interface Publication {
+  id: number;
+  title: string;
+  date: string;
+  type: "Conference" | "Journal";
+  venue: string;
+}
+
+export interface ExperienceItem {
+  role: string;
+  organization: string;
+  period: string;
+  current?: boolean;
+  summary: string;
+}
+
+export interface EducationItem {
+  degree: string;
+  institution: string;
+  period: string;
+  highlight?: string;
+}
+
+export interface SkillGroup {
+  id: string;
+  label: string;
+  items: string[];
+}
+
+export interface VentureProduct {
+  name: string;
+  category: string;
+  description: string;
+  tech: string[];
+  url: string;
+}
+
+export const PROFILE = {
+  name: "Nitesh Kumar",
+  tagline:
+    "M.Tech Scholar (CSE) | UGC-NET Qualified | Edge AI & IoT Researcher",
+  location: "Ghaziabad, UP, India",
+  email: "niteshkumar.gkp@gmail.com",
+  phone: "+91-7007943478",
+  linkedin: "https://linkedin.com/in/niteshk700",
+  linkedinDisplay: "linkedin.com/in/niteshk700",
+  website: "https://nitesh.yourdev.in",
+  websiteDisplay: "nitesh.yourdev.in",
+  photo: "/images/profile.jpg",
+  objective:
+    "Prospective Ph.D. applicant in Computer Science & Engineering and AI, currently in the final year of M.Tech (CSE) at RD Engineering College and serving as Assistant Programmer at NITRA Technical Campus. Qualified UGC-NET (June 2026, 92.58 Percentile). Research focuses on TinyML, Edge AI, reproducible microcontroller benchmarking (ESP32/ESP8266), and IoT systems.",
+  ugcNet: {
+    title: "UGC-NET Qualified (June 2026)",
+    subtitle: "Computer Science & Applications — Assistant Professor & Ph.D. Eligibility",
+    percentile: "92.58 Percentile",
+    agency: "NTA",
+  },
+  researchAreas: [
+    "TinyML & Edge AI",
+    "ESP32 / ESP8266 Benchmarking",
+    "Model Quantization",
+    "IoT & Cyber-Physical Systems",
+    "Predictive AI Analytics",
+    "Scalable Web Architecture",
+  ],
+  metrics: [
+    { label: "UGC-NET Percentile", value: "92.58" },
+    { label: "Publications", value: "06" },
+    { label: "Live Products", value: "04" },
+    { label: "Apps Deployed", value: "25+" },
+  ],
+};
+
+export const EDUCATION: EducationItem[] = [
+  {
+    degree: "M.Tech in Computer Science & Engineering",
+    institution: "RD Engineering College, Ghaziabad (AKTU)",
+    period: "June 2025 – Present",
+    highlight:
+      "Dissertation: Reproducible Benchmarking of TinyML Models on ESP32 and ESP8266 — profiling INT8/float32 quantization, peak SRAM/Flash, and inference latency.",
+  },
+  {
+    degree: "B.Tech in Computer Science & Engineering",
+    institution: "NITRA Technical Campus, Ghaziabad (Ministry of Textiles, Govt. of India)",
+    period: "August 2021 – May 2025",
+  },
+];
+
+export const PUBLICATIONS: Publication[] = [
+  {
+    id: 1,
+    title: "Artificial Intelligence-Based Dashboard for Solar Energy Generation Data Prediction",
+    date: "July 2026",
+    type: "Conference",
+    venue: "ICETA-2026, NITRA Technical Campus, Ghaziabad",
+  },
+  {
+    id: 2,
+    title: "Effective Utilization of Predictive AI and Aerial Traffic Intelligence System for Urban Traffic Management",
+    date: "February 2026",
+    type: "Conference",
+    venue: "7th ICTDISBP 2026, IMS Ghaziabad",
+  },
+  {
+    id: 3,
+    title: "Public Transport and Traffic System Using AI Techniques with Drone-Based Traffic Monitoring",
+    date: "December 2025",
+    type: "Conference",
+    venue: "International Conference on Advanced Computing & Emerging Technologies, GNIOT",
+  },
+  {
+    id: 4,
+    title: "A SMART MILK PAN: An IoT-Based Project",
+    date: "May 2025",
+    type: "Journal",
+    venue: "International Journal of Innovative Research in Technology (IJIRT)",
+  },
+  {
+    id: 5,
+    title: "A Review on Public Transport and Traffic System Using AI Techniques",
+    date: "February 2025",
+    type: "Conference",
+    venue: "Multidisciplinary International Conference on Sustainable Future",
+  },
+  {
+    id: 6,
+    title: "Cyberwar as a New Battlefield",
+    date: "April 2024",
+    type: "Conference",
+    venue: "2nd ISCMCTR 2024, MITS Gwalior",
+  },
+];
+
+export const EXPERIENCE: ExperienceItem[] = [
+  {
+    role: "Founder & CEO",
+    organization: "SarNit Infotech Pvt. Ltd.",
+    period: "2025 – Present",
+    current: true,
+    summary:
+      "Leading product architecture and full-stack engineering across four live platforms (Sangini Care, JobSetuu, SarNit ERP, SarNit HMS) and custom B2B software solutions.",
+  },
+  {
+    role: "Assistant Programmer & Student Project Coordinator",
+    organization: "NITRA Technical Campus",
+    period: "July 2025 – Present",
+    current: true,
+    summary:
+      "Web Design Lab Instructor & Mini Project Mentor for B.Tech students; engineered institutional portals, DMS, and Inventory systems (Laravel/MySQL); IIC & CodSoc'25 Coordinator.",
+  },
+  {
+    role: "Software Developer",
+    organization: "Innobitsystems, Noida",
+    period: "November 2024 – June 2025",
+    summary:
+      "Engineered scalable frontend architectures using React.js, TypeScript, and Redux with modular REST API integration and code-splitting.",
+  },
+  {
+    role: "AI Content & Curriculum Intern",
+    organization: "De Pedagogics, Noida",
+    period: "April 2024 – October 2024",
+    summary:
+      "Delivered 35+ interactive sessions on generative AI and prompt engineering to 1,000+ students across KVS, DPS, and premier institutions.",
+  },
+  {
+    role: "Independent Software & IoT Developer",
+    organization: "Freelance Engineering Practice",
+    period: "June 2022 – Present",
+    current: true,
+    summary:
+      "Built and deployed 25+ full-stack web, mobile, and ESP8266/ESP32 IoT systems across React.js, Next.js, Node.js, Python, and Laravel.",
+  },
+];
+
+export const STARTUP = {
+  name: "SarNit Infotech Pvt. Ltd.",
+  role: "Founder & CEO",
+  url: "https://sarnitinfotech.com",
+  urlDisplay: "sarnitinfotech.com",
+  summary:
+    "Product engineering startup building scalable SaaS platforms and custom full-stack web & mobile solutions.",
+};
+
+export const VENTURE_PRODUCTS: VentureProduct[] = [
+  {
+    name: "Sangini Care",
+    category: "HealthTech",
+    description:
+      "Women's menstrual health and wellness companion with cycle tracking, symptom insights, and privacy-first offline storage.",
+    tech: ["Mobile & Web", "Offline Sync"],
+    url: "https://sanginicare.com/",
+  },
+  {
+    name: "JobSetuu",
+    category: "HRTech & AI",
+    description:
+      "High-throughput job discovery platform with semantic search, indexing pipelines, and real-time WhatsApp alerts.",
+    tech: ["Next.js", "Node.js", "Elasticsearch", "Docker"],
+    url: "https://jobsetuu.com/",
+  },
+  {
+    name: "SarNit ERP",
+    category: "Enterprise SaaS",
+    description:
+      "SME business management platform featuring GST-compliant invoicing, ledger tracking, and real-time inventory.",
+    tech: ["ERP", "GST Billing", "Inventory"],
+    url: "https://sarniterp.com/",
+  },
+  {
+    name: "SarNit HMS",
+    category: "Healthcare",
+    description:
+      "Hospital management system for OPD registration, queue management, digital health records, and medical billing.",
+    tech: ["OPD & EMR", "Clinical Workflows"],
+    url: "https://sarnithms.com/",
+  },
+];
+
+export const SKILL_GROUPS: SkillGroup[] = [
+  {
+    id: "embedded",
+    label: "Embedded, IoT & AI",
+    items: ["ESP32", "ESP8266", "TinyML", "TFLite Micro", "Quantization", "Python", "C++"],
+  },
+  {
+    id: "web",
+    label: "Languages & Web",
+    items: [
+      "TypeScript",
+      "JavaScript",
+      "React.js",
+      "Next.js",
+      "Node.js",
+      "Redux",
+      "Laravel",
+      "REST APIs",
+    ],
+  },
+  {
+    id: "devops",
+    label: "Databases & DevOps",
+    items: ["MySQL", "MongoDB", "Docker", "Git", "GitHub", "Linux", "Jira"],
+  },
+];
+
+export const CERTIFICATIONS = [
+  { title: "Data Science Orientation", issuer: "IBM / Coursera" },
+  { title: "Web Development Essentials", issuer: "IBM Developer Skills Network" },
+  { title: "Adobe Creative Educator Level 1 & GenAI", issuer: "Adobe Education" },
+];

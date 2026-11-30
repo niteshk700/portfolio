@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-geist-sans);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-shade-light: var(--shade-light);
+  --color-shade-dark: var(--shade-dark);
+  --color-shade-accent: var(--shade-accent);
+  --color-shade-tint: var(--shade-tint);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+/* Strictly 2 Colors (Ink/Paper + Cobalt) across 4 Shades */
+:root {
+  --shade-light: #F8FAFC;
+  --shade-dark: #0F172A;
+  --shade-accent: #1D4ED8;
+  --shade-tint: #DBEAFE;
+
+  --background: var(--shade-light);
+  --foreground: var(--shade-dark);
+  --card: var(--shade-light);
+  --card-foreground: var(--shade-dark);
+  --popover: var(--shade-light);
+  --popover-foreground: var(--shade-dark);
+  --primary: var(--shade-accent);
+  --primary-foreground: var(--shade-light);
+  --secondary: var(--shade-tint);
+  --secondary-foreground: var(--shade-dark);
+  --muted: var(--shade-tint);
+  --muted-foreground: var(--shade-dark);
+  --accent: var(--shade-tint);
+  --accent-foreground: var(--shade-accent);
+  --border: var(--shade-tint);
+  --input: var(--shade-tint);
+  --ring: var(--shade-accent);
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: var(--shade-dark);
+  --foreground: var(--shade-light);
+  --card: var(--shade-dark);
+  --card-foreground: var(--shade-light);
+  --popover: var(--shade-dark);
+  --popover-foreground: var(--shade-light);
+  --primary: var(--shade-tint);
+  --primary-foreground: var(--shade-dark);
+  --secondary: var(--shade-accent);
+  --secondary-foreground: var(--shade-light);
+  --muted: var(--shade-accent);
+  --muted-foreground: var(--shade-tint);
+  --accent: var(--shade-accent);
+  --accent-foreground: var(--shade-light);
+  --border: var(--shade-accent);
+  --input: var(--shade-accent);
+  --ring: var(--shade-tint);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
