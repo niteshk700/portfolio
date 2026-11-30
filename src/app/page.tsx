@@ -36,9 +36,9 @@ export default function Home() {
 
       <main className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Hero Section */}
-        <section className="py-12 sm:py-20">
+        <section className="py-8 sm:py-12">
           <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-8">
+            <div className="space-y-4 lg:col-span-8">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge className="font-mono text-xs">
                   <Award className="mr-1.5 h-3.5 w-3.5" />
@@ -110,7 +110,7 @@ export default function Home() {
           </div>
 
           {/* Metrics Strip */}
-          <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
             {PROFILE.metrics.map((metric) => (
               <Card key={metric.label} className="border border-border bg-card">
                 <CardContent className="p-5">
@@ -129,8 +129,8 @@ export default function Home() {
         <Separator />
 
         {/* National Eligibility & Research Interests */}
-        <section id="research" className="py-16 sm:py-20">
-          <div className="mb-8">
+        <section id="research" className="py-8 sm:py-10">
+          <div className="mb-5">
             <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary">
               <Compass className="h-4 w-4" />
               <span>Academic Standing</span>
@@ -195,8 +195,8 @@ export default function Home() {
         <Separator />
 
         {/* Education */}
-        <section id="education" className="py-16 sm:py-20">
-          <div className="mb-8">
+        <section id="education" className="py-8 sm:py-10">
+          <div className="mb-5">
             <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary">
               <GraduationCap className="h-4 w-4" />
               <span>Academic Background</span>
@@ -245,8 +245,8 @@ export default function Home() {
         <Separator />
 
         {/* Experience */}
-        <section id="experience" className="py-16 sm:py-20">
-          <div className="mb-8">
+        <section id="experience" className="py-8 sm:py-10">
+          <div className="mb-5">
             <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary">
               <Briefcase className="h-4 w-4" />
               <span>Career &amp; Practice</span>
@@ -256,7 +256,7 @@ export default function Home() {
             </h2>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-4">
             {EXPERIENCE.map((exp) => (
               <Card
                 key={`${exp.role}-${exp.organization}`}
@@ -307,7 +307,7 @@ export default function Home() {
         <Separator />
 
         {/* Contact & Footer */}
-        <footer id="contact" className="py-12 sm:py-16">
+        <footer id="contact" className="py-8 sm:py-10">
           <Card className="border border-border bg-secondary/40">
             <CardContent className="flex flex-col justify-between gap-6 p-6 sm:flex-row sm:items-center sm:p-8">
               <div className="space-y-2">

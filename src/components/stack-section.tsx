@@ -14,8 +14,8 @@ const GROUP_ICONS: Record<string, React.ReactNode> = {
 
 export function StackSection() {
   return (
-    <section id="stack" className="py-16 sm:py-20">
-      <div className="mb-8">
+    <section id="stack" className="py-8 sm:py-10">
+      <div className="mb-5">
         <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary">
           <Layers className="h-4 w-4" />
           <span>Capabilities</span>

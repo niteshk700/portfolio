@@ -10,8 +10,8 @@ import { Building2, ExternalLink, Globe, Package } from "lucide-react";
 
 export function VentureSection() {
   return (
-    <section id="venture" className="py-16 sm:py-20">
-      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <section id="venture" className="py-8 sm:py-10">
+      <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary">
             <Building2 className="h-4 w-4" />
