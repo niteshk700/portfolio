@@ -123,7 +123,9 @@ export const PUBLICATIONS: Publication[] = [
     title: "Public Transport and Traffic System Using AI Techniques with Drone-Based Traffic Monitoring",
     date: "December 2025",
     type: "Conference",
-    venue: "ACET-2025, GNIOT Institute of Professional Studies, Greater Noida",
+    venue:
+      "ACET-2025, GNIOT Greater Noida • 7th ICTDISBP 2026 Proceedings, IMS Ghaziabad (p. 26)",
+    pdfUrl: "/papers/ICTDISBP_2026_Public_Transport_AI_Drone_Abstract.pdf",
   },
   {
     id: 5,
