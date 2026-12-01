@@ -168,7 +168,7 @@ export const EXPERIENCE: ExperienceItem[] = [
   },
   {
     role: "AI Content & Curriculum Intern",
-    organization: "De Pedagogics & Adobe, Noida",
+    organization: "Adobe & De Pedagogics, Noida",
     period: "April 2024 – October 2024",
     summary:
       "Delivered 35+ interactive sessions on generative AI, Adobe Express, and prompt engineering to 3,200+ students across KVS, DPS, and premier institutions.",
