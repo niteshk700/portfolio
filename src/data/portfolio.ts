@@ -149,9 +149,11 @@ export const PUBLICATIONS: Publication[] = [
     title: "Cyberwar as a New Battlefield",
     date: "April 2024",
     type: "Conference",
-    venue: "2nd ISCMCTR 2024, MITS Gwalior",
+    venue:
+      "Proceedings of 2nd ISCMCTR-2024, MITS Gwalior • Bharti Publications (ISBN: 978-93-48059-79-6), pp. 106–110",
     url: "https://sites.google.com/mitsgwalior.in/iscmctr-2025",
     linkLabel: "Conference Site",
+    pdfUrl: "/papers/Cyberwar_as_a_New_Battlefield_ISCMCTR_2024.pdf",
   },
 ];
 
