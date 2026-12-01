@@ -22,7 +22,6 @@ import {
   Download,
   ExternalLink,
   FlaskConical,
-  Globe,
   GraduationCap,
   Link2,
   Mail,
@@ -83,15 +82,6 @@ export default function Home() {
                   <ExternalLink className="ml-1.5 h-3.5 w-3.5" />
                 </a>
                 <a
-                  href={PROFILE.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={buttonVariants({ variant: "secondary" })}
-                >
-                  <Globe className="mr-2 h-4 w-4" />
-                  {PROFILE.websiteDisplay}
-                </a>
-                <a
                   href={PROFILE.scholar}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -104,7 +94,7 @@ export default function Home() {
                 <a
                   href="/Nitesh_Kumar_ATS_Resume.pdf"
                   download="Nitesh_Kumar_ATS_Resume.pdf"
-                  className={buttonVariants({ variant: "outline" })}
+                  className={buttonVariants({ variant: "secondary" })}
                 >
                   <Download className="mr-2 h-4 w-4" />
                   ATS Resume
@@ -380,15 +370,6 @@ export default function Home() {
               >
                 <GraduationCap className="h-3.5 w-3.5" />
                 <span>{PROFILE.scholarDisplay}</span>
-              </a>
-              <a
-                href={PROFILE.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 hover:text-primary"
-              >
-                <Globe className="h-3.5 w-3.5" />
-                <span>{PROFILE.websiteDisplay}</span>
               </a>
             </div>
           </div>
