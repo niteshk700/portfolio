@@ -92,6 +92,16 @@ export default function Home() {
                   {PROFILE.websiteDisplay}
                 </a>
                 <a
+                  href={PROFILE.scholar}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonVariants({ variant: "outline" })}
+                >
+                  <GraduationCap className="mr-2 h-4 w-4" />
+                  {PROFILE.scholarDisplay}
+                  <ExternalLink className="ml-1.5 h-3.5 w-3.5" />
+                </a>
+                <a
                   href="/Nitesh_Kumar_ATS_Resume.pdf"
                   download="Nitesh_Kumar_ATS_Resume.pdf"
                   className={buttonVariants({ variant: "outline" })}
@@ -361,6 +371,15 @@ export default function Home() {
               >
                 <Link2 className="h-3.5 w-3.5" />
                 <span>{PROFILE.linkedinDisplay}</span>
+              </a>
+              <a
+                href={PROFILE.scholar}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 hover:text-primary"
+              >
+                <GraduationCap className="h-3.5 w-3.5" />
+                <span>{PROFILE.scholarDisplay}</span>
               </a>
               <a
                 href={PROFILE.website}

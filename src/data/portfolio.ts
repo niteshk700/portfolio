@@ -47,6 +47,8 @@ export const PROFILE = {
   phone: "+91-7007943478",
   linkedin: "https://linkedin.com/in/niteshk700",
   linkedinDisplay: "linkedin.com/in/niteshk700",
+  scholar: "https://scholar.google.com/citations?user=TnQZsqkAAAAJ",
+  scholarDisplay: "Google Scholar",
   website: "https://nitesh.yourdev.in",
   websiteDisplay: "nitesh.yourdev.in",
   photo: "/images/profile-emerald.jpg",
