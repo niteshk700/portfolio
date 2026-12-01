@@ -5,6 +5,8 @@ export interface Publication {
   type: "Conference" | "Journal";
   venue: string;
   url?: string;
+  linkLabel?: string;
+  pdfUrl?: string;
 }
 
 export interface ExperienceItem {
@@ -97,6 +99,8 @@ export const PUBLICATIONS: Publication[] = [
     venue:
       "Journal of Informatics Electrical and Electronics Engineering (JIEEE), Vol. 7, Issue 3, pp. 1–13 • DOI: 10.54060/a2zjournals.jieee.231",
     url: "https://jieee.a2zjournals.com/index.php/ieee/article/view/231",
+    linkLabel: "Article Page",
+    pdfUrl: "https://jieee.a2zjournals.com/index.php/ieee/article/download/231/178",
   },
   {
     id: 2,
@@ -111,27 +115,34 @@ export const PUBLICATIONS: Publication[] = [
     date: "February 2026",
     type: "Conference",
     venue: "7th ICTDISBP 2026, IMS Ghaziabad",
+    url: "https://www.imsuc.ac.in/images/7-international-conference.jpeg",
+    linkLabel: "Conference Portal",
   },
   {
     id: 4,
     title: "Public Transport and Traffic System Using AI Techniques with Drone-Based Traffic Monitoring",
     date: "December 2025",
     type: "Conference",
-    venue: "International Conference on Advanced Computing & Emerging Technologies, GNIOT",
+    venue: "ACET-2025, GNIOT Institute of Professional Studies, Greater Noida",
   },
   {
     id: 5,
     title: "A SMART MILK PAN: An IoT-Based Project",
     date: "May 2025",
     type: "Journal",
-    venue: "International Journal of Innovative Research in Technology (IJIRT)",
+    venue: "International Journal of Innovative Research in Technology (IJIRT), Vol. 11, Issue 12",
+    url: "https://ijirt.org/article?manuscript=177504",
+    linkLabel: "Article Page",
+    pdfUrl: "https://ijirt.org/publishedpaper/IJIRT177504_PAPER.pdf",
   },
   {
     id: 6,
     title: "A Review on Public Transport and Traffic System Using AI Techniques",
     date: "February 2025",
     type: "Conference",
-    venue: "Multidisciplinary International Conference on Sustainable Future",
+    venue: "International Conference on Sustainable Future, IPEM Ghaziabad",
+    url: "https://nitratextile.org/research-papers/",
+    linkLabel: "NITRA Index",
   },
   {
     id: 7,
@@ -139,6 +150,8 @@ export const PUBLICATIONS: Publication[] = [
     date: "April 2024",
     type: "Conference",
     venue: "2nd ISCMCTR 2024, MITS Gwalior",
+    url: "https://sites.google.com/mitsgwalior.in/iscmctr-2025",
+    linkLabel: "Conference Site",
   },
 ];
 

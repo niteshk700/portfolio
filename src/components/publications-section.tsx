@@ -5,7 +5,7 @@ import { PUBLICATIONS, type Publication } from "@/data/portfolio";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { BookOpen, Calendar, ExternalLink, FileText, MapPin } from "lucide-react";
+import { BookOpen, Calendar, ExternalLink, FileDown, FileText, MapPin } from "lucide-react";
 
 type FilterType = "All" | "Conference" | "Journal";
 
@@ -82,16 +82,31 @@ export function PublicationsSection() {
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                 <span>{pub.venue}</span>
               </div>
-              {pub.url && (
-                <a
-                  href={pub.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-mono text-xs font-medium text-primary hover:underline"
-                >
-                  <span>View Publication</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
+              {(pub.url || pub.pdfUrl) && (
+                <div className="flex flex-wrap items-center gap-4 pt-1">
+                  {pub.url && (
+                    <a
+                      href={pub.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-mono text-xs font-medium text-primary hover:underline"
+                    >
+                      <span>{pub.linkLabel ?? "View Publication"}</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
+                  {pub.pdfUrl && (
+                    <a
+                      href={pub.pdfUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-mono text-xs font-medium text-primary hover:underline"
+                    >
+                      <FileDown className="h-3.5 w-3.5" />
+                      <span>Direct PDF</span>
+                    </a>
+                  )}
+                </div>
               )}
             </CardContent>
           </Card>
