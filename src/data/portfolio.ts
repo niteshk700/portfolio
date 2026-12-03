@@ -280,3 +280,34 @@ export const CERTIFICATIONS = [
   { title: "Web Development Essentials", issuer: "IBM Developer Skills Network" },
   { title: "Adobe Creative Educator Level 1 & GenAI", issuer: "Adobe Education" },
 ];
+
+export const AWARDS = [
+  {
+    title: "Employee of the Year Award (2025–26)",
+    issuer: "Northern India Textile Research Association (NITRA), Ministry of Textiles, Govt. of India",
+    date: "September 2026",
+    detail:
+      "Awarded Certificate of Achievement & Plaque by Director General Dr. M. S. Parmar at NITRA's 21st Convocation; featured in Sach Kahoon and Manaswi Vani.",
+  },
+  {
+    title: "2nd Prize — Golden Jubilee Logo Design Competition",
+    issuer: "NITRA Technical Campus, Ghaziabad",
+    date: "April 2024",
+    detail:
+      "Secured 2nd Prize in the Golden Jubilee Logo Design Competition held at NITRA Technical Campus (20 Feb 2024; issued 12 Apr 2024).",
+  },
+  {
+    title: "Appreciation Letter — Live Web Project",
+    issuer: "Friend's Computer, Ghaziabad",
+    date: "March 2024",
+    detail:
+      "Recognized for outstanding contribution to a live web project using modern web frameworks, extra-hour commitment, and dedication.",
+  },
+  {
+    title: "Director's Letter of Appreciation (Project Excellence)",
+    issuer: "NITRA Technical Campus, Ghaziabad",
+    date: "January 2024",
+    detail:
+      "Commended by Director Dr. Arindam Basu for outstanding college project execution, intellectual curiosity, and commitment to excellence.",
+  },
+];

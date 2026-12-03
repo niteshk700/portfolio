@@ -1,5 +1,6 @@
 import Image from "next/image";
 import {
+  AWARDS,
   BASE_PATH,
   EDUCATION,
   EXPERIENCE,
@@ -313,6 +314,47 @@ export default function Home() {
 
         {/* Technical Stack & Certifications */}
         <StackSection />
+
+        <Separator />
+
+        {/* Honors & Awards */}
+        <section id="awards" className="py-8 sm:py-10">
+          <div className="mb-5">
+            <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary">
+              <Award className="h-4 w-4" />
+              <span>Recognition</span>
+            </div>
+            <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+              Honors &amp; Awards
+            </h2>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            {AWARDS.map((award) => (
+              <Card key={award.title} className="border border-border bg-card">
+                <CardHeader className="pb-2">
+                  <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+                    <Badge variant="secondary" className="font-mono text-xs">
+                      <Calendar className="mr-1.5 h-3 w-3 text-primary" />
+                      {award.date}
+                    </Badge>
+                  </div>
+                  <CardTitle className="text-base leading-snug text-foreground">
+                    {award.title}
+                  </CardTitle>
+                  <p className="text-xs font-semibold text-primary">
+                    {award.issuer}
+                  </p>
+                </CardHeader>
+                <CardContent className="pt-0">
+                  <p className="text-sm leading-relaxed text-foreground/85">
+                    {award.detail}
+                  </p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
 
         <Separator />
 
