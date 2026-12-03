@@ -1,3 +1,5 @@
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 export interface Publication {
   id: number;
   title: string;
@@ -127,7 +129,7 @@ export const PUBLICATIONS: Publication[] = [
     type: "Conference",
     venue:
       "ACET-2025, GNIOT Greater Noida • 7th ICTDISBP 2026 Proceedings, IMS Ghaziabad (p. 26)",
-    pdfUrl: "/papers/ICTDISBP_2026_Public_Transport_AI_Drone_Abstract.pdf",
+    pdfUrl: `${BASE_PATH}/papers/ICTDISBP_2026_Public_Transport_AI_Drone_Abstract.pdf`,
   },
   {
     id: 5,
@@ -157,7 +159,7 @@ export const PUBLICATIONS: Publication[] = [
       "Proceedings of 2nd ISCMCTR-2024, MITS Gwalior • Bharti Publications (ISBN: 978-93-48059-79-6), pp. 106–110",
     url: "https://sites.google.com/mitsgwalior.in/iscmctr-2025",
     linkLabel: "Conference Site",
-    pdfUrl: "/papers/Cyberwar_as_a_New_Battlefield_ISCMCTR_2024.pdf",
+    pdfUrl: `${BASE_PATH}/papers/Cyberwar_as_a_New_Battlefield_ISCMCTR_2024.pdf`,
   },
 ];
 

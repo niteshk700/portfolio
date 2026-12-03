@@ -1,5 +1,6 @@
 import Image from "next/image";
 import {
+  BASE_PATH,
   EDUCATION,
   EXPERIENCE,
   PROFILE,
@@ -92,7 +93,7 @@ export default function Home() {
                   <ExternalLink className="ml-1.5 h-3.5 w-3.5" />
                 </a>
                 <a
-                  href="/Nitesh_Kumar_ATS_Resume.pdf"
+                  href={`${BASE_PATH}/Nitesh_Kumar_ATS_Resume.pdf`}
                   download="Nitesh_Kumar_ATS_Resume.pdf"
                   className={buttonVariants({ variant: "secondary" })}
                 >
