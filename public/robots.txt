@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /phd-vault
+Disallow: /phd-vault/
