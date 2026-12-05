@@ -2,8 +2,9 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import {
-  AlertTriangle,
+  AlertCircle,
   CheckCircle2,
+  Clock,
   Download,
   Edit3,
   Eye,
@@ -11,11 +12,13 @@ import {
   Lock,
   LogOut,
   Mail,
+  Moon,
   Printer,
   RotateCcw,
   Save,
   Search,
   ShieldCheck,
+  Sun,
   X,
 } from "lucide-react";
 import { ENCRYPTED_PHD_VAULT } from "@/data/phd-vault-encrypted";
@@ -27,6 +30,7 @@ import {
 
 const STORAGE_DATA_KEY = "nitesh_phd_vault_edits_v1";
 const STORAGE_GUARD_KEY = "nitesh_phd_vault_guard_v1";
+const STORAGE_THEME_KEY = "nitesh_phd_vault_theme_v1";
 const SESSION_PASS_KEY = "nitesh_phd_vault_session_v1";
 
 interface BruteForceGuard {
@@ -34,15 +38,39 @@ interface BruteForceGuard {
   lockedUntil: number;
 }
 
-const PRIORITY_STYLES: Record<InstituteEntry["priority"], string> = {
-  urgent: "bg-red-500/15 text-red-400 border-red-500/30",
-  active: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
-  warm: "bg-amber-500/15 text-amber-300 border-amber-500/30",
-  contacted: "bg-sky-500/15 text-sky-400 border-sky-500/30",
-  pending: "bg-zinc-500/15 text-zinc-400 border-zinc-500/30",
-};
+type ThemeMode = "light" | "dark";
+
+function getBadgeClass(priority: InstituteEntry["priority"], dark: boolean) {
+  if (dark) {
+    switch (priority) {
+      case "urgent":
+        return "bg-red-500/15 text-red-300 border-red-500/30";
+      case "active":
+        return "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
+      case "warm":
+        return "bg-amber-500/15 text-amber-300 border-amber-500/30";
+      case "contacted":
+        return "bg-sky-500/15 text-sky-300 border-sky-500/30";
+      default:
+        return "bg-zinc-800 text-zinc-400 border-zinc-700";
+    }
+  }
+  switch (priority) {
+    case "urgent":
+      return "bg-red-50 text-red-700 border-red-200";
+    case "active":
+      return "bg-emerald-50 text-emerald-700 border-emerald-200";
+    case "warm":
+      return "bg-amber-50 text-amber-700 border-amber-200";
+    case "contacted":
+      return "bg-sky-50 text-sky-700 border-sky-200";
+    default:
+      return "bg-slate-100 text-slate-600 border-slate-200";
+  }
+}
 
 export default function PhdVaultPage() {
+  const [theme, setTheme] = useState<ThemeMode>("light");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [honeypot, setHoneypot] = useState("");
@@ -56,20 +84,30 @@ export default function PhdVaultPage() {
 
   const [vault, setVault] = useState<PhdVaultData | null>(null);
   const [activeTab, setActiveTab] = useState<
-    "institutes" | "professors" | "admissions"
-  >("institutes");
+    "highlights" | "institutes" | "professors" | "admissions"
+  >("highlights");
   const [search, setSearch] = useState("");
   const [instFilter, setInstFilter] = useState<
-    "all" | "action" | "contacted" | "not_contacted"
+    "all" | "contacted" | "not_contacted"
   >("all");
-  const [profFilter, setProfFilter] = useState<
-    "all" | "replied" | "action" | "awaiting"
-  >("all");
+  const [profFilter, setProfFilter] = useState<"all" | "replied" | "awaiting">(
+    "all"
+  );
   const [editingRank, setEditingRank] = useState<number | null>(null);
   const [editDraft, setEditDraft] = useState<InstituteEntry | null>(null);
 
   useEffect(() => {
     try {
+      const savedTheme = localStorage.getItem(STORAGE_THEME_KEY);
+      if (savedTheme === "dark" || savedTheme === "light") {
+        setTheme(savedTheme);
+      } else if (
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches
+      ) {
+        setTheme("dark");
+      }
+
       const rawGuard = localStorage.getItem(STORAGE_GUARD_KEY);
       if (rawGuard) {
         setGuard(JSON.parse(rawGuard) as BruteForceGuard);
@@ -90,6 +128,17 @@ export default function PhdVaultPage() {
     return () => clearInterval(timer);
   }, [guard.lockedUntil]);
 
+  function toggleTheme() {
+    const next: ThemeMode = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    try {
+      localStorage.setItem(STORAGE_THEME_KEY, next);
+    } catch {
+      // Ignore
+    }
+  }
+
+  const dark = theme === "dark";
   const lockSecondsLeft = Math.max(
     0,
     Math.ceil((guard.lockedUntil - now) / 1000)
@@ -145,8 +194,8 @@ export default function PhdVaultPage() {
         localStorage.setItem(STORAGE_GUARD_KEY, JSON.stringify(nextGuard));
         setError(
           cooldownMs
-            ? `Invalid password. Vault locked for ${Math.ceil(cooldownMs / 1000)}s.`
-            : `Invalid password (${nextFailures}/3 attempts before cooldown).`
+            ? `Wrong password. Locked for ${Math.ceil(cooldownMs / 1000)}s.`
+            : `Wrong password (${nextFailures}/3 attempts before cooldown).`
         );
       } else {
         sessionStorage.removeItem(SESSION_PASS_KEY);
@@ -169,7 +218,7 @@ export default function PhdVaultPage() {
     try {
       localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(next));
     } catch {
-      // Ignore quota errors
+      // Ignore
     }
   }
 
@@ -215,18 +264,19 @@ export default function PhdVaultPage() {
     setEditDraft(null);
   }
 
+  const activeLeads = useMemo(() => {
+    if (!vault) return [];
+    return [...vault.institutes]
+      .filter((i) => ["urgent", "active", "warm"].includes(i.priority))
+      .sort((a, b) => a.rank - b.rank);
+  }, [vault]);
+
   const filteredInstitutes = useMemo(() => {
     if (!vault) return [];
     const q = search.trim().toLowerCase();
     return [...vault.institutes]
       .sort((a, b) => a.rank - b.rank)
       .filter((item) => {
-        if (
-          instFilter === "action" &&
-          !["urgent", "active", "warm"].includes(item.priority)
-        ) {
-          return false;
-        }
         if (instFilter === "contacted" && item.priority === "pending") {
           return false;
         }
@@ -237,7 +287,6 @@ export default function PhdVaultPage() {
         return (
           item.institute.toLowerCase().includes(q) ||
           item.city.toLowerCase().includes(q) ||
-          item.state.toLowerCase().includes(q) ||
           item.faculty.toLowerCase().includes(q) ||
           item.status.toLowerCase().includes(q) ||
           item.response.toLowerCase().includes(q)
@@ -252,14 +301,12 @@ export default function PhdVaultPage() {
       .sort((a, b) => a.nirfRank - b.nirfRank || a.id - b.id)
       .filter((prof) => {
         if (profFilter === "replied" && !prof.replied) return false;
-        if (profFilter === "action" && !prof.actionNeeded) return false;
         if (profFilter === "awaiting" && prof.replied) return false;
         if (!q) return true;
         return (
           prof.professor.toLowerCase().includes(q) ||
           prof.institute.toLowerCase().includes(q) ||
           prof.email.toLowerCase().includes(q) ||
-          prof.dept.toLowerCase().includes(q) ||
           prof.summary.toLowerCase().includes(q)
         );
       });
@@ -274,34 +321,69 @@ export default function PhdVaultPage() {
       ["urgent", "active", "warm"].includes(i.priority)
     ).length;
     const replies = vault.professors.filter((p) => p.replied).length;
-    const urgent = vault.professors.filter((p) => p.actionNeeded).length;
     return {
       totalInst: vault.institutes.length,
       contactedInst,
-      notContactedInst: vault.institutes.length - contactedInst,
       activeWarm,
       totalProfs: vault.professors.length,
       replies,
-      urgent,
     };
   }, [vault]);
 
+  // LOCKED VIEW
   if (!vault) {
     return (
-      <main className="min-h-screen flex items-center justify-center bg-zinc-950 text-zinc-100 p-4">
-        <div className="w-full max-w-md rounded-2xl border border-zinc-800 bg-zinc-900/80 p-8 shadow-2xl backdrop-blur">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
-              <ShieldCheck className="h-6 w-6" />
+      <main
+        className={`min-h-screen flex items-center justify-center p-4 transition-colors ${
+          dark ? "bg-zinc-950 text-zinc-100" : "bg-slate-50 text-slate-900"
+        }`}
+      >
+        <div
+          className={`w-full max-w-md rounded-2xl border p-7 shadow-xl ${
+            dark
+              ? "border-zinc-800 bg-zinc-900"
+              : "border-slate-200 bg-white"
+          }`}
+        >
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-3">
+              <div
+                className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
+                  dark
+                    ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-400"
+                    : "bg-emerald-50 border-emerald-200 text-emerald-600"
+                }`}
+              >
+                <ShieldCheck className="h-5 w-5" />
+              </div>
+              <div>
+                <h1 className="text-lg font-semibold">Ph.D. Tracker</h1>
+                <p
+                  className={`text-xs ${
+                    dark ? "text-zinc-400" : "text-slate-500"
+                  }`}
+                >
+                  Private • Encrypted
+                </p>
+              </div>
             </div>
-            <div>
-              <h1 className="text-xl font-semibold tracking-tight">
-                Private Ph.D. Vault
-              </h1>
-              <p className="text-xs text-zinc-400">
-                AES-256-GCM Encrypted • PBKDF2-SHA256 • Noindex
-              </p>
-            </div>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className={`rounded-lg border p-2 transition ${
+                dark
+                  ? "border-zinc-700 bg-zinc-800 text-zinc-200 hover:bg-zinc-700"
+                  : "border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200"
+              }`}
+              title={dark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+            >
+              {dark ? (
+                <Sun className="h-4 w-4" />
+              ) : (
+                <Moon className="h-4 w-4" />
+              )}
+            </button>
           </div>
 
           <form
@@ -312,7 +394,7 @@ export default function PhdVaultPage() {
             className="space-y-4"
             autoComplete="off"
           >
-            {/* Honeypot against automated form bots */}
+            {/* Honeypot against automated bots */}
             <div className="sr-only" aria-hidden="true">
               <label htmlFor="website_url">Website</label>
               <input
@@ -328,9 +410,11 @@ export default function PhdVaultPage() {
             <div>
               <label
                 htmlFor="vault-password"
-                className="block text-sm font-medium text-zinc-300 mb-1.5"
+                className={`block text-sm font-medium mb-1.5 ${
+                  dark ? "text-zinc-300" : "text-slate-700"
+                }`}
               >
-                Vault Password
+                Password
               </label>
               <div className="relative">
                 <input
@@ -338,15 +422,23 @@ export default function PhdVaultPage() {
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter password to decrypt..."
+                  placeholder="Enter password..."
                   disabled={unlocking || lockSecondsLeft > 0}
-                  className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 pr-11 text-sm text-zinc-100 placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
+                  className={`w-full rounded-xl border px-4 py-2.5 pr-11 text-sm focus:border-emerald-500 focus:outline-none ${
+                    dark
+                      ? "border-zinc-700 bg-zinc-950 text-zinc-100 placeholder-zinc-500"
+                      : "border-slate-300 bg-white text-slate-900 placeholder-slate-400"
+                  }`}
                   autoFocus
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-200"
+                  className={`absolute right-3 top-1/2 -translate-y-1/2 ${
+                    dark
+                      ? "text-zinc-400 hover:text-zinc-200"
+                      : "text-slate-400 hover:text-slate-700"
+                  }`}
                   aria-label="Toggle password visibility"
                 >
                   {showPassword ? (
@@ -359,8 +451,14 @@ export default function PhdVaultPage() {
             </div>
 
             {error && (
-              <div className="flex items-start gap-2 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-300">
-                <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
+              <div
+                className={`flex items-start gap-2 rounded-xl border p-3 text-xs ${
+                  dark
+                    ? "border-red-500/30 bg-red-500/10 text-red-300"
+                    : "border-red-200 bg-red-50 text-red-700"
+                }`}
+              >
+                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>{error}</span>
               </div>
             )}
@@ -372,256 +470,427 @@ export default function PhdVaultPage() {
             >
               <Lock className="h-4 w-4" />
               {unlocking
-                ? "Decrypting Vault..."
+                ? "Unlocking..."
                 : lockSecondsLeft > 0
                   ? `Locked (${lockSecondsLeft}s)`
-                  : "Unlock Ph.D. Tracker"}
+                  : "Open Tracker"}
             </button>
           </form>
-
-          <p className="mt-5 text-[11px] leading-relaxed text-zinc-500">
-            This route is excluded from search engines (`noindex, nofollow`) and
-            the public portfolio navigation. All records remain encrypted until
-            decrypted locally in your browser.
-          </p>
         </div>
       </main>
     );
   }
 
+  // UNLOCKED VIEW
   return (
-    <main className="min-h-screen bg-zinc-950 text-zinc-100 px-4 py-6 sm:px-8 print:bg-white print:text-black">
-      <div className="mx-auto max-w-7xl space-y-6">
-        {/* Header */}
-        <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-zinc-800 pb-5 print:border-zinc-300">
+    <main
+      className={`min-h-screen px-4 py-6 sm:px-8 transition-colors print:bg-white print:text-black ${
+        dark ? "bg-zinc-950 text-zinc-100" : "bg-slate-50 text-slate-900"
+      }`}
+    >
+      <div className="mx-auto max-w-6xl space-y-6">
+        {/* Clean Header */}
+        <header
+          className={`flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b pb-5 ${
+            dark ? "border-zinc-800" : "border-slate-200"
+          }`}
+        >
           <div>
-            <div className="flex items-center gap-2 text-xs text-emerald-400 font-medium mb-1 print:text-emerald-700">
-              <ShieldCheck className="h-4 w-4" />
-              <span>Private Encrypted Tracker • Sorted by NIRF Rank</span>
-            </div>
             <h1 className="text-2xl font-bold tracking-tight">
-              {vault.candidate.name} — Ph.D. Outreach Vault
+              Ph.D. Applications & Outreach
             </h1>
-            <p className="text-xs text-zinc-400 mt-1 print:text-zinc-600">
-              {vault.candidate.researchArea} | Last Synced:{" "}
-              {new Date(vault.lastSynced).toLocaleString()}
+            <p
+              className={`text-sm mt-1 ${
+                dark ? "text-zinc-400" : "text-slate-600"
+              }`}
+            >
+              {vault.candidate.name} • Sorted by NIRF Rank • Updated{" "}
+              {new Date(vault.lastSynced).toLocaleDateString()}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 print:hidden">
             <button
+              onClick={toggleTheme}
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium ${
+                dark
+                  ? "border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-zinc-200"
+                  : "border-slate-300 bg-white hover:bg-slate-100 text-slate-700"
+              }`}
+            >
+              {dark ? (
+                <>
+                  <Sun className="h-3.5 w-3.5" /> Light
+                </>
+              ) : (
+                <>
+                  <Moon className="h-3.5 w-3.5" /> Dark
+                </>
+              )}
+            </button>
+            <button
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 px-3 py-1.5 text-xs font-medium"
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium ${
+                dark
+                  ? "border-zinc-700 bg-zinc-900 hover:bg-zinc-800"
+                  : "border-slate-300 bg-white hover:bg-slate-100"
+              }`}
             >
               <Printer className="h-3.5 w-3.5" />
               Print / PDF
             </button>
             <button
               onClick={handleExportJson}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 px-3 py-1.5 text-xs font-medium"
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium ${
+                dark
+                  ? "border-zinc-700 bg-zinc-900 hover:bg-zinc-800"
+                  : "border-slate-300 bg-white hover:bg-slate-100"
+              }`}
             >
               <Download className="h-3.5 w-3.5" />
-              Export JSON
+              Backup
             </button>
             <button
               onClick={() => void handleResetToSynced()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-300"
-              title="Discard local browser edits and restore synced snapshot"
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium ${
+                dark
+                  ? "border-zinc-700 bg-zinc-900 hover:bg-zinc-800"
+                  : "border-slate-300 bg-white hover:bg-slate-100"
+              }`}
+              title="Restore latest synced data"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              Reset Edits
+              Reset
             </button>
             <button
               onClick={handleLock}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-red-600/20 border border-red-500/30 hover:bg-red-600/30 px-3 py-1.5 text-xs font-medium text-red-300"
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium ${
+                dark
+                  ? "bg-red-500/15 border-red-500/30 text-red-300 hover:bg-red-500/25"
+                  : "bg-red-50 border-red-200 text-red-700 hover:bg-red-100"
+              }`}
             >
               <LogOut className="h-3.5 w-3.5" />
-              Lock Vault
+              Lock
             </button>
           </div>
         </header>
 
-        {/* KPI Cards */}
+        {/* Simple 4-Card Summary */}
         {stats && (
-          <section className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-3.5">
-              <div className="text-xs text-zinc-400">NIRF Institutes</div>
-              <div className="mt-1 text-2xl font-bold">{stats.totalInst}</div>
-            </div>
-            <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-3.5">
-              <div className="text-xs text-zinc-400">Contacted</div>
-              <div className="mt-1 text-2xl font-bold text-sky-400">
-                {stats.contactedInst}
+          <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div
+              className={`rounded-xl border p-4 ${
+                dark
+                  ? "border-zinc-800 bg-zinc-900/70"
+                  : "border-slate-200 bg-white shadow-xs"
+              }`}
+            >
+              <div
+                className={`text-xs ${
+                  dark ? "text-zinc-400" : "text-slate-500"
+                }`}
+              >
+                Active & Warm Leads
               </div>
-            </div>
-            <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-3.5">
-              <div className="text-xs text-zinc-400">Active / Warm</div>
-              <div className="mt-1 text-2xl font-bold text-emerald-400">
+              <div className="mt-1 text-2xl font-bold text-emerald-500">
                 {stats.activeWarm}
               </div>
             </div>
-            <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-3.5">
-              <div className="text-xs text-zinc-400">Not Contacted</div>
-              <div className="mt-1 text-2xl font-bold text-zinc-400">
-                {stats.notContactedInst}
+            <div
+              className={`rounded-xl border p-4 ${
+                dark
+                  ? "border-zinc-800 bg-zinc-900/70"
+                  : "border-slate-200 bg-white shadow-xs"
+              }`}
+            >
+              <div
+                className={`text-xs ${
+                  dark ? "text-zinc-400" : "text-slate-500"
+                }`}
+              >
+                Institutes Contacted
               </div>
-            </div>
-            <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-3.5">
-              <div className="text-xs text-zinc-400">Profs Emailed</div>
               <div className="mt-1 text-2xl font-bold">
-                {stats.totalProfs}{" "}
-                <span className="text-xs font-normal text-emerald-400">
-                  ({stats.replies} replies)
+                {stats.contactedInst}{" "}
+                <span
+                  className={`text-sm font-normal ${
+                    dark ? "text-zinc-500" : "text-slate-400"
+                  }`}
+                >
+                  / {stats.totalInst}
                 </span>
               </div>
             </div>
-            <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-3.5">
-              <div className="text-xs text-red-300">Reply Needed</div>
-              <div className="mt-1 text-2xl font-bold text-red-400">
-                {stats.urgent}
+            <div
+              className={`rounded-xl border p-4 ${
+                dark
+                  ? "border-zinc-800 bg-zinc-900/70"
+                  : "border-slate-200 bg-white shadow-xs"
+              }`}
+            >
+              <div
+                className={`text-xs ${
+                  dark ? "text-zinc-400" : "text-slate-500"
+                }`}
+              >
+                Professor Replies
+              </div>
+              <div className="mt-1 text-2xl font-bold text-sky-500">
+                {stats.replies}{" "}
+                <span
+                  className={`text-sm font-normal ${
+                    dark ? "text-zinc-500" : "text-slate-400"
+                  }`}
+                >
+                  / {stats.totalProfs}
+                </span>
+              </div>
+            </div>
+            <div
+              className={`rounded-xl border p-4 ${
+                dark
+                  ? "border-zinc-800 bg-zinc-900/70"
+                  : "border-slate-200 bg-white shadow-xs"
+              }`}
+            >
+              <div
+                className={`text-xs ${
+                  dark ? "text-zinc-400" : "text-slate-500"
+                }`}
+              >
+                Next Key Milestone
+              </div>
+              <div className="mt-1 text-sm font-semibold">
+                UGC-NET JRF (14 Dec)
+              </div>
+              <div
+                className={`text-xs ${
+                  dark ? "text-zinc-400" : "text-slate-500"
+                }`}
+              >
+                Target: July/Aug 2027
               </div>
             </div>
           </section>
         )}
 
-        {/* Urgent Banner */}
-        <section className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div className="flex items-start gap-2.5 text-sm">
-            <AlertTriangle className="h-5 w-5 text-red-400 shrink-0 mt-0.5" />
-            <div>
-              <span className="font-semibold text-red-300">
-                Urgent Action:
-              </span>{" "}
-              <span className="text-zinc-200">
-                <strong>Prof. Urbi Chatterjee</strong> (IIT Kanpur,{" "}
-                <code>urbic@cse.iitk.ac.in</code>) asked on Dec 2:{" "}
-                <em>&ldquo;Did you apply this winter in our department?&rdquo;</em>
-              </span>
-            </div>
-          </div>
-          <span className="text-xs text-emerald-300 shrink-0">
-            IITH Call (5 Dec): Follow-up Pending
-          </span>
-        </section>
-
-        {/* Controls */}
+        {/* Simple Navigation Tabs & Search */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between print:hidden">
           <div className="flex flex-wrap gap-2">
-            <button
-              onClick={() => setActiveTab("institutes")}
-              className={`rounded-lg px-3.5 py-2 text-xs font-medium transition ${
-                activeTab === "institutes"
-                  ? "bg-emerald-600 text-white"
-                  : "bg-zinc-900 text-zinc-300 border border-zinc-800 hover:bg-zinc-800"
-              }`}
-            >
-              30 NIRF Institutes
-            </button>
-            <button
-              onClick={() => setActiveTab("professors")}
-              className={`rounded-lg px-3.5 py-2 text-xs font-medium transition ${
-                activeTab === "professors"
-                  ? "bg-emerald-600 text-white"
-                  : "bg-zinc-900 text-zinc-300 border border-zinc-800 hover:bg-zinc-800"
-              }`}
-            >
-              44 Professors (NIRF Sorted)
-            </button>
-            <button
-              onClick={() => setActiveTab("admissions")}
-              className={`rounded-lg px-3.5 py-2 text-xs font-medium transition ${
-                activeTab === "admissions"
-                  ? "bg-emerald-600 text-white"
-                  : "bg-zinc-900 text-zinc-300 border border-zinc-800 hover:bg-zinc-800"
-              }`}
-            >
-              Admissions & Earlier 2026
-            </button>
+            {[
+              { id: "highlights", label: "Active Leads" },
+              { id: "institutes", label: "30 Institutes (NIRF)" },
+              { id: "professors", label: "44 Professors" },
+              { id: "admissions", label: "Admissions" },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() =>
+                  setActiveTab(tab.id as typeof activeTab)
+                }
+                className={`rounded-lg px-3.5 py-2 text-xs font-medium transition ${
+                  activeTab === tab.id
+                    ? "bg-emerald-600 text-white"
+                    : dark
+                      ? "bg-zinc-900 text-zinc-300 border border-zinc-800 hover:bg-zinc-800"
+                      : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative">
-              <Search className="h-4 w-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search institute, professor, city..."
-                className="w-64 rounded-lg border border-zinc-800 bg-zinc-900 pl-9 pr-3 py-1.5 text-xs text-zinc-100 placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
-              />
+          {activeTab !== "highlights" && activeTab !== "admissions" && (
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="relative">
+                <Search
+                  className={`h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 ${
+                    dark ? "text-zinc-500" : "text-slate-400"
+                  }`}
+                />
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search..."
+                  className={`w-56 rounded-lg border pl-9 pr-3 py-1.5 text-xs focus:border-emerald-500 focus:outline-none ${
+                    dark
+                      ? "border-zinc-800 bg-zinc-900 text-zinc-100 placeholder-zinc-500"
+                      : "border-slate-300 bg-white text-slate-900 placeholder-slate-400"
+                  }`}
+                />
+              </div>
+
+              {activeTab === "institutes" && (
+                <select
+                  value={instFilter}
+                  onChange={(e) =>
+                    setInstFilter(e.target.value as typeof instFilter)
+                  }
+                  className={`rounded-lg border px-3 py-1.5 text-xs ${
+                    dark
+                      ? "border-zinc-800 bg-zinc-900 text-zinc-200"
+                      : "border-slate-300 bg-white text-slate-700"
+                  }`}
+                >
+                  <option value="all">All (30)</option>
+                  <option value="contacted">Contacted</option>
+                  <option value="not_contacted">Not Contacted</option>
+                </select>
+              )}
+
+              {activeTab === "professors" && (
+                <select
+                  value={profFilter}
+                  onChange={(e) =>
+                    setProfFilter(e.target.value as typeof profFilter)
+                  }
+                  className={`rounded-lg border px-3 py-1.5 text-xs ${
+                    dark
+                      ? "border-zinc-800 bg-zinc-900 text-zinc-200"
+                      : "border-slate-300 bg-white text-slate-700"
+                  }`}
+                >
+                  <option value="all">All (44)</option>
+                  <option value="replied">Replied</option>
+                  <option value="awaiting">Waiting Reply</option>
+                </select>
+              )}
             </div>
-
-            {activeTab === "institutes" && (
-              <select
-                value={instFilter}
-                onChange={(e) =>
-                  setInstFilter(e.target.value as typeof instFilter)
-                }
-                className="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-zinc-200"
-              >
-                <option value="all">All (30)</option>
-                <option value="action">Urgent / Active / Warm</option>
-                <option value="contacted">All Contacted</option>
-                <option value="not_contacted">Not Contacted</option>
-              </select>
-            )}
-
-            {activeTab === "professors" && (
-              <select
-                value={profFilter}
-                onChange={(e) =>
-                  setProfFilter(e.target.value as typeof profFilter)
-                }
-                className="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-zinc-200"
-              >
-                <option value="all">All (44)</option>
-                <option value="replied">Replied (15)</option>
-                <option value="action">Action Needed</option>
-                <option value="awaiting">Awaiting Reply</option>
-              </select>
-            )}
-          </div>
+          )}
         </div>
 
-        {/* Tab 1: 30 NIRF Institutes */}
+        {/* TAB 1: Active Leads (Easy Card View) */}
+        {activeTab === "highlights" && (
+          <div className="grid gap-4 md:grid-cols-2">
+            {activeLeads.map((lead) => (
+              <div
+                key={lead.rank}
+                className={`rounded-xl border p-5 space-y-3 ${
+                  dark
+                    ? "border-zinc-800 bg-zinc-900/60"
+                    : "border-slate-200 bg-white shadow-xs"
+                }`}
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <div
+                      className={`text-xs font-medium ${
+                        dark ? "text-zinc-400" : "text-slate-500"
+                      }`}
+                    >
+                      NIRF #{lead.rank} • Score {lead.score.toFixed(2)}
+                    </div>
+                    <h2 className="text-base font-semibold mt-0.5">
+                      {lead.institute}
+                    </h2>
+                  </div>
+                  <span
+                    className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium shrink-0 ${getBadgeClass(
+                      lead.priority,
+                      dark
+                    )}`}
+                  >
+                    {lead.status}
+                  </span>
+                </div>
+
+                <div
+                  className={`text-xs ${
+                    dark ? "text-zinc-300" : "text-slate-700"
+                  }`}
+                >
+                  <span className="font-medium">Contact:</span> {lead.faculty}
+                </div>
+
+                <div
+                  className={`rounded-lg p-3 text-xs leading-relaxed ${
+                    dark
+                      ? "bg-zinc-950/70 text-zinc-300"
+                      : "bg-slate-50 text-slate-700"
+                  }`}
+                >
+                  {lead.response}
+                </div>
+
+                <div className="flex items-center justify-between pt-1 text-xs">
+                  <span className="inline-flex items-center gap-1.5 font-medium text-emerald-500">
+                    <Clock className="h-3.5 w-3.5" />
+                    Next: {lead.nextFollowUp || "TBD"}
+                  </span>
+                  <button
+                    onClick={() => {
+                      setActiveTab("institutes");
+                      startEditing(lead);
+                    }}
+                    className={`inline-flex items-center gap-1 text-xs hover:underline ${
+                      dark ? "text-zinc-400" : "text-slate-500"
+                    }`}
+                  >
+                    <Edit3 className="h-3 w-3" /> Update
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* TAB 2: 30 Institutes (NIRF Sorted) */}
         {activeTab === "institutes" && (
-          <div className="overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-900/40">
+          <div
+            className={`overflow-x-auto rounded-xl border ${
+              dark
+                ? "border-zinc-800 bg-zinc-900/40"
+                : "border-slate-200 bg-white shadow-xs"
+            }`}
+          >
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-zinc-800 bg-zinc-900 text-zinc-400">
+              <thead
+                className={`border-b ${
+                  dark
+                    ? "border-zinc-800 bg-zinc-900 text-zinc-400"
+                    : "border-slate-200 bg-slate-50 text-slate-600"
+                }`}
+              >
                 <tr>
-                  <th className="px-3 py-3 font-medium">NIRF</th>
-                  <th className="px-3 py-3 font-medium">Institute</th>
-                  <th className="px-3 py-3 font-medium">Score</th>
-                  <th className="px-3 py-3 font-medium">Status</th>
-                  <th className="px-3 py-3 font-medium">Faculty / Contact</th>
-                  <th className="px-3 py-3 font-medium">Response / Review</th>
-                  <th className="px-3 py-3 font-medium">Next Follow-up</th>
-                  <th className="px-3 py-3 font-medium print:hidden">Edit</th>
+                  <th className="px-4 py-3 font-medium">NIRF</th>
+                  <th className="px-4 py-3 font-medium">Institute</th>
+                  <th className="px-4 py-3 font-medium">Status</th>
+                  <th className="px-4 py-3 font-medium">Latest Update</th>
+                  <th className="px-4 py-3 font-medium">Next Step</th>
+                  <th className="px-4 py-3 font-medium print:hidden">Edit</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800/70">
+              <tbody
+                className={`divide-y ${
+                  dark ? "divide-zinc-800/70" : "divide-slate-100"
+                }`}
+              >
                 {filteredInstitutes.map((inst) => {
                   const isEditing = editingRank === inst.rank && editDraft;
                   return (
                     <tr
                       key={inst.rank}
-                      className="hover:bg-zinc-900/60 align-top"
+                      className={`align-top ${
+                        dark ? "hover:bg-zinc-900/60" : "hover:bg-slate-50"
+                      }`}
                     >
-                      <td className="px-3 py-3 font-mono font-semibold text-zinc-300">
+                      <td className="px-4 py-3 font-mono font-semibold">
                         #{inst.rank}
                       </td>
-                      <td className="px-3 py-3">
-                        <div className="font-medium text-zinc-100">
-                          {inst.institute}
-                        </div>
-                        <div className="text-[11px] text-zinc-500">
-                          {inst.city}, {inst.state}
+                      <td className="px-4 py-3">
+                        <div className="font-medium">{inst.institute}</div>
+                        <div
+                          className={`text-[11px] ${
+                            dark ? "text-zinc-500" : "text-slate-500"
+                          }`}
+                        >
+                          {inst.city} • Score {inst.score.toFixed(2)}
                         </div>
                       </td>
-                      <td className="px-3 py-3 font-mono text-zinc-300">
-                        {inst.score.toFixed(2)}
-                      </td>
-                      <td className="px-3 py-3">
+                      <td className="px-4 py-3">
                         {isEditing ? (
                           <div className="space-y-1.5">
                             <input
@@ -632,7 +901,11 @@ export default function PhdVaultPage() {
                                   status: e.target.value,
                                 })
                               }
-                              className="w-36 rounded border border-zinc-700 bg-zinc-950 px-2 py-1 text-xs"
+                              className={`w-36 rounded border px-2 py-1 text-xs ${
+                                dark
+                                  ? "border-zinc-700 bg-zinc-950"
+                                  : "border-slate-300 bg-white"
+                              }`}
                             />
                             <select
                               value={editDraft.priority}
@@ -643,9 +916,12 @@ export default function PhdVaultPage() {
                                     .value as InstituteEntry["priority"],
                                 })
                               }
-                              className="w-36 rounded border border-zinc-700 bg-zinc-950 px-2 py-1 text-xs"
+                              className={`w-36 rounded border px-2 py-1 text-xs ${
+                                dark
+                                  ? "border-zinc-700 bg-zinc-950"
+                                  : "border-slate-300 bg-white"
+                              }`}
                             >
-                              <option value="urgent">Urgent</option>
                               <option value="active">Active</option>
                               <option value="warm">Warm</option>
                               <option value="contacted">Contacted</option>
@@ -654,30 +930,16 @@ export default function PhdVaultPage() {
                           </div>
                         ) : (
                           <span
-                            className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${PRIORITY_STYLES[inst.priority]}`}
+                            className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${getBadgeClass(
+                              inst.priority,
+                              dark
+                            )}`}
                           >
                             {inst.status}
                           </span>
                         )}
                       </td>
-                      <td className="px-3 py-3 max-w-[220px] text-zinc-300">
-                        {isEditing ? (
-                          <textarea
-                            rows={2}
-                            value={editDraft.faculty}
-                            onChange={(e) =>
-                              setEditDraft({
-                                ...editDraft,
-                                faculty: e.target.value,
-                              })
-                            }
-                            className="w-full rounded border border-zinc-700 bg-zinc-950 px-2 py-1 text-xs"
-                          />
-                        ) : (
-                          inst.faculty || "—"
-                        )}
-                      </td>
-                      <td className="px-3 py-3 max-w-[280px] text-zinc-300">
+                      <td className="px-4 py-3 max-w-sm">
                         {isEditing ? (
                           <textarea
                             rows={2}
@@ -688,20 +950,23 @@ export default function PhdVaultPage() {
                                 response: e.target.value,
                               })
                             }
-                            className="w-full rounded border border-zinc-700 bg-zinc-950 px-2 py-1 text-xs"
+                            className={`w-full rounded border px-2 py-1 text-xs ${
+                              dark
+                                ? "border-zinc-700 bg-zinc-950"
+                                : "border-slate-300 bg-white"
+                            }`}
                           />
                         ) : (
-                          <div>
-                            <div>{inst.response || "—"}</div>
-                            {inst.remarks && (
-                              <div className="mt-1 text-[11px] text-zinc-500">
-                                Note: {inst.remarks}
-                              </div>
-                            )}
-                          </div>
+                          <span
+                            className={
+                              dark ? "text-zinc-300" : "text-slate-700"
+                            }
+                          >
+                            {inst.response || "—"}
+                          </span>
                         )}
                       </td>
-                      <td className="px-3 py-3 text-zinc-300">
+                      <td className="px-4 py-3">
                         {isEditing ? (
                           <input
                             value={editDraft.nextFollowUp}
@@ -711,13 +976,17 @@ export default function PhdVaultPage() {
                                 nextFollowUp: e.target.value,
                               })
                             }
-                            className="w-32 rounded border border-zinc-700 bg-zinc-950 px-2 py-1 text-xs"
+                            className={`w-32 rounded border px-2 py-1 text-xs ${
+                              dark
+                                ? "border-zinc-700 bg-zinc-950"
+                                : "border-slate-300 bg-white"
+                            }`}
                           />
                         ) : (
                           inst.nextFollowUp || "—"
                         )}
                       </td>
-                      <td className="px-3 py-3 print:hidden">
+                      <td className="px-4 py-3 print:hidden">
                         {isEditing ? (
                           <div className="flex gap-1">
                             <button
@@ -732,7 +1001,11 @@ export default function PhdVaultPage() {
                                 setEditingRank(null);
                                 setEditDraft(null);
                               }}
-                              className="rounded bg-zinc-800 p-1.5 text-zinc-300 hover:bg-zinc-700"
+                              className={`rounded p-1.5 ${
+                                dark
+                                  ? "bg-zinc-800 text-zinc-300"
+                                  : "bg-slate-200 text-slate-700"
+                              }`}
                               title="Cancel"
                             >
                               <X className="h-3.5 w-3.5" />
@@ -741,8 +1014,12 @@ export default function PhdVaultPage() {
                         ) : (
                           <button
                             onClick={() => startEditing(inst)}
-                            className="rounded border border-zinc-700 p-1.5 text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800"
-                            title="Edit row"
+                            className={`rounded border p-1.5 ${
+                              dark
+                                ? "border-zinc-700 text-zinc-400 hover:text-zinc-100"
+                                : "border-slate-300 text-slate-500 hover:text-slate-900"
+                            }`}
+                            title="Edit"
                           >
                             <Edit3 className="h-3.5 w-3.5" />
                           </button>
@@ -756,71 +1033,94 @@ export default function PhdVaultPage() {
           </div>
         )}
 
-        {/* Tab 2: 44 Professors (NIRF Sorted) */}
+        {/* TAB 3: 44 Professors (NIRF Sorted) */}
         {activeTab === "professors" && (
-          <div className="overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-900/40">
+          <div
+            className={`overflow-x-auto rounded-xl border ${
+              dark
+                ? "border-zinc-800 bg-zinc-900/40"
+                : "border-slate-200 bg-white shadow-xs"
+            }`}
+          >
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-zinc-800 bg-zinc-900 text-zinc-400">
+              <thead
+                className={`border-b ${
+                  dark
+                    ? "border-zinc-800 bg-zinc-900 text-zinc-400"
+                    : "border-slate-200 bg-slate-50 text-slate-600"
+                }`}
+              >
                 <tr>
-                  <th className="px-3 py-3 font-medium">NIRF</th>
-                  <th className="px-3 py-3 font-medium">Institute</th>
-                  <th className="px-3 py-3 font-medium">Professor</th>
-                  <th className="px-3 py-3 font-medium">Email</th>
-                  <th className="px-3 py-3 font-medium">Sent</th>
-                  <th className="px-3 py-3 font-medium">Status</th>
-                  <th className="px-3 py-3 font-medium">Summary</th>
+                  <th className="px-4 py-3 font-medium">NIRF</th>
+                  <th className="px-4 py-3 font-medium">Institute</th>
+                  <th className="px-4 py-3 font-medium">Professor</th>
+                  <th className="px-4 py-3 font-medium">Email</th>
+                  <th className="px-4 py-3 font-medium">Status</th>
+                  <th className="px-4 py-3 font-medium">Summary</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800/70">
+              <tbody
+                className={`divide-y ${
+                  dark ? "divide-zinc-800/70" : "divide-slate-100"
+                }`}
+              >
                 {filteredProfessors.map((prof) => (
                   <tr
                     key={prof.id}
-                    className="hover:bg-zinc-900/60 align-top"
+                    className={`align-top ${
+                      dark ? "hover:bg-zinc-900/60" : "hover:bg-slate-50"
+                    }`}
                   >
-                    <td className="px-3 py-3 font-mono text-zinc-400">
-                      #{prof.nirfRank}
-                    </td>
-                    <td className="px-3 py-3 font-medium text-zinc-200">
-                      {prof.institute}
-                    </td>
-                    <td className="px-3 py-3">
-                      <div className="font-medium text-zinc-100">
-                        {prof.professor}
-                      </div>
-                      <div className="text-[11px] text-zinc-500">
+                    <td className="px-4 py-3 font-mono">#{prof.nirfRank}</td>
+                    <td className="px-4 py-3 font-medium">{prof.institute}</td>
+                    <td className="px-4 py-3">
+                      <div className="font-medium">{prof.professor}</div>
+                      <div
+                        className={`text-[11px] ${
+                          dark ? "text-zinc-500" : "text-slate-500"
+                        }`}
+                      >
                         {prof.dept}
                       </div>
                     </td>
-                    <td className="px-3 py-3">
+                    <td className="px-4 py-3">
                       <a
                         href={`mailto:${prof.email}`}
-                        className="inline-flex items-center gap-1 text-sky-400 hover:underline font-mono text-[11px]"
+                        className="inline-flex items-center gap-1 text-sky-500 hover:underline font-mono text-[11px]"
                       >
                         <Mail className="h-3 w-3" />
                         {prof.email}
                       </a>
                     </td>
-                    <td className="px-3 py-3 text-zinc-400 whitespace-nowrap">
-                      {prof.dateSent}
-                    </td>
-                    <td className="px-3 py-3">
-                      {prof.actionNeeded ? (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-red-500/30 bg-red-500/15 px-2.5 py-0.5 text-[11px] font-medium text-red-300">
-                          <AlertTriangle className="h-3 w-3" />
-                          {prof.status}
-                        </span>
-                      ) : prof.replied ? (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
+                    <td className="px-4 py-3">
+                      {prof.replied ? (
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
+                            dark
+                              ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-300"
+                              : "border-emerald-200 bg-emerald-50 text-emerald-700"
+                          }`}
+                        >
                           <CheckCircle2 className="h-3 w-3" />
                           {prof.status}
                         </span>
                       ) : (
-                        <span className="inline-block rounded-full border border-zinc-700 bg-zinc-800/70 px-2.5 py-0.5 text-[11px] text-zinc-400">
+                        <span
+                          className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] ${
+                            dark
+                              ? "border-zinc-700 bg-zinc-800 text-zinc-400"
+                              : "border-slate-200 bg-slate-100 text-slate-600"
+                          }`}
+                        >
                           {prof.status}
                         </span>
                       )}
                     </td>
-                    <td className="px-3 py-3 max-w-sm text-zinc-300">
+                    <td
+                      className={`px-4 py-3 max-w-sm ${
+                        dark ? "text-zinc-300" : "text-slate-700"
+                      }`}
+                    >
                       {prof.summary}
                     </td>
                   </tr>
@@ -830,26 +1130,42 @@ export default function PhdVaultPage() {
           </div>
         )}
 
-        {/* Tab 3: Admissions & Earlier 2026 */}
+        {/* TAB 4: Admissions */}
         {activeTab === "admissions" && (
           <div className="grid gap-4 md:grid-cols-2">
             {vault.formalAdmissions.map((item) => (
               <div
                 key={item.institute}
-                className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4 space-y-2"
+                className={`rounded-xl border p-5 space-y-2 ${
+                  dark
+                    ? "border-zinc-800 bg-zinc-900/60"
+                    : "border-slate-200 bg-white shadow-xs"
+                }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-semibold text-zinc-100">
-                    {item.institute}
-                  </h3>
-                  <span className="rounded-full border border-sky-500/30 bg-sky-500/15 px-2.5 py-0.5 text-[11px] text-sky-300">
+                  <h3 className="font-semibold">{item.institute}</h3>
+                  <span
+                    className={`rounded-full border px-2.5 py-0.5 text-[11px] ${
+                      dark
+                        ? "border-sky-500/30 bg-sky-500/15 text-sky-300"
+                        : "border-sky-200 bg-sky-50 text-sky-700"
+                    }`}
+                  >
                     {item.status}
                   </span>
                 </div>
-                <div className="text-xs text-zinc-400">
+                <div
+                  className={`text-xs ${
+                    dark ? "text-zinc-400" : "text-slate-500"
+                  }`}
+                >
                   {item.date} • Ref: <code>{item.reference}</code>
                 </div>
-                <p className="text-xs text-zinc-300 leading-relaxed">
+                <p
+                  className={`text-xs leading-relaxed ${
+                    dark ? "text-zinc-300" : "text-slate-700"
+                  }`}
+                >
                   {item.details}
                 </p>
               </div>
