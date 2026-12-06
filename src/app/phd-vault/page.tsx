@@ -128,6 +128,18 @@ export default function PhdVaultPage() {
     return () => clearInterval(timer);
   }, [guard.lockedUntil]);
 
+  useEffect(() => {
+    if (editingRank === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setEditingRank(null);
+        setEditDraft(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [editingRank]);
+
   function toggleTheme() {
     const next: ThemeMode = theme === "dark" ? "light" : "dark";
     setTheme(next);
