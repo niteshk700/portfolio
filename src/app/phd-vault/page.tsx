@@ -84,7 +84,7 @@ export default function PhdVaultPage() {
 
   const [vault, setVault] = useState<PhdVaultData | null>(null);
   const [activeTab, setActiveTab] = useState<
-    "highlights" | "institutes" | "professors" | "admissions"
+    "highlights" | "institutes" | "professors" | "foreign" | "admissions"
   >("highlights");
   const [search, setSearch] = useState("");
   const [instFilter, setInstFilter] = useState<
@@ -182,7 +182,15 @@ export default function PhdVaultPage() {
       const savedEdits = localStorage.getItem(STORAGE_DATA_KEY);
       if (savedEdits) {
         try {
-          setVault(JSON.parse(savedEdits) as PhdVaultData);
+          const parsed = JSON.parse(savedEdits) as PhdVaultData;
+          const serverTime = new Date(decrypted.lastSynced).getTime();
+          const localTime = new Date(parsed.lastSynced).getTime();
+          if (Number.isFinite(serverTime) && (!Number.isFinite(localTime) || serverTime > localTime)) {
+            localStorage.removeItem(STORAGE_DATA_KEY);
+            setVault(decrypted);
+          } else {
+            setVault(parsed);
+          }
         } catch {
           setVault(decrypted);
         }
@@ -674,14 +682,14 @@ export default function PhdVaultPage() {
                 Next Key Milestone
               </div>
               <div className="mt-1 text-sm font-semibold">
-                UGC-NET JRF (14 Dec)
+                Project JRF (IIT BHU)
               </div>
               <div
                 className={`text-xs ${
                   dark ? "text-zinc-400" : "text-slate-500"
                 }`}
               >
-                Target: July/Aug 2027
+                UGC-NET Asst. Prof. Qualified
               </div>
             </div>
           </section>
@@ -693,7 +701,8 @@ export default function PhdVaultPage() {
             {[
               { id: "highlights", label: "Active Leads" },
               { id: "institutes", label: "30 Institutes (NIRF)" },
-              { id: "professors", label: "44 Professors" },
+              { id: "professors", label: "44 Professors (India)" },
+              { id: "foreign", label: `Foreign (${vault.foreignOutreach?.length ?? 0})` },
               { id: "admissions", label: "Admissions" },
             ].map((tab) => (
               <button
@@ -1142,7 +1151,96 @@ export default function PhdVaultPage() {
           </div>
         )}
 
-        {/* TAB 4: Admissions */}
+        {/* TAB 4: Foreign Outreach (41) */}
+        {activeTab === "foreign" && (
+          <div
+            className={`overflow-x-auto rounded-xl border ${
+              dark
+                ? "border-zinc-800 bg-zinc-900/40"
+                : "border-slate-200 bg-white shadow-xs"
+            }`}
+          >
+            <table className="w-full text-left text-xs">
+              <thead
+                className={`border-b ${
+                  dark
+                    ? "border-zinc-800 bg-zinc-900 text-zinc-400"
+                    : "border-slate-200 bg-slate-50 text-slate-600"
+                }`}
+              >
+                <tr>
+                  <th className="px-4 py-3 font-medium">#</th>
+                  <th className="px-4 py-3 font-medium">Country</th>
+                  <th className="px-4 py-3 font-medium">University</th>
+                  <th className="px-4 py-3 font-medium">Professor</th>
+                  <th className="px-4 py-3 font-medium">Email</th>
+                  <th className="px-4 py-3 font-medium">Research Focus</th>
+                  <th className="px-4 py-3 font-medium">Status</th>
+                </tr>
+              </thead>
+              <tbody
+                className={`divide-y ${
+                  dark ? "divide-zinc-800/70" : "divide-slate-100"
+                }`}
+              >
+                {(vault.foreignOutreach ?? [])
+                  .filter((f) => {
+                    const q = search.trim().toLowerCase();
+                    if (!q) return true;
+                    return (
+                      f.country.toLowerCase().includes(q) ||
+                      f.university.toLowerCase().includes(q) ||
+                      f.professor.toLowerCase().includes(q) ||
+                      f.email.toLowerCase().includes(q) ||
+                      f.focus.toLowerCase().includes(q)
+                    );
+                  })
+                  .map((f) => (
+                    <tr
+                      key={f.id}
+                      className={`align-top ${
+                        dark ? "hover:bg-zinc-900/60" : "hover:bg-slate-50"
+                      }`}
+                    >
+                      <td className="px-4 py-3 font-mono">{f.id}</td>
+                      <td className="px-4 py-3">{f.country}</td>
+                      <td className="px-4 py-3 font-medium">{f.university}</td>
+                      <td className="px-4 py-3">{f.professor}</td>
+                      <td className="px-4 py-3">
+                        <a
+                          href={`mailto:${f.email}`}
+                          className="inline-flex items-center gap-1 text-sky-500 hover:underline font-mono text-[11px]"
+                        >
+                          <Mail className="h-3 w-3" />
+                          {f.email}
+                        </a>
+                      </td>
+                      <td
+                        className={`px-4 py-3 max-w-xs ${
+                          dark ? "text-zinc-300" : "text-slate-700"
+                        }`}
+                      >
+                        {f.focus}
+                      </td>
+                      <td className="px-4 py-3">
+                        <span
+                          className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] ${
+                            dark
+                              ? "border-sky-500/30 bg-sky-500/15 text-sky-300"
+                              : "border-sky-200 bg-sky-50 text-sky-700"
+                          }`}
+                        >
+                          {f.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {/* TAB 5: Admissions */}
         {activeTab === "admissions" && (
           <div className="grid gap-4 md:grid-cols-2">
             {vault.formalAdmissions.map((item) => (

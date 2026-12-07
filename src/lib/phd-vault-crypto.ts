@@ -47,6 +47,16 @@ export interface FormalAdmissionEntry {
   details: string;
 }
 
+export interface ForeignOutreachEntry {
+  id: number;
+  country: string;
+  university: string;
+  professor: string;
+  email: string;
+  focus: string;
+  status: string;
+}
+
 export interface PhdVaultData {
   lastSynced: string;
   candidate: {
@@ -58,6 +68,7 @@ export interface PhdVaultData {
   };
   institutes: InstituteEntry[];
   professors: ProfessorEntry[];
+  foreignOutreach?: ForeignOutreachEntry[];
   formalAdmissions: FormalAdmissionEntry[];
 }
 
