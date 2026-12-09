@@ -34,7 +34,9 @@ export interface ProfessorEntry {
   email: string;
   dateSent: string;
   replied: boolean;
+  bounced?: boolean;
   actionNeeded?: boolean;
+  priorityTag?: string;
   status: string;
   summary: string;
 }
@@ -68,6 +70,7 @@ export interface PhdVaultData {
   };
   institutes: InstituteEntry[];
   professors: ProfessorEntry[];
+  partTimeProfessors?: ProfessorEntry[];
   foreignOutreach?: ForeignOutreachEntry[];
   formalAdmissions: FormalAdmissionEntry[];
 }

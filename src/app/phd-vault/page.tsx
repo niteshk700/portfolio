@@ -69,6 +69,49 @@ function getBadgeClass(priority: InstituteEntry["priority"], dark: boolean) {
   }
 }
 
+function getInstituteMode(inst: InstituteEntry): "both" | "full_time" | "part_time" | "none" {
+  if (inst.priority === "pending") return "none";
+  const hasPartTime =
+    inst.rank === 3 ||
+    inst.rank === 8 ||
+    inst.rank === 30 ||
+    inst.status.toLowerCase().includes("part-time");
+  const hasFullTime =
+    [1, 3, 4, 5, 8, 10, 15, 16, 22].includes(inst.rank) &&
+    !inst.status.toLowerCase().includes("part-time");
+  if (hasFullTime && hasPartTime) return "both";
+  if (hasPartTime) return "part_time";
+  return "full_time";
+}
+
+function getModeBadge(mode: ReturnType<typeof getInstituteMode>, dark: boolean) {
+  switch (mode) {
+    case "both":
+      return {
+        label: "Full + Part-Time",
+        cls: dark
+          ? "bg-purple-500/15 text-purple-300 border-purple-500/30"
+          : "bg-purple-50 text-purple-700 border-purple-200",
+      };
+    case "part_time":
+      return {
+        label: "Part-Time",
+        cls: dark
+          ? "bg-indigo-500/15 text-indigo-300 border-indigo-500/30"
+          : "bg-indigo-50 text-indigo-700 border-indigo-200",
+      };
+    case "full_time":
+      return {
+        label: "Full-Time",
+        cls: dark
+          ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+          : "bg-emerald-50 text-emerald-700 border-emerald-200",
+      };
+    default:
+      return null;
+  }
+}
+
 export default function PhdVaultPage() {
   const [theme, setTheme] = useState<ThemeMode>("light");
   const [password, setPassword] = useState("");
@@ -84,15 +127,18 @@ export default function PhdVaultPage() {
 
   const [vault, setVault] = useState<PhdVaultData | null>(null);
   const [activeTab, setActiveTab] = useState<
-    "highlights" | "institutes" | "professors" | "foreign" | "admissions"
+    "highlights" | "institutes" | "professors" | "part_time" | "foreign" | "admissions"
   >("highlights");
   const [search, setSearch] = useState("");
   const [instFilter, setInstFilter] = useState<
-    "all" | "contacted" | "not_contacted"
+    "all" | "full_time" | "part_time" | "contacted" | "not_contacted"
   >("all");
   const [profFilter, setProfFilter] = useState<"all" | "replied" | "awaiting">(
     "all"
   );
+  const [ptFilter, setPtFilter] = useState<
+    "all" | "replied" | "awaiting" | "bounced"
+  >("all");
   const [editingRank, setEditingRank] = useState<number | null>(null);
   const [editDraft, setEditDraft] = useState<InstituteEntry | null>(null);
 
@@ -297,6 +343,13 @@ export default function PhdVaultPage() {
     return [...vault.institutes]
       .sort((a, b) => a.rank - b.rank)
       .filter((item) => {
+        const mode = getInstituteMode(item);
+        if (instFilter === "full_time" && mode !== "full_time" && mode !== "both") {
+          return false;
+        }
+        if (instFilter === "part_time" && mode !== "part_time" && mode !== "both") {
+          return false;
+        }
         if (instFilter === "contacted" && item.priority === "pending") {
           return false;
         }
@@ -332,6 +385,23 @@ export default function PhdVaultPage() {
       });
   }, [vault, search, profFilter]);
 
+  const filteredPartTime = useMemo(() => {
+    if (!vault?.partTimeProfessors) return [];
+    const q = search.trim().toLowerCase();
+    return [...vault.partTimeProfessors].filter((prof) => {
+      if (ptFilter === "replied" && !prof.replied) return false;
+      if (ptFilter === "bounced" && !prof.bounced) return false;
+      if (ptFilter === "awaiting" && (prof.replied || prof.bounced)) return false;
+      if (!q) return true;
+      return (
+        prof.professor.toLowerCase().includes(q) ||
+        prof.institute.toLowerCase().includes(q) ||
+        prof.email.toLowerCase().includes(q) ||
+        prof.summary.toLowerCase().includes(q)
+      );
+    });
+  }, [vault, search, ptFilter]);
+
   const stats = useMemo(() => {
     if (!vault) return null;
     const contactedInst = vault.institutes.filter(
@@ -341,12 +411,18 @@ export default function PhdVaultPage() {
       ["urgent", "active", "warm"].includes(i.priority)
     ).length;
     const replies = vault.professors.filter((p) => p.replied).length;
+    const ptList = vault.partTimeProfessors ?? [];
+    const ptReplies = ptList.filter((p) => p.replied).length;
+    const ptDelivered = ptList.filter((p) => !p.bounced).length;
     return {
       totalInst: vault.institutes.length,
       contactedInst,
       activeWarm,
       totalProfs: vault.professors.length,
       replies,
+      totalPartTime: ptList.length,
+      ptReplies,
+      ptDelivered,
     };
   }, [vault]);
 
@@ -654,7 +730,7 @@ export default function PhdVaultPage() {
                   dark ? "text-zinc-400" : "text-slate-500"
                 }`}
               >
-                Professor Replies
+                Full-Time Ph.D. (India)
               </div>
               <div className="mt-1 text-2xl font-bold text-sky-500">
                 {stats.replies}{" "}
@@ -663,7 +739,7 @@ export default function PhdVaultPage() {
                     dark ? "text-zinc-500" : "text-slate-400"
                   }`}
                 >
-                  / {stats.totalProfs}
+                  / {stats.totalProfs} replied
                 </span>
               </div>
             </div>
@@ -679,17 +755,17 @@ export default function PhdVaultPage() {
                   dark ? "text-zinc-400" : "text-slate-500"
                 }`}
               >
-                Next Key Milestone
+                Part-Time Ph.D. (India)
               </div>
-              <div className="mt-1 text-sm font-semibold">
-                Project JRF (IIT BHU)
-              </div>
-              <div
-                className={`text-xs ${
-                  dark ? "text-zinc-400" : "text-slate-500"
-                }`}
-              >
-                UGC-NET Asst. Prof. Qualified
+              <div className="mt-1 text-2xl font-bold text-indigo-500">
+                {stats.ptReplies}{" "}
+                <span
+                  className={`text-sm font-normal ${
+                    dark ? "text-zinc-500" : "text-slate-400"
+                  }`}
+                >
+                  / {stats.totalPartTime} ({stats.ptDelivered} delivered)
+                </span>
               </div>
             </div>
           </section>
@@ -701,7 +777,8 @@ export default function PhdVaultPage() {
             {[
               { id: "highlights", label: "Active Leads" },
               { id: "institutes", label: "30 Institutes (NIRF)" },
-              { id: "professors", label: "44 Professors (India)" },
+              { id: "professors", label: `Full-Time Ph.D. (${vault.professors.length})` },
+              { id: "part_time", label: `Part-Time Ph.D. (${vault.partTimeProfessors?.length ?? 0})` },
               { id: "foreign", label: `Foreign (${vault.foreignOutreach?.length ?? 0})` },
               { id: "admissions", label: "Admissions" },
             ].map((tab) => (
@@ -757,6 +834,8 @@ export default function PhdVaultPage() {
                   }`}
                 >
                   <option value="all">All (30)</option>
+                  <option value="full_time">Full-Time</option>
+                  <option value="part_time">Part-Time</option>
                   <option value="contacted">Contacted</option>
                   <option value="not_contacted">Not Contacted</option>
                 </select>
@@ -774,9 +853,30 @@ export default function PhdVaultPage() {
                       : "border-slate-300 bg-white text-slate-700"
                   }`}
                 >
-                  <option value="all">All (44)</option>
+                  <option value="all">All ({vault.professors.length})</option>
                   <option value="replied">Replied</option>
                   <option value="awaiting">Waiting Reply</option>
+                </select>
+              )}
+
+              {activeTab === "part_time" && (
+                <select
+                  value={ptFilter}
+                  onChange={(e) =>
+                    setPtFilter(e.target.value as typeof ptFilter)
+                  }
+                  className={`rounded-lg border px-3 py-1.5 text-xs ${
+                    dark
+                      ? "border-zinc-800 bg-zinc-900 text-zinc-200"
+                      : "border-slate-300 bg-white text-slate-700"
+                  }`}
+                >
+                  <option value="all">
+                    All ({vault.partTimeProfessors?.length ?? 0})
+                  </option>
+                  <option value="replied">Replied</option>
+                  <option value="awaiting">Waiting Reply</option>
+                  <option value="bounced">Bounced</option>
                 </select>
               )}
             </div>
@@ -902,7 +1002,19 @@ export default function PhdVaultPage() {
                         #{inst.rank}
                       </td>
                       <td className="px-4 py-3">
-                        <div className="font-medium">{inst.institute}</div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-medium">{inst.institute}</span>
+                          {(() => {
+                            const badge = getModeBadge(getInstituteMode(inst), dark);
+                            return badge ? (
+                              <span
+                                className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${badge.cls}`}
+                              >
+                                {badge.label}
+                              </span>
+                            ) : null;
+                          })()}
+                        </div>
                         <div
                           className={`text-[11px] ${
                             dark ? "text-zinc-500" : "text-slate-500"
@@ -1151,7 +1263,146 @@ export default function PhdVaultPage() {
           </div>
         )}
 
-        {/* TAB 4: Foreign Outreach (41) */}
+        {/* TAB 4: Part-Time Ph.D. Outreach (India) */}
+        {activeTab === "part_time" && (
+          <div className="space-y-3">
+            <div
+              className={`rounded-xl border px-4 py-3 text-xs ${
+                dark
+                  ? "border-indigo-500/30 bg-indigo-500/10 text-indigo-200"
+                  : "border-indigo-200 bg-indigo-50 text-indigo-800"
+              }`}
+            >
+              Framed under <strong>NITRA Technical Campus, Ghaziabad</strong> + formal NOC (Dec 8 & Dec 10 batches — zero overlap with Full-Time outreach).
+            </div>
+            <div
+              className={`overflow-x-auto rounded-xl border ${
+                dark
+                  ? "border-zinc-800 bg-zinc-900/40"
+                  : "border-slate-200 bg-white shadow-xs"
+              }`}
+            >
+              <table className="w-full text-left text-xs">
+                <thead
+                  className={`border-b ${
+                    dark
+                      ? "border-zinc-800 bg-zinc-900 text-zinc-400"
+                      : "border-slate-200 bg-slate-50 text-slate-600"
+                  }`}
+                >
+                  <tr>
+                    <th className="px-4 py-3 font-medium">Track</th>
+                    <th className="px-4 py-3 font-medium">Institute</th>
+                    <th className="px-4 py-3 font-medium">Professor</th>
+                    <th className="px-4 py-3 font-medium">Email</th>
+                    <th className="px-4 py-3 font-medium">Status</th>
+                    <th className="px-4 py-3 font-medium">Summary</th>
+                  </tr>
+                </thead>
+                <tbody
+                  className={`divide-y ${
+                    dark ? "divide-zinc-800/70" : "divide-slate-100"
+                  }`}
+                >
+                  {filteredPartTime.map((prof) => (
+                    <tr
+                      key={prof.id}
+                      className={`align-top ${
+                        dark ? "hover:bg-zinc-900/60" : "hover:bg-slate-50"
+                      }`}
+                    >
+                      <td className="px-4 py-3 font-mono">
+                        <span
+                          className={`inline-block rounded border px-1.5 py-0.5 text-[10px] font-semibold ${
+                            dark
+                              ? "border-indigo-500/30 bg-indigo-500/15 text-indigo-300"
+                              : "border-indigo-200 bg-indigo-50 text-indigo-700"
+                          }`}
+                        >
+                          {prof.priorityTag || "PT"}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="font-medium">{prof.institute}</div>
+                        {prof.nirfRank > 0 && (
+                          <div
+                            className={`text-[11px] ${
+                              dark ? "text-zinc-500" : "text-slate-500"
+                            }`}
+                          >
+                            NIRF #{prof.nirfRank}
+                          </div>
+                        )}
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="font-medium">{prof.professor}</div>
+                        <div
+                          className={`text-[11px] ${
+                            dark ? "text-zinc-500" : "text-slate-500"
+                          }`}
+                        >
+                          {prof.dept}
+                        </div>
+                      </td>
+                      <td className="px-4 py-3">
+                        <a
+                          href={`mailto:${prof.email}`}
+                          className="inline-flex items-center gap-1 text-sky-500 hover:underline font-mono text-[11px]"
+                        >
+                          <Mail className="h-3 w-3" />
+                          {prof.email}
+                        </a>
+                      </td>
+                      <td className="px-4 py-3">
+                        {prof.replied ? (
+                          <span
+                            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
+                              dark
+                                ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-300"
+                                : "border-emerald-200 bg-emerald-50 text-emerald-700"
+                            }`}
+                          >
+                            <CheckCircle2 className="h-3 w-3" />
+                            {prof.status}
+                          </span>
+                        ) : prof.bounced ? (
+                          <span
+                            className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
+                              dark
+                                ? "border-red-500/30 bg-red-500/15 text-red-300"
+                                : "border-red-200 bg-red-50 text-red-700"
+                            }`}
+                          >
+                            {prof.status}
+                          </span>
+                        ) : (
+                          <span
+                            className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] ${
+                              dark
+                                ? "border-zinc-700 bg-zinc-800 text-zinc-400"
+                                : "border-slate-200 bg-slate-100 text-slate-600"
+                            }`}
+                          >
+                            {prof.status}
+                          </span>
+                        )}
+                      </td>
+                      <td
+                        className={`px-4 py-3 max-w-sm ${
+                          dark ? "text-zinc-300" : "text-slate-700"
+                        }`}
+                      >
+                        {prof.summary}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 5: Foreign Outreach (41) */}
         {activeTab === "foreign" && (
           <div
             className={`overflow-x-auto rounded-xl border ${
