@@ -165,12 +165,12 @@ export const PUBLICATIONS: Publication[] = [
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
-    role: "Founder & CEO",
+    role: "Non-Executive Advisor & Director (Former CEO)",
     organization: "SarNit Infotech Pvt. Ltd.",
-    period: "2025 – Present",
+    period: "Dec 2026 – Present (CEO: 2025 – Dec 2026)",
     current: true,
     summary:
-      "Leading product architecture and full-stack engineering across four live platforms (Sangini Care, JobSetuu, SarNit ERP, SarNit HMS) and custom B2B software solutions.",
+      "Serving on the Board of Directors (DIN: 11252199, without remuneration) to provide strategic, technical, product architecture, and grant/incubation advisory guidance. Relinquished executive CEO office on 08 Dec 2026 (transitioned to Ms. Amrita Rajvansh as CEO & Mr. Mohit Kumar Sharma as COO) to focus on academics and Ph.D. research.",
   },
   {
     role: "Assistant Programmer & Student Project Coordinator",
@@ -206,11 +206,11 @@ export const EXPERIENCE: ExperienceItem[] = [
 
 export const STARTUP = {
   name: "SarNit Infotech Pvt. Ltd.",
-  role: "Founder & CEO",
+  role: "Non-Executive Advisor & Director",
   url: "https://sarnitinfotech.com",
   urlDisplay: "sarnitinfotech.com",
   summary:
-    "Product engineering startup building scalable SaaS platforms and custom full-stack web & mobile solutions.",
+    "Product engineering startup building scalable SaaS platforms and custom full-stack web & mobile solutions. Executive leadership: Ms. Amrita Rajvansh (CEO) & Mr. Mohit Kumar Sharma (COO); Nitesh Kumar serves as Non-Executive Advisor & Director (without remuneration, w.e.f. 08 Dec 2026).",
 };
 
 export const VENTURE_PRODUCTS: VentureProduct[] = [
