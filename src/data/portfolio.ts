@@ -170,7 +170,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     period: "Dec 2026 – Present (CEO: 2025 – Dec 2026)",
     current: true,
     summary:
-      "Serving on the Board of Directors (DIN: 11252199, without remuneration) to provide strategic, technical, product architecture, and grant/incubation advisory guidance. Relinquished executive CEO office on 08 Dec 2026 (transitioned to Ms. Amrita Rajvansh as CEO & Mr. Mohit Kumar Sharma as COO) to focus on academics and Ph.D. research.",
+      "Serving on the Board of Directors (DIN: 11252199, without remuneration) to provide strategic, technical, product architecture, and grant/incubation advisory guidance. Transitioned out of executive CEO responsibilities on 08 Dec 2026 to focus on academics and Ph.D. research.",
   },
   {
     role: "Assistant Programmer & Student Project Coordinator",
@@ -210,7 +210,7 @@ export const STARTUP = {
   url: "https://sarnitinfotech.com",
   urlDisplay: "sarnitinfotech.com",
   summary:
-    "Product engineering startup building scalable SaaS platforms and custom full-stack web & mobile solutions. Executive leadership: Ms. Amrita Rajvansh (CEO) & Mr. Mohit Kumar Sharma (COO); Nitesh Kumar serves as Non-Executive Advisor & Director (without remuneration, w.e.f. 08 Dec 2026).",
+    "Product engineering startup building scalable SaaS platforms and custom full-stack web & mobile solutions. Serving as Non-Executive Advisor & Director (without remuneration, w.e.f. 08 Dec 2026).",
 };
 
 export const VENTURE_PRODUCTS: VentureProduct[] = [
