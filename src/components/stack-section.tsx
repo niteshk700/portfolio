@@ -12,7 +12,7 @@ export function StackSection() {
       id="skills"
       className="border-b border-border bg-secondary/40 py-12 sm:py-16"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <Reveal>
           <div className="mb-6">
             <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent-foreground">

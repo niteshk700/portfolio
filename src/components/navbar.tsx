@@ -22,6 +22,28 @@ const NAV_LINKS = [
 export function Navbar() {
   const [themePref, setThemePref] = useState<ThemePref>("light");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeId, setActiveId] = useState<string>("");
+
+  useEffect(() => {
+    const sections = NAV_LINKS.map((l) =>
+      document.querySelector(l.href)
+    ).filter((el): el is Element => Boolean(el));
+    if (!sections.length) return;
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveId(`#${entry.target.id}`);
+          }
+        }
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0.01 }
+    );
+
+    sections.forEach((sec) => obs.observe(sec));
+    return () => obs.disconnect();
+  }, []);
 
   useEffect(() => {
     const applyTheme = (pref: ThemePref) => {
@@ -77,7 +99,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md transition-colors duration-300">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
         <a
           href="#"
           className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-primary transition-opacity hover:opacity-85"
@@ -96,7 +118,12 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-primary"
+              className={cn(
+                "text-sm font-medium transition-colors duration-200 hover:text-primary",
+                activeId === link.href
+                  ? "text-accent-foreground underline decoration-2 underline-offset-8"
+                  : "text-muted-foreground"
+              )}
             >
               {link.label}
             </a>
@@ -186,7 +213,7 @@ export function Navbar() {
       >
         <nav
           aria-label="Mobile navigation"
-          className="mx-auto grid max-w-6xl grid-cols-2 gap-2 px-4 py-4 sm:grid-cols-4 sm:px-6"
+          className="mx-auto grid max-w-7xl grid-cols-2 gap-2 px-4 py-4 sm:grid-cols-4 sm:px-6 lg:px-10"
         >
           {NAV_LINKS.map((link) => (
             <a

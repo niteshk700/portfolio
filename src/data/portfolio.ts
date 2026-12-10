@@ -232,17 +232,17 @@ export const RESEARCH_PROJECTS: ResearchProject[] = [
     linkLabel: "DOI: 10.54060/a2zjournals.jieee.231",
   },
   {
-    title: "Smart Milk Pan — IoT-Based Automation System",
-    period: "2025",
+    title: "Smart Milk Pan — IoT-Based Automation System (B.Tech Dissertation)",
+    period: "2024 – 2025",
     status: "Published",
     objective:
-      "Prevent milk overflow through automated embedded temperature sensing and real-time microcontroller control.",
+      "Automate milk boiling to prevent overheating, boil-over spillage, and energy waste across both gas and electric stove setups.",
     methodology:
-      "Sensor-driven embedded monitoring integrated with microcontroller actuation and IoT alerting.",
-    technologies: ["Embedded Systems", "Microcontrollers", "IoT", "Sensors"],
+      "Prototyped circuit logic on Arduino Nano (ATmega328P) and deployed on ESP8266 NodeMCU with a waterproof DS18B20 1-Wire temperature probe (±0.5°C accuracy), relay module, and an on-chip HTTP web server.",
+    technologies: ["ESP8266 NodeMCU", "Arduino Nano", "DS18B20", "Relay Module", "Embedded C/C++", "HTTP Web Server"],
     contribution:
-      "Implemented microcontroller sensor integration, control logic, and documented findings in a journal publication.",
-    outcome: "Published in IJIRT, Vol. 11, Issue 12 (May 2025).",
+      "Co-designed the hardware-software architecture, implemented real-time sensor polling and threshold-based relay cut-off in C/C++, and hosted the local Wi-Fi control interface on ESP8266.",
+    outcome: "Submitted as B.Tech Final Year Project (2024–2025) & published in IJIRT, Vol. 11, Issue 12 (May 2025).",
     link: "https://ijirt.org/article?manuscript=177504",
     linkLabel: "IJIRT Article",
   },
@@ -279,6 +279,9 @@ export const EDUCATION: EducationItem[] = [
     university:
       "Ministry of Textiles, Govt. of India • Affiliated with AKTU",
     period: "August 2021 – May 2025",
+    thesisTitle: "A Smart Milk Pan – An IoT-Based Project",
+    thesisDescription:
+      "Hardware & Software Implementation: Prototyped on Arduino Nano and deployed on ESP8266 NodeMCU (4 MB Flash, Wi-Fi) with a waterproof DS18B20 digital temperature probe (±0.5°C, 1-Wire) and relay module, controlled via Embedded C/C++ firmware and an on-device HTTP web server for automated boil-over prevention.",
   },
 ];
 

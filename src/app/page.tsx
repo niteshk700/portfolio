@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { Navbar } from "@/components/navbar";
+import { ProjectsSection } from "@/components/projects-section";
 import { PublicationsSection } from "@/components/publications-section";
+import { ResearchExplorer } from "@/components/research-explorer";
 import { Reveal } from "@/components/reveal";
 import { StackSection } from "@/components/stack-section";
 import { Badge } from "@/components/ui/badge";
@@ -15,7 +17,6 @@ import {
   EXPERIENCE,
   PROFILE,
   RESEARCH_INTERESTS,
-  RESEARCH_PROJECTS,
 } from "@/data/portfolio";
 import {
   ArrowUp,
@@ -27,7 +28,6 @@ import {
   Download,
   ExternalLink,
   FlaskConical,
-  FolderGit2,
   GraduationCap,
   Link2,
   Mail,
@@ -43,7 +43,7 @@ export default function Home() {
       <main>
         {/* HOME / HERO */}
         <section className="border-b border-border bg-background py-12 sm:py-16 lg:py-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
             <div className="grid items-center gap-10 lg:grid-cols-12">
               <div className="space-y-4 min-w-0 lg:col-span-8">
                 <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-3.5 py-1 text-xs font-medium text-primary">
@@ -168,7 +168,7 @@ export default function Home() {
           id="about"
           className="border-b border-border bg-secondary/40 py-12 sm:py-16"
         >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
             <Reveal>
               <div className="mb-6">
                 <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent-foreground">
@@ -218,7 +218,7 @@ export default function Home() {
 
         {/* RESEARCH INTERESTS */}
         <section className="border-b border-border bg-background py-12 sm:py-16">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
             <Reveal>
               <div className="mb-6">
                 <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent-foreground">
@@ -249,7 +249,7 @@ export default function Home() {
           id="research"
           className="border-b border-border bg-secondary/40 py-12 sm:py-16"
         >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
             <Reveal>
               <div className="mb-6">
                 <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent-foreground">
@@ -324,6 +324,10 @@ export default function Home() {
                   </ul>
                 </div>
               </div>
+
+              <div className="mt-6">
+                <ResearchExplorer />
+              </div>
             </Reveal>
           </div>
         </section>
@@ -332,106 +336,14 @@ export default function Home() {
         <PublicationsSection />
 
         {/* RESEARCH PROJECTS */}
-        <section
-          id="projects"
-          className="border-b border-border bg-secondary/40 py-12 sm:py-16"
-        >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <Reveal>
-              <div className="mb-6">
-                <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent-foreground">
-                  <FolderGit2 className="h-4 w-4" />
-                  <span>Applied Systems &amp; Studies</span>
-                </div>
-                <h2 className="text-2xl font-bold tracking-tight text-primary sm:text-3xl">
-                  Research Projects
-                </h2>
-              </div>
-
-              <div className="grid gap-5 md:grid-cols-2">
-                {RESEARCH_PROJECTS.map((proj) => (
-                  <Card
-                    key={proj.title}
-                    className="flex flex-col justify-between border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-foreground/40 hover:shadow-sm"
-                  >
-                    <CardHeader className="pb-3">
-                      <div className="mb-2 flex items-center justify-between gap-2">
-                        <Badge
-                          variant={
-                            proj.status === "Ongoing" ? "default" : "secondary"
-                          }
-                          className="font-mono text-xs"
-                        >
-                          {proj.status}
-                        </Badge>
-                        <span className="font-mono text-xs text-muted-foreground">
-                          {proj.period}
-                        </span>
-                      </div>
-                      <CardTitle className="text-lg leading-snug text-primary">
-                        {proj.title}
-                      </CardTitle>
-                    </CardHeader>
-
-                    <CardContent className="space-y-2.5 pt-0 text-justify text-sm text-foreground/85">
-                      <p>
-                        <strong className="text-primary">Objective:</strong>{" "}
-                        {proj.objective}
-                      </p>
-                      <p>
-                        <strong className="text-primary">Methodology:</strong>{" "}
-                        {proj.methodology}
-                      </p>
-                      <p>
-                        <strong className="text-primary">Contribution:</strong>{" "}
-                        {proj.contribution}
-                      </p>
-                      {proj.outcome && (
-                        <p>
-                          <strong className="text-primary">Outcome:</strong>{" "}
-                          {proj.outcome}
-                        </p>
-                      )}
-
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {proj.technologies.map((tech) => (
-                          <Badge
-                            key={tech}
-                            variant="outline"
-                            className="font-mono text-xs"
-                          >
-                            {tech}
-                          </Badge>
-                        ))}
-                      </div>
-
-                      {proj.link && (
-                        <div className="pt-1 text-left">
-                          <a
-                            href={proj.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 font-mono text-xs font-medium text-accent-foreground hover:underline"
-                          >
-                            <span>{proj.linkLabel ?? "View Reference"}</span>
-                            <ExternalLink className="h-3 w-3" />
-                          </a>
-                        </div>
-                      )}
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </Reveal>
-          </div>
-        </section>
+        <ProjectsSection />
 
         {/* EDUCATION */}
         <section
           id="education"
           className="border-b border-border bg-background py-12 sm:py-16"
         >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
             <Reveal>
               <div className="mb-6">
                 <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent-foreground">
@@ -495,7 +407,7 @@ export default function Home() {
           id="experience"
           className="border-b border-border bg-background py-12 sm:py-16"
         >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
             <Reveal>
               <div className="mb-6">
                 <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent-foreground">
@@ -550,7 +462,7 @@ export default function Home() {
           id="awards"
           className="border-b border-border bg-background py-12 sm:py-16"
         >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
             <Reveal>
               <div className="mb-6">
                 <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent-foreground">
@@ -593,7 +505,7 @@ export default function Home() {
 
         {/* CONTACT & RESEARCH COLLABORATION */}
         <footer id="contact" className="bg-secondary/40 py-12 sm:py-16">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
             <Reveal>
               <Card className="border border-border bg-card shadow-xs">
                 <CardContent className="space-y-4 p-6 sm:p-8">
