@@ -99,7 +99,15 @@ export default function Home() {
                   className={buttonVariants({ variant: "secondary" })}
                 >
                   <Download className="mr-2 h-4 w-4" />
-                  ATS Resume
+                  Academic CV (PDF)
+                </a>
+                <a
+                  href={`${BASE_PATH}/Nitesh_Kumar_Academic_CV.docx`}
+                  download="Nitesh_Kumar_Academic_CV.docx"
+                  className={buttonVariants({ variant: "outline" })}
+                >
+                  <Download className="mr-2 h-4 w-4" />
+                  CV (DOCX)
                 </a>
               </div>
             </div>
