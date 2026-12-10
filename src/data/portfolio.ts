@@ -78,7 +78,7 @@ export const PROFILE = {
   aboutParagraphs: [
     "I am a Computer Science & Engineering postgraduate researcher currently pursuing my M.Tech at RD Engineering College, affiliated with Dr. A.P.J. Abdul Kalam Technical University (AKTU), following a B.Tech in Computer Science & Engineering from NITRA Technical Campus, Ghaziabad.",
     "In June 2026, I qualified the UGC-NET examination in Computer Science & Applications (92.58 Percentile), establishing eligibility for both Assistant Professor appointments and Ph.D. admissions. Alongside my graduate studies, I serve as Assistant Programmer and Student Project Coordinator at NITRA Technical Campus, where I conduct Web Design laboratory instruction, mentor undergraduate engineering projects, and build institutional software systems.",
-    "Prior to and alongside my academic role, I worked as a Software Developer at Innobitsystems and led technology architecture at SarNit Infotech Pvt. Ltd. before stepping down from executive CEO duties on 08 December 2026 to transition into a Non-Executive Board Director and Technology Advisor role dedicated to doctoral research and teaching. My doctoral research goals center on Edge Artificial Intelligence, TinyML, and efficient machine learning on embedded hardware.",
+    "Prior to my current institutional role, I worked as a Software Developer at Innobitsystems and led software engineering at SarNit Infotech Pvt. Ltd. before stepping down from executive duties in December 2026 to focus full-time on my graduate research and academic career. My doctoral research goals center on Edge Artificial Intelligence, TinyML, and efficient machine learning on embedded hardware.",
   ],
   ugcNet: {
     title: "UGC-NET Qualified (June 2026) — Assistant Professor & Ph.D.",
@@ -291,12 +291,12 @@ export const EXPERIENCE: ExperienceItem[] = [
       "Conduct Web Design laboratory sessions and mentor undergraduate B.Tech student mini projects (HTML, CSS, JavaScript, MVC, Git, REST APIs); coordinate IIC innovation activities and CodSoc'25. Built internal institutional portals, a Document Management System (DMS), and an Inventory/Indent platform using Laravel and MySQL.",
   },
   {
-    role: "Non-Executive Advisor & Board Director (Former CEO)",
+    role: "Founder & Former CEO",
     organization: "SarNit Infotech Pvt. Ltd.",
-    period: "Dec 2026 – Present (CEO: 2025 – Dec 2026)",
-    current: true,
+    period: "2025 – December 2026",
+    current: false,
     summary:
-      "Currently serving as a Non-Executive Board Director and Technology Advisor (without remuneration, w.e.f. 08 Dec 2026) providing technical and product architecture guidance after stepping down from executive CEO duties to focus on doctoral research and academic teaching. Previously led product engineering across four software platforms.",
+      "Led product architecture and software engineering across four platforms before stepping down from executive responsibilities on 08 Dec 2026 to focus on M.Tech research, academic teaching, and Ph.D. admissions.",
   },
   {
     role: "Software Developer",
@@ -315,8 +315,8 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     role: "Independent Software & IoT Developer",
     organization: "Freelance Engineering Practice",
-    period: "June 2022 – Present",
-    current: true,
+    period: "June 2022 – June 2025",
+    current: false,
     summary:
       "Designed and deployed 25+ web, mobile, and ESP8266/ESP32 IoT systems across Python, C++, React.js, Next.js, Node.js, and Laravel.",
   },
