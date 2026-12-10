@@ -107,13 +107,6 @@ export const PUBLICATIONS: Publication[] = [
     pdfUrl: "https://jieee.a2zjournals.com/index.php/ieee/article/download/231/178",
   },
   {
-    id: 2,
-    title: "Artificial Intelligence-Based Dashboard for Solar Energy Generation Data Prediction",
-    date: "July 2026",
-    type: "Conference",
-    venue: "ICETA-2026, NITRA Technical Campus, Ghaziabad",
-  },
-  {
     id: 3,
     title: "Effective Utilization of Predictive AI and Aerial Traffic Intelligence System for Urban Traffic Management",
     date: "February 2026",
