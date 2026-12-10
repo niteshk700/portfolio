@@ -25,61 +25,52 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --color-shade-light: var(--shade-light);
-  --color-shade-dark: var(--shade-dark);
-  --color-shade-accent: var(--shade-accent);
-  --color-shade-tint: var(--shade-tint);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
 }
 
-/* Strictly 2 Colors (Stone/Pine-Black + Deep Emerald) across 4 Shades */
+/* Academic Palette: Navy (#142B4A), Blue (#2563EB), White (#FFFFFF), Light (#F5F7FA), Text (#263445), Secondary (#64748B) */
 :root {
-  --shade-light: #FAFAF9;
-  --shade-dark: #141715;
-  --shade-accent: #065F46;
-  --shade-tint: #E6F4EF;
-
-  --background: var(--shade-light);
-  --foreground: var(--shade-dark);
-  --card: var(--shade-light);
-  --card-foreground: var(--shade-dark);
-  --popover: var(--shade-light);
-  --popover-foreground: var(--shade-dark);
-  --primary: var(--shade-accent);
-  --primary-foreground: var(--shade-light);
-  --secondary: var(--shade-tint);
-  --secondary-foreground: var(--shade-dark);
-  --muted: var(--shade-tint);
-  --muted-foreground: var(--shade-dark);
-  --accent: var(--shade-tint);
-  --accent-foreground: var(--shade-accent);
-  --border: var(--shade-tint);
-  --input: var(--shade-tint);
-  --ring: var(--shade-accent);
+  --background: #FFFFFF;
+  --foreground: #263445;
+  --card: #FFFFFF;
+  --card-foreground: #263445;
+  --popover: #FFFFFF;
+  --popover-foreground: #263445;
+  --primary: #142B4A;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F5F7FA;
+  --secondary-foreground: #142B4A;
+  --muted: #F5F7FA;
+  --muted-foreground: #64748B;
+  --accent: #EFF6FF;
+  --accent-foreground: #2563EB;
+  --border: #E2E8F0;
+  --input: #E2E8F0;
+  --ring: #2563EB;
   --radius: 0.5rem;
 }
 
 .dark {
-  --background: var(--shade-dark);
-  --foreground: var(--shade-light);
-  --card: var(--shade-dark);
-  --card-foreground: var(--shade-light);
-  --popover: var(--shade-dark);
-  --popover-foreground: var(--shade-light);
-  --primary: var(--shade-tint);
-  --primary-foreground: var(--shade-dark);
-  --secondary: var(--shade-accent);
-  --secondary-foreground: var(--shade-light);
-  --muted: var(--shade-accent);
-  --muted-foreground: var(--shade-tint);
-  --accent: var(--shade-accent);
-  --accent-foreground: var(--shade-light);
-  --border: var(--shade-accent);
-  --input: var(--shade-accent);
-  --ring: var(--shade-tint);
+  --background: #0B1320;
+  --foreground: #E2E8F0;
+  --card: #111C2E;
+  --card-foreground: #E2E8F0;
+  --popover: #111C2E;
+  --popover-foreground: #E2E8F0;
+  --primary: #60A5FA;
+  --primary-foreground: #0B1320;
+  --secondary: #16243A;
+  --secondary-foreground: #E2E8F0;
+  --muted: #16243A;
+  --muted-foreground: #94A3B8;
+  --accent: #1E3A5F;
+  --accent-foreground: #93C5FD;
+  --border: #1E293B;
+  --input: #1E293B;
+  --ring: #60A5FA;
 }
 
 @layer base {

@@ -4,11 +4,30 @@ export interface Publication {
   id: number;
   title: string;
   date: string;
-  type: "Conference" | "Journal";
+  year: string;
+  category: "Journal" | "Conference Paper" | "Conference Presentation";
   venue: string;
+  volumeIssue?: string;
+  pages?: string;
+  isbn?: string;
+  doi?: string;
+  doiUrl?: string;
   url?: string;
   linkLabel?: string;
   pdfUrl?: string;
+}
+
+export interface ResearchProject {
+  title: string;
+  period: string;
+  status: "Ongoing" | "Published" | "Presented";
+  objective: string;
+  methodology: string;
+  technologies: string[];
+  contribution: string;
+  outcome?: string;
+  link?: string;
+  linkLabel?: string;
 }
 
 export interface ExperienceItem {
@@ -22,8 +41,10 @@ export interface ExperienceItem {
 export interface EducationItem {
   degree: string;
   institution: string;
+  university: string;
   period: string;
-  highlight?: string;
+  thesisTitle?: string;
+  thesisDescription?: string;
 }
 
 export interface SkillGroup {
@@ -32,160 +53,265 @@ export interface SkillGroup {
   items: string[];
 }
 
-export interface VentureProduct {
-  name: string;
-  category: string;
-  description: string;
-  tech: string[];
-  url: string;
-}
-
 export const PROFILE = {
   name: "Nitesh Kumar",
-  tagline:
-    "M.Tech Scholar (CSE) | UGC-NET Qualified (Assistant Professor & Ph.D.) | Edge AI & IoT Researcher",
-  location: "Ghaziabad, UP, India",
+  headline:
+    "Computer Science Researcher | Edge AI | TinyML | Embedded Machine Learning",
+  subtitle:
+    "M.Tech Scholar in Computer Science & Engineering | UGC-NET Qualified (92.58 Percentile)",
+  location: "Ghaziabad, Uttar Pradesh, India",
   email: "niteshkumar.gkp@gmail.com",
   phone: "+91-7007943478",
   linkedin: "https://linkedin.com/in/niteshk700",
   linkedinDisplay: "linkedin.com/in/niteshk700",
+  github: "https://github.com/niteshk700",
+  githubDisplay: "github.com/niteshk700",
   scholar: "https://scholar.google.com/citations?user=TnQZsqkAAAAJ",
   scholarDisplay: "Google Scholar",
   website: "https://nitesh.yourdev.in",
   websiteDisplay: "nitesh.yourdev.in",
   photo: `${BASE_PATH}/images/profile-emerald.jpg`,
-  objective:
-    "M.Tech (CSE) Scholar and UGC-NET Qualified Researcher in Computer Science & Engineering and AI, currently in the final year at RD Engineering College and serving as Assistant Programmer at NITRA Technical Campus. Qualified UGC-NET in Computer Science & Applications (June 2026, 92.58 Percentile) for Assistant Professor and Ph.D. admission. Research focuses on TinyML, Edge AI, reproducible microcontroller benchmarking (ESP32/ESP8266), and IoT systems.",
+  shortSummary:
+    "Computer Science & Engineering M.Tech Scholar at RD Engineering College (AKTU) and Assistant Programmer at NITRA Technical Campus (Ministry of Textiles, Govt. of India). Qualified UGC-NET in Computer Science & Applications (June 2026, 92.58 Percentile) for Assistant Professor and Ph.D. admission. My research focuses on Edge AI, TinyML, and benchmarking quantized neural networks on resource-constrained microcontrollers (ESP32 and ESP8266).",
+  aboutParagraphs: [
+    "I am a Computer Science & Engineering postgraduate researcher currently pursuing my M.Tech at RD Engineering College, affiliated with Dr. A.P.J. Abdul Kalam Technical University (AKTU), following a B.Tech in Computer Science & Engineering from NITRA Technical Campus, Ghaziabad.",
+    "In June 2026, I qualified the UGC-NET examination in Computer Science & Applications (92.58 Percentile), establishing eligibility for both Assistant Professor appointments and Ph.D. admissions. Alongside my graduate studies, I serve as Assistant Programmer and Student Project Coordinator at NITRA Technical Campus, where I conduct Web Design laboratory instruction, mentor undergraduate engineering projects, and build institutional software systems.",
+    "Prior to and alongside my academic role, I worked as a Software Developer at Innobitsystems and led technology architecture at SarNit Infotech Pvt. Ltd. before stepping down from executive CEO duties on 08 December 2026 to transition into a Non-Executive Board Director and Technology Advisor role dedicated to doctoral research and teaching. My doctoral research goals center on Edge Artificial Intelligence, TinyML model quantization, and reproducible evaluation of machine learning models on low-power embedded hardware.",
+  ],
   ugcNet: {
     title: "UGC-NET Qualified (June 2026) — Assistant Professor & Ph.D.",
-    subtitle:
-      "Qualified for Assistant Professor & Ph.D. Admission in Computer Science & Applications",
+    subject: "Computer Science & Applications",
     percentile: "92.58 Percentile",
-    agency: "NTA",
+    agency: "National Testing Agency (NTA)",
+    eligibility: "Qualified for Assistant Professor and Ph.D. Admission",
   },
-  researchAreas: [
-    "TinyML & Edge AI",
-    "ESP32 / ESP8266 Benchmarking",
-    "Model Quantization",
-    "IoT & Cyber-Physical Systems",
-    "Predictive AI Analytics",
-    "Scalable Web Architecture",
-  ],
-  metrics: [
-    { label: "UGC-NET Percentile", value: "92.58" },
-    { label: "Publications", value: "07" },
-    { label: "Live Products", value: "04" },
-    { label: "Apps Deployed", value: "25+" },
-  ],
 };
 
-export const EDUCATION: EducationItem[] = [
-  {
-    degree: "M.Tech in Computer Science & Engineering",
-    institution: "RD Engineering College, Ghaziabad (AKTU)",
-    period: "June 2025 – Present",
-    highlight:
-      "Dissertation: Reproducible Benchmarking of TinyML Models on ESP32 and ESP8266 — profiling INT8/float32 quantization, peak SRAM/Flash, and inference latency.",
-  },
-  {
-    degree: "B.Tech in Computer Science & Engineering",
-    institution: "NITRA Technical Campus, Ghaziabad (Ministry of Textiles, Govt. of India)",
-    period: "August 2021 – May 2025",
-  },
+export const RESEARCH_INTERESTS: string[] = [
+  "Edge Artificial Intelligence",
+  "Tiny Machine Learning (TinyML)",
+  "Embedded Machine Learning",
+  "Resource-Constrained AI",
+  "Model Quantization and Compression",
+  "AI-Based IoT Systems",
+  "Efficient Neural Network Deployment",
+  "Intelligent Embedded Systems",
 ];
+
+export const CURRENT_RESEARCH = {
+  title: "Benchmarking TinyML Models on ESP32 and ESP8266",
+  status: "Ongoing M.Tech Thesis Research (2025 – Present)",
+  motivation:
+    "Deploying deep learning models on ultra-low-power microcontrollers enables privacy-preserving, low-latency inference at the network edge without continuous cloud connectivity. However, severe SRAM and Flash constraints make deployment feasibility highly sensitive to model architecture and quantization choices.",
+  problemStatement:
+    "Existing microcontroller machine learning studies often lack standardized, reproducible evaluation across heterogeneous low-cost hardware. Developers and researchers need consistent empirical comparisons of how quantization schemes affect memory footprints, execution latency, and predictive accuracy on widely deployed ESP-series microcontrollers.",
+  objectives: [
+    "Design a standardized, reproducible benchmarking pipeline for deploying and profiling neural network models on ESP32 and ESP8266.",
+    "Quantitatively compare post-training INT8 quantized models against FP32 baselines across identical workloads.",
+    "Profile peak SRAM consumption, Flash binary footprint, per-inference latency, and classification accuracy under strict resource constraints.",
+  ],
+  researchQuestions: [
+    "What memory (SRAM/Flash) reductions and inference speedups are achieved by INT8 quantization relative to FP32 on ESP32 and ESP8266?",
+    "How do hardware architecture differences between ESP32 and ESP8266 affect deployment feasibility and latency stability for TinyML workloads?",
+    "What accuracy trade-offs arise across quantized model variants on resource-constrained embedded targets?",
+  ],
+  methodology: [
+    "Hardware Platforms: Espressif ESP32 and ESP8266 microcontroller development boards.",
+    "Model Variants: FP32 baseline models versus INT8 quantized models via TensorFlow Lite for Microcontrollers (TFLite Micro).",
+    "Profiling Metrics: Peak RAM usage, Flash memory footprint, inference latency (per-sample timing), and model accuracy.",
+    "Current Progress: Benchmarking pipeline design and experimental evaluation are actively ongoing as part of the M.Tech dissertation; finalized empirical results will be reported upon completion of all hardware trials.",
+  ],
+};
 
 export const PUBLICATIONS: Publication[] = [
   {
     id: 1,
-    title: "Artificial Intelligence-Based Dashboard for Solar Energy Generation Data Prediction",
+    title:
+      "Artificial Intelligence-Based Dashboard for Solar Energy Generation Data Prediction",
     date: "September 2026",
-    type: "Journal",
+    year: "2026",
+    category: "Journal",
     venue:
-      "Journal of Informatics Electrical and Electronics Engineering (JIEEE), Vol. 7, Issue 3, pp. 1–13 • DOI: 10.54060/a2zjournals.jieee.231",
+      "Journal of Informatics Electrical and Electronics Engineering (JIEEE)",
+    volumeIssue: "Vol. 7, Issue 3",
+    pages: "pp. 1–13",
+    doi: "10.54060/a2zjournals.jieee.231",
+    doiUrl: "https://doi.org/10.54060/a2zjournals.jieee.231",
     url: "https://jieee.a2zjournals.com/index.php/ieee/article/view/231",
     linkLabel: "Article Page",
     pdfUrl: "https://jieee.a2zjournals.com/index.php/ieee/article/download/231/178",
   },
   {
-    id: 3,
-    title: "Effective Utilization of Predictive AI and Aerial Traffic Intelligence System for Urban Traffic Management",
-    date: "February 2026",
-    type: "Conference",
-    venue: "7th ICTDISBP 2026, IMS Ghaziabad",
-    url: "https://www.imsuc.ac.in/images/7-international-conference.jpeg",
-    linkLabel: "Conference Portal",
-  },
-  {
-    id: 4,
-    title: "Public Transport and Traffic System Using AI Techniques with Drone-Based Traffic Monitoring",
-    date: "December 2025",
-    type: "Conference",
-    venue:
-      "ACET-2025, GNIOT Greater Noida • 7th ICTDISBP 2026 Proceedings, IMS Ghaziabad (p. 26)",
-    pdfUrl: `${BASE_PATH}/papers/ICTDISBP_2026_Public_Transport_AI_Drone_Abstract.pdf`,
-  },
-  {
-    id: 5,
+    id: 2,
     title: "A SMART MILK PAN: An IoT-Based Project",
     date: "May 2025",
-    type: "Journal",
-    venue: "International Journal of Innovative Research in Technology (IJIRT), Vol. 11, Issue 12",
+    year: "2025",
+    category: "Journal",
+    venue:
+      "International Journal of Innovative Research in Technology (IJIRT)",
+    volumeIssue: "Vol. 11, Issue 12",
     url: "https://ijirt.org/article?manuscript=177504",
     linkLabel: "Article Page",
     pdfUrl: "https://ijirt.org/publishedpaper/IJIRT177504_PAPER.pdf",
   },
   {
-    id: 6,
+    id: 3,
+    title:
+      "Effective Utilization of Predictive AI and Aerial Traffic Intelligence System for Urban Traffic Management",
+    date: "February 2026",
+    year: "2026",
+    category: "Conference Paper",
+    venue: "7th International Conference (ICTDISBP 2026), IMS Ghaziabad",
+    url: "https://www.imsuc.ac.in/images/7-international-conference.jpeg",
+    linkLabel: "Conference Portal",
+  },
+  {
+    id: 4,
+    title:
+      "Public Transport and Traffic System Using AI Techniques with Drone-Based Traffic Monitoring",
+    date: "December 2025",
+    year: "2025",
+    category: "Conference Paper",
+    venue:
+      "ACET-2025, GNIOT Greater Noida; 7th ICTDISBP 2026 Proceedings, IMS Ghaziabad",
+    pages: "p. 26",
+    pdfUrl: `${BASE_PATH}/papers/ICTDISBP_2026_Public_Transport_AI_Drone_Abstract.pdf`,
+  },
+  {
+    id: 5,
     title: "A Review on Public Transport and Traffic System Using AI Techniques",
     date: "February 2025",
-    type: "Conference",
+    year: "2025",
+    category: "Conference Presentation",
     venue: "International Conference on Sustainable Future, IPEM Ghaziabad",
     url: "https://nitratextile.org/research-papers/",
     linkLabel: "NITRA Index",
   },
   {
-    id: 7,
+    id: 6,
     title: "Cyberwar as a New Battlefield",
     date: "April 2024",
-    type: "Conference",
-    venue:
-      "Proceedings of 2nd ISCMCTR-2024, MITS Gwalior • Bharti Publications (ISBN: 978-93-48059-79-6), pp. 106–110",
+    year: "2024",
+    category: "Conference Paper",
+    venue: "Proceedings of 2nd ISCMCTR-2024, MITS Gwalior (Bharti Publications)",
+    pages: "pp. 106–110",
+    isbn: "978-93-48059-79-6",
     url: "https://sites.google.com/mitsgwalior.in/iscmctr-2025",
     linkLabel: "Conference Site",
     pdfUrl: `${BASE_PATH}/papers/Cyberwar_as_a_New_Battlefield_ISCMCTR_2024.pdf`,
   },
 ];
 
+export const RESEARCH_PROJECTS: ResearchProject[] = [
+  {
+    title: "Benchmarking TinyML Models on ESP32 and ESP8266",
+    period: "2025 – Present",
+    status: "Ongoing",
+    objective:
+      "Establish a reproducible benchmarking methodology to evaluate quantized TinyML deployment feasibility on ultra-constrained microcontrollers.",
+    methodology:
+      "Post-training INT8 quantization vs. FP32 baseline profiling of RAM/Flash footprints, per-inference latency, and classification accuracy.",
+    technologies: ["ESP32", "ESP8266", "TinyML", "TFLite Micro", "Python", "C++"],
+    contribution:
+      "Lead researcher designing the evaluation pipeline, firmware harness, and cross-device profiling methodology as M.Tech thesis work.",
+    outcome: "Ongoing experimental evaluation; results will be published upon completion.",
+  },
+  {
+    title: "AI-Based Solar Energy Generation Prediction Dashboard",
+    period: "2026",
+    status: "Published",
+    objective:
+      "Forecast solar energy generation patterns and present actionable performance analytics through an interactive web dashboard.",
+    methodology:
+      "Applied machine learning forecasting models integrated with time-series solar data visualization.",
+    technologies: ["Python", "Machine Learning", "Predictive Analytics", "Web Dashboard"],
+    contribution:
+      "Designed the forecasting pipeline, analytical dashboard interface, and authored the peer-reviewed journal paper.",
+    outcome: "Published in JIEEE, Vol. 7, Issue 3, pp. 1–13 (Sept 2026).",
+    link: "https://doi.org/10.54060/a2zjournals.jieee.231",
+    linkLabel: "DOI: 10.54060/a2zjournals.jieee.231",
+  },
+  {
+    title: "Smart Milk Pan — IoT-Based Automation System",
+    period: "2025",
+    status: "Published",
+    objective:
+      "Prevent milk overflow through automated embedded temperature sensing and real-time microcontroller control.",
+    methodology:
+      "Sensor-driven embedded monitoring integrated with microcontroller actuation and IoT alerting.",
+    technologies: ["Embedded Systems", "Microcontrollers", "IoT", "Sensors"],
+    contribution:
+      "Implemented microcontroller sensor integration, control logic, and documented findings in a journal publication.",
+    outcome: "Published in IJIRT, Vol. 11, Issue 12 (May 2025).",
+    link: "https://ijirt.org/article?manuscript=177504",
+    linkLabel: "IJIRT Article",
+  },
+  {
+    title: "Predictive AI & Drone-Based Urban Traffic Intelligence",
+    period: "2025 – 2026",
+    status: "Presented",
+    objective:
+      "Examine predictive AI techniques paired with aerial/drone-based monitoring for urban traffic and public transport optimization.",
+    methodology:
+      "Literature synthesis and conceptual modeling of predictive traffic analytics and aerial sensing workflows.",
+    technologies: ["Predictive AI", "Intelligent Transport", "Drone Monitoring"],
+    contribution:
+      "Conducted literature review, system conceptualization, and presented papers at national and international conferences.",
+    outcome: "Presented at 7th ICTDISBP 2026 (IMS Ghaziabad) & ACET-2025 (GNIOT).",
+    link: `${BASE_PATH}/papers/ICTDISBP_2026_Public_Transport_AI_Drone_Abstract.pdf`,
+    linkLabel: "Conference Abstract PDF",
+  },
+];
+
+export const EDUCATION: EducationItem[] = [
+  {
+    degree: "M.Tech in Computer Science & Engineering",
+    institution: "RD Engineering College, Ghaziabad",
+    university: "Dr. A.P.J. Abdul Kalam Technical University (AKTU)",
+    period: "June 2025 – Present (Ongoing)",
+    thesisTitle: "Benchmarking TinyML Models on ESP32 and ESP8266",
+    thesisDescription:
+      "Evaluating INT8 quantization versus FP32 models across RAM and Flash utilization, inference latency, and model accuracy on resource-constrained microcontrollers.",
+  },
+  {
+    degree: "B.Tech in Computer Science & Engineering",
+    institution: "NITRA Technical Campus, Ghaziabad",
+    university:
+      "Ministry of Textiles, Govt. of India • Affiliated with AKTU",
+    period: "August 2021 – May 2025",
+  },
+];
+
 export const EXPERIENCE: ExperienceItem[] = [
   {
-    role: "Non-Executive Advisor & Director (Former CEO)",
+    role: "Assistant Programmer & Student Project Coordinator",
+    organization: "NITRA Technical Campus, Ghaziabad",
+    period: "July 2025 – Present",
+    current: true,
+    summary:
+      "Conduct Web Design laboratory sessions and mentor undergraduate B.Tech student mini projects (HTML, CSS, JavaScript, MVC, Git, REST APIs); coordinate IIC innovation activities and CodSoc'25. Built internal institutional portals, a Document Management System (DMS), and an Inventory/Indent platform using Laravel and MySQL.",
+  },
+  {
+    role: "Non-Executive Advisor & Board Director (Former CEO)",
     organization: "SarNit Infotech Pvt. Ltd.",
     period: "Dec 2026 – Present (CEO: 2025 – Dec 2026)",
     current: true,
     summary:
-      "Serving on the Board of Directors (DIN: 11252199, without remuneration) to provide strategic, technical, product architecture, and grant/incubation advisory guidance. Transitioned out of executive CEO responsibilities on 08 Dec 2026 to focus on academics and Ph.D. research.",
-  },
-  {
-    role: "Assistant Programmer & Student Project Coordinator",
-    organization: "NITRA Technical Campus",
-    period: "July 2025 – Present",
-    current: true,
-    summary:
-      "Web Design Lab Instructor & Mini Project Mentor for B.Tech students; engineered institutional portals, DMS, and Inventory systems (Laravel/MySQL); IIC & CodSoc'25 Coordinator.",
+      "Currently serving as a Non-Executive Board Director and Technology Advisor (without remuneration, w.e.f. 08 Dec 2026) providing technical and product architecture guidance after stepping down from executive CEO duties to focus on doctoral research and academic teaching. Previously led product engineering across four software platforms.",
   },
   {
     role: "Software Developer",
     organization: "Innobitsystems, Noida",
     period: "November 2024 – June 2025",
     summary:
-      "Engineered scalable frontend architectures using React.js, TypeScript, and Redux with modular REST API integration and code-splitting.",
+      "Developed modular web application frontends using React.js, TypeScript, Redux, and REST APIs with a focus on responsive design and performance optimization.",
   },
   {
     role: "AI Content & Curriculum Intern",
     organization: "Adobe & De Pedagogics, Noida",
     period: "April 2024 – October 2024",
     summary:
-      "Delivered 35+ interactive sessions on generative AI, Adobe Express, and prompt engineering to 3,200+ students across KVS, DPS, and premier institutions.",
+      "Delivered 35+ live instructional workshops on generative AI, Adobe Express, and prompt design to 3,200+ students across KVS, DPS, and partner institutions.",
   },
   {
     role: "Independent Software & IoT Developer",
@@ -193,78 +319,45 @@ export const EXPERIENCE: ExperienceItem[] = [
     period: "June 2022 – Present",
     current: true,
     summary:
-      "Built and deployed 25+ full-stack web, mobile, and ESP8266/ESP32 IoT systems across React.js, Next.js, Node.js, Python, and Laravel.",
-  },
-];
-
-export const STARTUP = {
-  name: "SarNit Infotech Pvt. Ltd.",
-  role: "Non-Executive Advisor & Director",
-  url: "https://sarnitinfotech.com",
-  urlDisplay: "sarnitinfotech.com",
-  summary:
-    "Product engineering startup building scalable SaaS platforms and custom full-stack web & mobile solutions. Serving as Non-Executive Advisor & Director (without remuneration, w.e.f. 08 Dec 2026).",
-};
-
-export const VENTURE_PRODUCTS: VentureProduct[] = [
-  {
-    name: "Sangini Care",
-    category: "HealthTech",
-    description:
-      "Women's menstrual health and wellness companion with cycle tracking, symptom insights, and privacy-first offline storage.",
-    tech: ["Mobile & Web", "Offline Sync"],
-    url: "https://sanginicare.com/",
-  },
-  {
-    name: "JobSetuu",
-    category: "HRTech & AI",
-    description:
-      "High-throughput job discovery platform with semantic search, indexing pipelines, and real-time WhatsApp alerts.",
-    tech: ["Next.js", "Node.js", "Elasticsearch", "Docker"],
-    url: "https://jobsetuu.com/",
-  },
-  {
-    name: "SarNit ERP",
-    category: "Enterprise SaaS",
-    description:
-      "SME business management platform featuring GST-compliant invoicing, ledger tracking, and real-time inventory.",
-    tech: ["ERP", "GST Billing", "Inventory"],
-    url: "https://sarniterp.com/",
-  },
-  {
-    name: "SarNit HMS",
-    category: "Healthcare",
-    description:
-      "Hospital management system for OPD registration, queue management, digital health records, and medical billing.",
-    tech: ["OPD & EMR", "Clinical Workflows"],
-    url: "https://sarnithms.com/",
+      "Designed and deployed 25+ web, mobile, and ESP8266/ESP32 IoT systems across Python, C++, React.js, Next.js, Node.js, and Laravel.",
   },
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
+    id: "programming",
+    label: "Programming & Computer Science",
+    items: ["Python", "C++", "JavaScript (ES6+)", "TypeScript", "Data Structures & Algorithms", "REST APIs"],
+  },
+  {
+    id: "aiml",
+    label: "Artificial Intelligence & Machine Learning",
+    items: ["Machine Learning", "Neural Networks", "Model Quantization (INT8 / FP32)", "Predictive Analytics"],
+  },
+  {
+    id: "tinyml",
+    label: "Edge AI & TinyML",
+    items: ["TinyML", "TensorFlow Lite for Microcontrollers (TFLite Micro)", "On-Device Inference", "Model Compression"],
+  },
+  {
     id: "embedded",
-    label: "Embedded, IoT & AI",
-    items: ["ESP32", "ESP8266", "TinyML", "TFLite Micro", "Quantization", "Python", "C++"],
+    label: "Embedded Systems & IoT",
+    items: ["ESP32", "ESP8266", "Microcontroller Programming", "Sensor Integration", "IoT Automation"],
   },
   {
-    id: "web",
-    label: "Languages & Web",
-    items: [
-      "TypeScript",
-      "JavaScript",
-      "React.js",
-      "Next.js",
-      "Node.js",
-      "Redux",
-      "Laravel",
-      "REST APIs",
-    ],
+    id: "methodology",
+    label: "Research Methodology",
+    items: ["Literature Synthesis", "Experimental Design", "Technical Writing", "Academic Publishing"],
   },
   {
-    id: "devops",
-    label: "Databases & DevOps",
-    items: ["MySQL", "MongoDB", "Docker", "Git", "GitHub", "Linux", "Jira"],
+    id: "evaluation",
+    label: "Experimental Evaluation",
+    items: ["RAM & Flash Profiling", "Inference Latency Measurement", "Cross-Device Benchmarking", "Accuracy Trade-off Analysis"],
+  },
+  {
+    id: "software",
+    label: "Software Engineering & Tools",
+    items: ["React.js", "Next.js", "Node.js", "Laravel", "MySQL", "MongoDB", "Docker", "Git", "GitHub", "Linux"],
   },
 ];
 
@@ -277,10 +370,11 @@ export const CERTIFICATIONS = [
 export const AWARDS = [
   {
     title: "Employee of the Year Award (2025–26)",
-    issuer: "Northern India Textile Research Association (NITRA), Ministry of Textiles, Govt. of India",
+    issuer:
+      "Northern India Textile Research Association (NITRA), Ministry of Textiles, Govt. of India",
     date: "September 2026",
     detail:
-      "Awarded Certificate of Achievement & Plaque by Director General Dr. M. S. Parmar at NITRA's 21st Convocation; featured in Sach Kahoon and Manaswi Vani.",
+      "Awarded Certificate of Achievement & Plaque at NITRA's 21st Convocation; featured in Sach Kahoon and Manaswi Vani.",
   },
   {
     title: "2nd Prize — Golden Jubilee Logo Design Competition",
@@ -294,13 +388,13 @@ export const AWARDS = [
     issuer: "Friend's Computer, Ghaziabad",
     date: "March 2024",
     detail:
-      "Recognized for outstanding contribution to a live web project using modern web frameworks, extra-hour commitment, and dedication.",
+      "Recognized for outstanding contribution to a live web project using modern web frameworks and dedicated delivery.",
   },
   {
     title: "Director's Letter of Appreciation (Project Excellence)",
     issuer: "NITRA Technical Campus, Ghaziabad",
     date: "January 2024",
     detail:
-      "Commended by Director Dr. Arindam Basu for outstanding college project execution, intellectual curiosity, and commitment to excellence.",
+      "Commended for outstanding college project execution, intellectual curiosity, and commitment to excellence.",
   },
 ];
