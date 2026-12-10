@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title:
     "Nitesh Kumar – Computer Science Researcher | Edge AI, TinyML & Embedded Machine Learning",
   description:
-    "Academic and research profile of Nitesh Kumar: M.Tech Scholar in Computer Science & Engineering, UGC-NET Qualified (92.58 Percentile), and Edge AI / TinyML researcher working on ESP32 and ESP8266 model benchmarking.",
+    "Academic and research profile of Nitesh Kumar: M.Tech Scholar in Computer Science & Engineering, UGC-NET Qualified (92.58 Percentile), and Edge AI / TinyML researcher.",
   keywords: [
     "Nitesh Kumar Computer Science Researcher",
     "Edge AI Researcher",
@@ -25,8 +25,7 @@ export const metadata: Metadata = {
     "UGC NET Computer Science",
     "Ph.D. Computer Science",
     "Embedded AI",
-    "ESP32 Machine Learning",
-    "TinyML Benchmarking",
+    "Internet of Things",
   ],
   alternates: {
     canonical: "https://nitesh.yourdev.in/",

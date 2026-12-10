@@ -72,11 +72,11 @@ export const PROFILE = {
   websiteDisplay: "nitesh.yourdev.in",
   photo: `${BASE_PATH}/images/profile-emerald.jpg`,
   shortSummary:
-    "Computer Science & Engineering M.Tech Scholar at RD Engineering College (AKTU) and Assistant Programmer at NITRA Technical Campus (Ministry of Textiles, Govt. of India). Qualified UGC-NET in Computer Science & Applications (June 2026, 92.58 Percentile) for Assistant Professor and Ph.D. admission. My research focuses on Edge AI, TinyML, and benchmarking quantized neural networks on resource-constrained microcontrollers (ESP32 and ESP8266).",
+    "Computer Science & Engineering M.Tech Scholar at RD Engineering College (AKTU) and Assistant Programmer at NITRA Technical Campus (Ministry of Textiles, Govt. of India). Qualified UGC-NET in Computer Science & Applications (June 2026, 92.58 Percentile) for Assistant Professor and Ph.D. admission. My research focuses on Edge AI, TinyML, embedded systems, and resource-constrained machine learning.",
   aboutParagraphs: [
     "I am a Computer Science & Engineering postgraduate researcher currently pursuing my M.Tech at RD Engineering College, affiliated with Dr. A.P.J. Abdul Kalam Technical University (AKTU), following a B.Tech in Computer Science & Engineering from NITRA Technical Campus, Ghaziabad.",
     "In June 2026, I qualified the UGC-NET examination in Computer Science & Applications (92.58 Percentile), establishing eligibility for both Assistant Professor appointments and Ph.D. admissions. Alongside my graduate studies, I serve as Assistant Programmer and Student Project Coordinator at NITRA Technical Campus, where I conduct Web Design laboratory instruction, mentor undergraduate engineering projects, and build institutional software systems.",
-    "Prior to and alongside my academic role, I worked as a Software Developer at Innobitsystems and led technology architecture at SarNit Infotech Pvt. Ltd. before stepping down from executive CEO duties on 08 December 2026 to transition into a Non-Executive Board Director and Technology Advisor role dedicated to doctoral research and teaching. My doctoral research goals center on Edge Artificial Intelligence, TinyML model quantization, and reproducible evaluation of machine learning models on low-power embedded hardware.",
+    "Prior to and alongside my academic role, I worked as a Software Developer at Innobitsystems and led technology architecture at SarNit Infotech Pvt. Ltd. before stepping down from executive CEO duties on 08 December 2026 to transition into a Non-Executive Board Director and Technology Advisor role dedicated to doctoral research and teaching. My doctoral research goals center on Edge Artificial Intelligence, TinyML, and efficient machine learning on embedded hardware.",
   ],
   ugcNet: {
     title: "UGC-NET Qualified (June 2026) — Assistant Professor & Ph.D.",
@@ -99,27 +99,21 @@ export const RESEARCH_INTERESTS: string[] = [
 ];
 
 export const CURRENT_RESEARCH = {
-  title: "Benchmarking TinyML Models on ESP32 and ESP8266",
-  status: "Ongoing M.Tech Thesis Research (2025 – Present)",
+  title: "Edge AI & Embedded Machine Learning (M.Tech Research)",
+  status: "Ongoing M.Tech Research (Manuscript Under Review)",
   motivation:
-    "Deploying deep learning models on ultra-low-power microcontrollers enables privacy-preserving, low-latency inference at the network edge without continuous cloud connectivity. However, severe SRAM and Flash constraints make deployment feasibility highly sensitive to model architecture and quantization choices.",
+    "My graduate research investigates efficient deployment of machine learning models on resource-constrained embedded hardware and Internet of Things (IoT) devices.",
   problemStatement:
-    "Existing microcontroller machine learning studies often lack standardized, reproducible evaluation across heterogeneous low-cost hardware. Developers and researchers need consistent empirical comparisons of how quantization schemes affect memory footprints, execution latency, and predictive accuracy on widely deployed ESP-series microcontrollers.",
+    "Detailed research methodology, experimental setup, and manuscript text are intentionally omitted here as the work is currently under peer review.",
   objectives: [
-    "Design a standardized, reproducible benchmarking pipeline for deploying and profiling neural network models on ESP32 and ESP8266.",
-    "Quantitatively compare post-training INT8 quantized models against FP32 baselines across identical workloads.",
-    "Profile peak SRAM consumption, Flash binary footprint, per-inference latency, and classification accuracy under strict resource constraints.",
+    "Explore resource-efficient AI deployment on low-power microcontrollers.",
+    "Study trade-offs between model size, execution speed, and accuracy on embedded targets.",
   ],
   researchQuestions: [
-    "What memory (SRAM/Flash) reductions and inference speedups are achieved by INT8 quantization relative to FP32 on ESP32 and ESP8266?",
-    "How do hardware architecture differences between ESP32 and ESP8266 affect deployment feasibility and latency stability for TinyML workloads?",
-    "What accuracy trade-offs arise across quantized model variants on resource-constrained embedded targets?",
+    "How can machine learning workloads be optimized for ultra-low-memory embedded devices?",
   ],
   methodology: [
-    "Hardware Platforms: Espressif ESP32 and ESP8266 microcontroller development boards.",
-    "Model Variants: FP32 baseline models versus INT8 quantized models via TensorFlow Lite for Microcontrollers (TFLite Micro).",
-    "Profiling Metrics: Peak RAM usage, Flash memory footprint, inference latency (per-sample timing), and model accuracy.",
-    "Current Progress: Benchmarking pipeline design and experimental evaluation are actively ongoing as part of the M.Tech dissertation; finalized empirical results will be reported upon completion of all hardware trials.",
+    "Ongoing M.Tech research (manuscript currently under peer review; technical details omitted to preserve review integrity).",
   ],
 };
 
@@ -204,17 +198,17 @@ export const PUBLICATIONS: Publication[] = [
 
 export const RESEARCH_PROJECTS: ResearchProject[] = [
   {
-    title: "Benchmarking TinyML Models on ESP32 and ESP8266",
+    title: "Edge AI & Embedded Machine Learning (M.Tech Research)",
     period: "2025 – Present",
     status: "Ongoing",
     objective:
-      "Establish a reproducible benchmarking methodology to evaluate quantized TinyML deployment feasibility on ultra-constrained microcontrollers.",
+      "Investigate efficient machine learning deployment on resource-constrained embedded devices.",
     methodology:
-      "Post-training INT8 quantization vs. FP32 baseline profiling of RAM/Flash footprints, per-inference latency, and classification accuracy.",
-    technologies: ["ESP32", "ESP8266", "TinyML", "TFLite Micro", "Python", "C++"],
+      "Experimental evaluation of lightweight neural models on microcontroller hardware (details withheld while manuscript is under peer review).",
+    technologies: ["Edge AI", "TinyML", "Embedded Systems", "Python", "C++"],
     contribution:
-      "Lead researcher designing the evaluation pipeline, firmware harness, and cross-device profiling methodology as M.Tech thesis work.",
-    outcome: "Ongoing experimental evaluation; results will be published upon completion.",
+      "Lead postgraduate researcher conducting ongoing M.Tech research.",
+    outcome: "Manuscript currently under peer review.",
   },
   {
     title: "AI-Based Solar Energy Generation Prediction Dashboard",
@@ -269,9 +263,9 @@ export const EDUCATION: EducationItem[] = [
     institution: "RD Engineering College, Ghaziabad",
     university: "Dr. A.P.J. Abdul Kalam Technical University (AKTU)",
     period: "June 2025 – Present (Ongoing)",
-    thesisTitle: "Benchmarking TinyML Models on ESP32 and ESP8266",
+    thesisTitle: "Edge AI & Embedded Machine Learning (Ongoing)",
     thesisDescription:
-      "Evaluating INT8 quantization versus FP32 models across RAM and Flash utilization, inference latency, and model accuracy on resource-constrained microcontrollers.",
+      "Postgraduate research in resource-constrained machine learning on embedded hardware (manuscript under peer review; details omitted).",
   },
   {
     degree: "B.Tech in Computer Science & Engineering",
