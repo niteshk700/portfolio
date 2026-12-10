@@ -55,7 +55,7 @@ export const PROFILE = {
   websiteDisplay: "nitesh.yourdev.in",
   photo: `${BASE_PATH}/images/profile-emerald.jpg`,
   objective:
-    "Prospective Assistant Professor and Full-Time Ph.D. applicant in Computer Science & Engineering and AI, currently in the final year of M.Tech (CSE) at RD Engineering College and serving as Assistant Programmer at NITRA Technical Campus. Qualified UGC-NET in Computer Science & Applications (June 2026, 92.58 Percentile) for Assistant Professor and Ph.D. admission. Research focuses on TinyML, Edge AI, reproducible microcontroller benchmarking (ESP32/ESP8266), and IoT systems.",
+    "M.Tech (CSE) Scholar and UGC-NET Qualified Researcher in Computer Science & Engineering and AI, currently in the final year at RD Engineering College and serving as Assistant Programmer at NITRA Technical Campus. Qualified UGC-NET in Computer Science & Applications (June 2026, 92.58 Percentile) for Assistant Professor and Ph.D. admission. Research focuses on TinyML, Edge AI, reproducible microcontroller benchmarking (ESP32/ESP8266), and IoT systems.",
   ugcNet: {
     title: "UGC-NET Qualified (June 2026) — Assistant Professor & Ph.D.",
     subtitle:
