@@ -4,6 +4,7 @@ import { useState } from "react";
 import { PUBLICATIONS, type Publication } from "@/data/portfolio";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Reveal } from "@/components/reveal";
 import { BookOpen, ExternalLink, FileDown } from "lucide-react";
 
 type FilterType = "All" | "Journal" | "Conferences";
@@ -20,7 +21,7 @@ export function PublicationsSection() {
   const renderItem = (pub: Publication) => (
     <li
       key={pub.id}
-      className="rounded-lg border border-border bg-card p-5 transition-colors hover:border-accent-foreground/40"
+      className="rounded-xl border border-border bg-card p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-foreground/40 hover:shadow-sm"
     >
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <Badge
@@ -34,11 +35,11 @@ export function PublicationsSection() {
         </span>
       </div>
 
-      <h3 className="text-base font-semibold leading-snug text-primary">
+      <h4 className="text-base font-semibold leading-snug text-primary">
         [{pub.id}] {pub.title}
-      </h3>
+      </h4>
 
-      <p className="mt-1.5 text-sm text-foreground/85">
+      <p className="mt-1.5 text-justify text-sm text-foreground/85">
         {pub.venue}
         {pub.volumeIssue ? `, ${pub.volumeIssue}` : ""}
         {pub.pages ? `, ${pub.pages}` : ""}
@@ -86,54 +87,65 @@ export function PublicationsSection() {
   );
 
   return (
-    <section id="publications" className="py-10 sm:py-12">
-      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent-foreground">
-            <BookOpen className="h-4 w-4" />
-            <span>Academic Output</span>
-          </div>
-          <h2 className="text-2xl font-bold tracking-tight text-primary sm:text-3xl">
-            Publications &amp; Conference Contributions
-          </h2>
-        </div>
+    <section
+      id="publications"
+      className="border-b border-border bg-background py-12 sm:py-16"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent-foreground">
+                <BookOpen className="h-4 w-4" />
+                <span>Academic Output</span>
+              </div>
+              <h2 className="text-2xl font-bold tracking-tight text-primary sm:text-3xl">
+                Publications &amp; Conference Contributions
+              </h2>
+            </div>
 
-        <Tabs
-          value={filter}
-          onValueChange={(val) => setFilter(val as FilterType)}
-        >
-          <TabsList className="flex h-auto flex-wrap bg-secondary p-1 text-secondary-foreground">
-            <TabsTrigger value="All">
-              All ({PUBLICATIONS.length})
-            </TabsTrigger>
-            <TabsTrigger value="Journal">
-              Journals ({journals.length})
-            </TabsTrigger>
-            <TabsTrigger value="Conferences">
-              Conferences ({conferences.length})
-            </TabsTrigger>
-          </TabsList>
-        </Tabs>
-      </div>
-
-      <div className="space-y-8">
-        {showJournals && (
-          <div>
-            <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              Journal Publications ({journals.length})
-            </h3>
-            <ol className="space-y-3">{journals.map(renderItem)}</ol>
+            <Tabs
+              value={filter}
+              onValueChange={(val) => setFilter(val as FilterType)}
+            >
+              <TabsList className="flex h-auto flex-wrap bg-secondary p-1 text-secondary-foreground">
+                <TabsTrigger value="All">
+                  All ({PUBLICATIONS.length})
+                </TabsTrigger>
+                <TabsTrigger value="Journal">
+                  Journals ({journals.length})
+                </TabsTrigger>
+                <TabsTrigger value="Conferences">
+                  Conferences ({conferences.length})
+                </TabsTrigger>
+              </TabsList>
+            </Tabs>
           </div>
-        )}
 
-        {showConferences && (
-          <div>
-            <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              Conference Publications &amp; Presentations ({conferences.length})
-            </h3>
-            <ol className="space-y-3">{conferences.map(renderItem)}</ol>
+          <div className="space-y-8">
+            {showJournals && (
+              <div>
+                <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                  Journal Publications ({journals.length})
+                </h3>
+                <ol className="grid gap-4 md:grid-cols-2">
+                  {journals.map(renderItem)}
+                </ol>
+              </div>
+            )}
+
+            {showConferences && (
+              <div>
+                <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                  Conference Publications &amp; Presentations ({conferences.length})
+                </h3>
+                <ol className="grid gap-4 md:grid-cols-2">
+                  {conferences.map(renderItem)}
+                </ol>
+              </div>
+            )}
           </div>
-        )}
+        </Reveal>
       </div>
     </section>
   );

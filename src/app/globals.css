@@ -81,6 +81,10 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-background text-foreground font-sans transition-colors duration-300;
+  }
+  section[id],
+  footer[id] {
+    scroll-margin-top: 4.5rem;
   }
 }
