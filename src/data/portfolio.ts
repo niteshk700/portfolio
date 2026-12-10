@@ -360,14 +360,6 @@ export const CERTIFICATIONS = [
 
 export const AWARDS = [
   {
-    title: "Employee of the Year Award (2025–26)",
-    issuer:
-      "Northern India Textile Research Association (NITRA), Ministry of Textiles, Govt. of India",
-    date: "September 2026",
-    detail:
-      "Awarded Certificate of Achievement & Plaque at NITRA's 21st Convocation; featured in Sach Kahoon and Manaswi Vani.",
-  },
-  {
     title: "2nd Prize — Golden Jubilee Logo Design Competition",
     issuer: "NITRA Technical Campus, Ghaziabad",
     date: "April 2024",
