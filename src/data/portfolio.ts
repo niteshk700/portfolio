@@ -68,6 +68,8 @@ export const PROFILE = {
   githubDisplay: "github.com/niteshk700",
   scholar: "https://scholar.google.com/citations?user=TnQZsqkAAAAJ",
   scholarDisplay: "Google Scholar",
+  orcid: "https://orcid.org/0009-0009-6204-0845",
+  orcidDisplay: "ORCID: 0009-0009-6204-0845",
   website: "https://nitesh.yourdev.in",
   websiteDisplay: "nitesh.yourdev.in",
   photo: `${BASE_PATH}/images/profile-emerald.jpg`,

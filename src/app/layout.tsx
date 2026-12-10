@@ -80,6 +80,7 @@ export default function RootLayout({
       "Internet of Things",
     ],
     sameAs: [
+      "https://orcid.org/0009-0009-6204-0845",
       "https://scholar.google.com/citations?user=TnQZsqkAAAAJ",
       "https://linkedin.com/in/niteshk700",
       "https://github.com/niteshk700",

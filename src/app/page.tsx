@@ -122,6 +122,21 @@ export default function Home() {
                     <ExternalLink className="ml-1 h-3 w-3" />
                   </a>
                   <a
+                    href={PROFILE.orcid}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={buttonVariants({
+                      variant: "outline",
+                      size: "sm",
+                      className:
+                        "transition-transform duration-200 hover:-translate-y-0.5 sm:h-9 sm:px-4",
+                    })}
+                  >
+                    <Compass className="mr-1.5 h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                    ORCID
+                    <ExternalLink className="ml-1 h-3 w-3" />
+                  </a>
+                  <a
                     href={PROFILE.github}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -524,6 +539,20 @@ export default function Home() {
                     >
                       <GraduationCap className="mr-1.5 h-4 w-4" />
                       {PROFILE.scholarDisplay}
+                    </a>
+                    <a
+                      href={PROFILE.orcid}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={buttonVariants({
+                        variant: "outline",
+                        size: "sm",
+                        className:
+                          "transition-transform duration-200 hover:-translate-y-0.5 sm:h-9 sm:px-4",
+                      })}
+                    >
+                      <Compass className="mr-1.5 h-4 w-4" />
+                      {PROFILE.orcidDisplay}
                     </a>
                     <a
                       href={PROFILE.linkedin}
