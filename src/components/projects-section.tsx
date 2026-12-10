@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { RESEARCH_PROJECTS, type ResearchProject } from "@/data/portfolio";
+import { AccordionCard } from "@/components/accordion";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Reveal } from "@/components/reveal";
 import { ExternalLink, FolderGit2 } from "lucide-react";
@@ -21,17 +21,17 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="border-b border-border bg-secondary/40 py-12 sm:py-16"
+      className="border-b border-border bg-secondary/40 py-7 sm:py-12 lg:py-14"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <Reveal>
-          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-4 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent-foreground">
+              <div className="mb-1 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent-foreground">
                 <FolderGit2 className="h-4 w-4" />
                 <span>Applied Systems &amp; Studies</span>
               </div>
-              <h2 className="text-2xl font-bold tracking-tight text-primary sm:text-3xl">
+              <h2 className="text-xl font-bold tracking-tight text-primary sm:text-3xl">
                 Research Projects
               </h2>
             </div>
@@ -40,43 +40,47 @@ export function ProjectsSection() {
               value={filter}
               onValueChange={(val) => setFilter(val as ProjectFilter)}
             >
-              <TabsList className="flex h-auto flex-wrap bg-card p-1 text-secondary-foreground border border-border">
-                <TabsTrigger value="All">
+              <TabsList className="flex h-auto flex-wrap border border-border bg-card p-1 text-secondary-foreground">
+                <TabsTrigger value="All" className="text-xs">
                   All ({RESEARCH_PROJECTS.length})
                 </TabsTrigger>
-                <TabsTrigger value="Ongoing">Ongoing</TabsTrigger>
-                <TabsTrigger value="Published">Published</TabsTrigger>
-                <TabsTrigger value="Presented">Presented</TabsTrigger>
+                <TabsTrigger value="Ongoing" className="text-xs">
+                  Ongoing
+                </TabsTrigger>
+                <TabsTrigger value="Published" className="text-xs">
+                  Published
+                </TabsTrigger>
+                <TabsTrigger value="Presented" className="text-xs">
+                  Presented
+                </TabsTrigger>
               </TabsList>
             </Tabs>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2">
-            {filtered.map((proj) => (
-              <Card
+          <div className="grid gap-3 md:grid-cols-2 md:gap-4">
+            {filtered.map((proj, idx) => (
+              <AccordionCard
                 key={proj.title}
-                className="flex flex-col justify-between border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-foreground/40 hover:shadow-sm"
+                defaultOpen={idx === 0}
+                badge={
+                  <Badge
+                    variant={
+                      proj.status === "Ongoing" ? "default" : "secondary"
+                    }
+                    className="font-mono text-[11px]"
+                  >
+                    {proj.status}
+                  </Badge>
+                }
+                rightMeta={
+                  <span className="font-mono text-[11px] text-muted-foreground">
+                    {proj.period}
+                  </span>
+                }
+                title={proj.title}
+                subtitle={proj.technologies.slice(0, 4).join(" • ")}
               >
-                <CardHeader className="pb-3">
-                  <div className="mb-2 flex items-center justify-between gap-2">
-                    <Badge
-                      variant={
-                        proj.status === "Ongoing" ? "default" : "secondary"
-                      }
-                      className="font-mono text-xs"
-                    >
-                      {proj.status}
-                    </Badge>
-                    <span className="font-mono text-xs text-muted-foreground">
-                      {proj.period}
-                    </span>
-                  </div>
-                  <CardTitle className="text-lg leading-snug text-primary">
-                    {proj.title}
-                  </CardTitle>
-                </CardHeader>
-
-                <CardContent className="space-y-2.5 pt-0 text-justify text-sm text-foreground/85">
+                <div className="space-y-2">
                   <p>
                     <strong className="text-primary">Objective:</strong>{" "}
                     {proj.objective}
@@ -101,7 +105,7 @@ export function ProjectsSection() {
                       <Badge
                         key={tech}
                         variant="outline"
-                        className="font-mono text-xs"
+                        className="font-mono text-[11px]"
                       >
                         {tech}
                       </Badge>
@@ -121,8 +125,8 @@ export function ProjectsSection() {
                       </a>
                     </div>
                   )}
-                </CardContent>
-              </Card>
+                </div>
+              </AccordionCard>
             ))}
           </div>
         </Reveal>

@@ -50,26 +50,26 @@ export function PublicationsSection() {
   const renderItem = (pub: Publication) => (
     <li
       key={pub.id}
-      className="flex flex-col justify-between rounded-xl border border-border bg-card p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-foreground/40 hover:shadow-sm"
+      className="flex flex-col justify-between rounded-xl border border-border bg-card p-3.5 transition-all duration-300 hover:border-accent-foreground/40 sm:p-5"
     >
       <div>
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
           <Badge
             variant={pub.category === "Journal" ? "default" : "secondary"}
-            className="font-mono text-xs"
+            className="font-mono text-[11px]"
           >
             {pub.category}
           </Badge>
-          <span className="font-mono text-xs text-muted-foreground">
+          <span className="font-mono text-[11px] text-muted-foreground">
             {pub.date}
           </span>
         </div>
 
-        <h4 className="text-base font-semibold leading-snug text-primary">
+        <h4 className="text-sm font-semibold leading-snug text-primary sm:text-base">
           [{pub.id}] {pub.title}
         </h4>
 
-        <p className="mt-1.5 text-justify text-sm text-foreground/85">
+        <p className="mt-1 text-justify text-xs text-foreground/85 sm:text-sm">
           {pub.venue}
           {pub.volumeIssue ? `, ${pub.volumeIssue}` : ""}
           {pub.pages ? `, ${pub.pages}` : ""}
@@ -77,7 +77,7 @@ export function PublicationsSection() {
         </p>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-4 text-xs font-medium">
+      <div className="mt-2.5 flex flex-wrap items-center gap-3 text-[11px] font-medium sm:gap-4 sm:text-xs">
         {pub.doi && pub.doiUrl && (
           <a
             href={pub.doiUrl}
@@ -85,7 +85,7 @@ export function PublicationsSection() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 font-mono text-accent-foreground hover:underline"
           >
-            <span>DOI: {pub.doi}</span>
+            <span>DOI</span>
             <ExternalLink className="h-3 w-3" />
           </a>
         )}
@@ -96,7 +96,7 @@ export function PublicationsSection() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 font-mono text-accent-foreground hover:underline"
           >
-            <span>{pub.linkLabel ?? "View Publication"}</span>
+            <span>{pub.linkLabel ?? "View"}</span>
             <ExternalLink className="h-3 w-3" />
           </a>
         )}
@@ -119,7 +119,7 @@ export function PublicationsSection() {
           {copiedId === pub.id ? (
             <>
               <Check className="h-3.5 w-3.5 text-emerald-600" />
-              <span className="text-emerald-600">Copied BibTeX</span>
+              <span className="text-emerald-600">Copied</span>
             </>
           ) : (
             <>
@@ -135,17 +135,17 @@ export function PublicationsSection() {
   return (
     <section
       id="publications"
-      className="border-b border-border bg-background py-12 sm:py-16"
+      className="border-b border-border bg-background py-7 sm:py-12 lg:py-14"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <Reveal>
-          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-4 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent-foreground">
+              <div className="mb-1 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent-foreground">
                 <BookOpen className="h-4 w-4" />
                 <span>Academic Output</span>
               </div>
-              <h2 className="text-2xl font-bold tracking-tight text-primary sm:text-3xl">
+              <h2 className="text-xl font-bold tracking-tight text-primary sm:text-3xl">
                 Publications &amp; Conference Contributions
               </h2>
             </div>
@@ -155,26 +155,26 @@ export function PublicationsSection() {
               onValueChange={(val) => setFilter(val as FilterType)}
             >
               <TabsList className="flex h-auto flex-wrap bg-secondary p-1 text-secondary-foreground">
-                <TabsTrigger value="All">
+                <TabsTrigger value="All" className="text-xs">
                   All ({PUBLICATIONS.length})
                 </TabsTrigger>
-                <TabsTrigger value="Journal">
+                <TabsTrigger value="Journal" className="text-xs">
                   Journals ({journals.length})
                 </TabsTrigger>
-                <TabsTrigger value="Conferences">
+                <TabsTrigger value="Conferences" className="text-xs">
                   Conferences ({conferences.length})
                 </TabsTrigger>
               </TabsList>
             </Tabs>
           </div>
 
-          <div className="space-y-8">
+          <div className="space-y-5 sm:space-y-7">
             {showJournals && (
               <div>
-                <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                <h3 className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:text-sm">
                   Journal Publications ({journals.length})
                 </h3>
-                <ol className="grid gap-4 md:grid-cols-2">
+                <ol className="grid gap-3 md:grid-cols-2 md:gap-4">
                   {journals.map(renderItem)}
                 </ol>
               </div>
@@ -182,10 +182,10 @@ export function PublicationsSection() {
 
             {showConferences && (
               <div>
-                <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                <h3 className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:text-sm">
                   Conference Publications &amp; Presentations ({conferences.length})
                 </h3>
-                <ol className="grid gap-4 md:grid-cols-2">
+                <ol className="grid gap-3 md:grid-cols-2 md:gap-4">
                   {conferences.map(renderItem)}
                 </ol>
               </div>
