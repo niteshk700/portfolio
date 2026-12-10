@@ -59,15 +59,11 @@ export default function RootLayout({
     name: "Nitesh Kumar",
     url: "https://nitesh.yourdev.in/",
     email: "mailto:niteshkumar.gkp@gmail.com",
-    jobTitle: "M.Tech Scholar (CSE) & Assistant Programmer",
+    jobTitle: "M.Tech Scholar (Computer Science & Engineering)",
     affiliation: [
       {
         "@type": "CollegeOrUniversity",
         name: "RD Engineering College, Ghaziabad (AKTU)",
-      },
-      {
-        "@type": "EducationalOrganization",
-        name: "NITRA Technical Campus, Ghaziabad",
       },
     ],
     knowsAbout: [

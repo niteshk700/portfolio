@@ -74,11 +74,11 @@ export const PROFILE = {
   websiteDisplay: "nitesh.yourdev.in",
   photo: `${BASE_PATH}/images/profile-emerald.jpg`,
   shortSummary:
-    "Computer Science & Engineering M.Tech Scholar at RD Engineering College (AKTU) and Assistant Programmer at NITRA Technical Campus (Ministry of Textiles, Govt. of India). Qualified UGC-NET in Computer Science & Applications (June 2026, 92.58 Percentile) for Assistant Professor and Ph.D. admission. My research focuses on Edge AI, TinyML, embedded systems, and resource-constrained machine learning.",
+    "Computer Science & Engineering Full-Time M.Tech Scholar at RD Engineering College (AKTU), following a B.Tech (CSE) from NITRA Technical Campus. Qualified UGC-NET in Computer Science & Applications (June 2026, 92.58 Percentile) for Assistant Professor and Ph.D. admission. My research focuses on Edge AI, TinyML, embedded systems, and resource-constrained machine learning.",
   aboutParagraphs: [
-    "I am a Computer Science & Engineering postgraduate researcher currently pursuing my M.Tech at RD Engineering College, affiliated with Dr. A.P.J. Abdul Kalam Technical University (AKTU), following a B.Tech in Computer Science & Engineering from NITRA Technical Campus, Ghaziabad.",
-    "In June 2026, I qualified the UGC-NET examination in Computer Science & Applications (92.58 Percentile), establishing eligibility for both Assistant Professor appointments and Ph.D. admissions. Alongside my graduate studies, I serve as Assistant Programmer and Student Project Coordinator at NITRA Technical Campus, where I conduct Web Design laboratory instruction, mentor undergraduate engineering projects, and build institutional software systems.",
-    "Prior to my current institutional role, I worked as a Software Developer at Innobitsystems and led software engineering at SarNit Infotech Pvt. Ltd. before stepping down from executive duties in December 2026 to focus full-time on my graduate research and academic career. My doctoral research goals center on Edge Artificial Intelligence, TinyML, and efficient machine learning on embedded hardware.",
+    "I am a Computer Science & Engineering postgraduate researcher pursuing a Full-Time M.Tech at RD Engineering College, affiliated with Dr. A.P.J. Abdul Kalam Technical University (AKTU), following a B.Tech in Computer Science & Engineering from NITRA Technical Campus, Ghaziabad.",
+    "In June 2026, I qualified the UGC-NET examination in Computer Science & Applications (92.58 Percentile), establishing eligibility for both Assistant Professor appointments and Ph.D. admissions. During my undergraduate and graduate studies, I have focused on applied AI, IoT systems, and peer-reviewed academic publishing.",
+    "Prior to my Full-Time M.Tech, I worked as a Software Developer at Innobitsystems, delivered AI & curriculum workshops with Adobe & De Pedagogics, and led product engineering at SarNit Infotech Pvt. Ltd. before stepping down from executive duties in December 2026 to focus full-time on graduate research and Ph.D. admissions. My doctoral research goals center on Edge Artificial Intelligence, TinyML, and efficient machine learning on embedded hardware.",
   ],
   ugcNet: {
     title: "UGC-NET Qualified (June 2026) — Assistant Professor & Ph.D.",
@@ -282,14 +282,6 @@ export const EDUCATION: EducationItem[] = [
 ];
 
 export const EXPERIENCE: ExperienceItem[] = [
-  {
-    role: "Assistant Programmer & Student Project Coordinator",
-    organization: "NITRA Technical Campus, Ghaziabad",
-    period: "July 2025 – Present",
-    current: true,
-    summary:
-      "Conduct Web Design laboratory sessions and mentor undergraduate B.Tech student mini projects (HTML, CSS, JavaScript, MVC, Git, REST APIs); coordinate IIC innovation activities and CodSoc'25. Built internal institutional portals, a Document Management System (DMS), and an Inventory/Indent platform using Laravel and MySQL.",
-  },
   {
     role: "Founder & Former CEO",
     organization: "SarNit Infotech Pvt. Ltd.",
