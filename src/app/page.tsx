@@ -591,7 +591,7 @@ export default function Home() {
                   &copy; 2026 {PROFILE.name} — {PROFILE.location}
                 </p>
                 <div className="flex items-center gap-4">
-                  <span>Academic &amp; Research Profile • {PROFILE.websiteDisplay} • Last Updated: 11 Dec 2026, 12:55 PM IST</span>
+                  <span>Academic &amp; Research Profile • {PROFILE.websiteDisplay} • Last Updated: 11 Dec 2026, 01:05 PM IST</span>
                   <a
                     href="#"
                     className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
