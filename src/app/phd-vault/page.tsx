@@ -41,6 +41,9 @@ import {
   type PhdVaultData,
   type ProfessorEntry,
 } from "@/lib/phd-vault-crypto";
+import { DirectoryTab } from "@/components/phd-vault/DirectoryTab";
+import { ProfessorModal } from "@/components/phd-vault/ProfessorModal";
+import { getSelectionProbability } from "@/components/phd-vault/vault-helpers";
 
 const STORAGE_DATA_KEY = "nitesh_phd_vault_edits_v1";
 const STORAGE_GUARD_KEY = "nitesh_phd_vault_guard_v1";
@@ -214,7 +217,7 @@ export default function PhdVaultPage() {
 
   const [vault, setVault] = useState<PhdVaultData | null>(null);
   const [activeTab, setActiveTab] = useState<
-    "highlights" | "institutes" | "professors" | "part_time" | "foreign" | "admissions"
+    "highlights" | "directory" | "institutes" | "professors" | "part_time" | "foreign" | "admissions"
   >("highlights");
   const [search, setSearch] = useState("");
   const [instFilter, setInstFilter] = useState<
@@ -233,8 +236,6 @@ export default function PhdVaultPage() {
     prof: ProfessorEntry;
     track: "Full-Time Ph.D." | "Part-Time Ph.D.";
   } | null>(null);
-  const [profNoteDraft, setProfNoteDraft] = useState("");
-  const [copiedEmail, setCopiedEmail] = useState(false);
 
   useEffect(() => {
     try {
@@ -720,6 +721,7 @@ export default function PhdVaultPage() {
         <nav className="flex-1 px-2.5 py-3 space-y-1 text-xs font-medium">
           {[
             { id: "highlights", label: "Dashboard", icon: LayoutDashboard },
+            { id: "directory", label: "All Profiles", icon: Award },
             { id: "institutes", label: "Institutes (30)", icon: Building2 },
             { id: "professors", label: "Full-Time Ph.D.", icon: Users },
             { id: "part_time", label: "Part-Time Ph.D.", icon: Briefcase },
@@ -1038,6 +1040,7 @@ export default function PhdVaultPage() {
             <div className="flex flex-wrap gap-2">
               {[
                 { id: "highlights", label: `Active Leads (${visibleActiveLeads.length})` },
+                { id: "directory", label: `All Profiles (${vault.professors.length + (vault.partTimeProfessors?.length ?? 0)})` },
                 { id: "institutes", label: "30 Institutes (NIRF)" },
                 { id: "professors", label: `Full-Time Ph.D. (${vault.professors.length})` },
                 { id: "part_time", label: `Part-Time Ph.D. (${vault.partTimeProfessors?.length ?? 0})` },
@@ -1152,6 +1155,7 @@ export default function PhdVaultPage() {
             <div className="grid gap-4 md:grid-cols-2">
               {visibleActiveLeads.map((lead) => {
                 const stage = getInstituteStage(lead);
+                const prob = getSelectionProbability(lead, vault);
                 const matchingProfs = vault.professors
                   .filter((p) => p.nirfRank === lead.rank && p.replied)
                   .slice(0, 3);
@@ -1215,6 +1219,33 @@ export default function PhdVaultPage() {
                       </div>
                     </div>
 
+                    {/* Realistic Selection Probability */}
+                    <div
+                      className={`rounded-lg border px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] ${
+                        dark
+                          ? "border-zinc-800 bg-zinc-950/40"
+                          : "border-slate-200/80 bg-slate-50/50"
+                      }`}
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="font-semibold">Est. Selection Chance:</span>
+                        <span
+                          className={`rounded-full px-2 py-0.5 font-bold ${
+                            prob.tier === "High"
+                              ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                              : prob.tier === "Moderate"
+                                ? "bg-amber-500/15 text-amber-600 dark:text-amber-400"
+                                : "bg-sky-500/15 text-sky-600 dark:text-sky-400"
+                          }`}
+                        >
+                          ~{prob.percent}% ({prob.tier})
+                        </span>
+                      </div>
+                      <span className={`text-[10px] ${dark ? "text-zinc-400" : "text-slate-500"}`}>
+                        {prob.reasons.slice(0, 2).join(" • ")}
+                      </span>
+                    </div>
+
                     {/* Mini 6-Stage Pipeline Stepper */}
                     <div className="pt-1">
                       <div className="grid grid-cols-6 gap-1 items-center">
@@ -1272,8 +1303,6 @@ export default function PhdVaultPage() {
                               type="button"
                               onClick={() => {
                                 setSelectedProf({ prof, track: "Full-Time Ph.D." });
-                                setProfNoteDraft(prof.summary);
-                                setCopiedEmail(false);
                               }}
                               className={`w-full text-left text-xs border-b last:border-b-0 pb-2 last:pb-0 rounded transition hover:opacity-90 ${
                                 dark ? "border-zinc-800" : "border-slate-200/70"
@@ -1333,6 +1362,18 @@ export default function PhdVaultPage() {
                 );
               })}
             </div>
+          )}
+
+          {/* TAB 1B: Unified Professor Directory */}
+          {activeTab === "directory" && (
+            <DirectoryTab
+              vault={vault}
+              search={search}
+              dark={dark}
+              onSelectProf={(prof, track) => {
+                setSelectedProf({ prof, track });
+              }}
+            />
           )}
 
         {/* TAB 2: 30 Institutes (NIRF Sorted) */}
@@ -1579,8 +1620,6 @@ export default function PhdVaultPage() {
                     key={prof.id}
                     onClick={() => {
                       setSelectedProf({ prof, track: "Full-Time Ph.D." });
-                      setProfNoteDraft(prof.summary);
-                      setCopiedEmail(false);
                     }}
                     className={`align-top cursor-pointer transition ${
                       dark ? "hover:bg-zinc-900/60" : "hover:bg-slate-50"
@@ -1693,8 +1732,6 @@ export default function PhdVaultPage() {
                       key={prof.id}
                       onClick={() => {
                         setSelectedProf({ prof, track: "Part-Time Ph.D." });
-                        setProfNoteDraft(prof.summary);
-                        setCopiedEmail(false);
                       }}
                       className={`align-top cursor-pointer transition ${
                         dark ? "hover:bg-zinc-900/60" : "hover:bg-slate-50"
@@ -1926,162 +1963,35 @@ export default function PhdVaultPage() {
       </main>
 
       {/* Professor Profile & Email Thread Modal */}
-      {selectedProf && (() => {
-        const { prof, track } = selectedProf;
-        const text = `${prof.status} ${prof.summary}`.toLowerCase();
-        const followUpSent = text.includes("follow-up") || text.includes("followup");
-        const replyThanked = text.includes("thanked") || text.includes("replied dec") || text.includes("replied nov");
-        const emailsSentCount = (prof.bounced ? 1 : 1) + (followUpSent ? 1 : 0) + (replyThanked ? 1 : 0);
-
-        return (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs print:hidden"
-            onClick={() => setSelectedProf(null)}
-          >
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className={`w-full max-w-2xl rounded-2xl border p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto ${
-                dark ? "border-zinc-800 bg-zinc-900 text-zinc-100" : "border-slate-200 bg-white text-slate-900"
-              }`}
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span
-                      className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
-                        track === "Full-Time Ph.D."
-                          ? "border-indigo-500/30 bg-indigo-500/15 text-indigo-500"
-                          : "border-violet-500/30 bg-violet-500/15 text-violet-500"
-                      }`}
-                    >
-                      {track}
-                    </span>
-                    {prof.nirfRank > 0 && (
-                      <span className={`text-xs font-mono ${dark ? "text-zinc-400" : "text-slate-500"}`}>
-                        NIRF #{prof.nirfRank} • Score {prof.nirfScore.toFixed(2)}
-                      </span>
-                    )}
-                  </div>
-                  <h2 className="text-xl font-bold mt-1">{prof.professor}</h2>
-                  <p className={`text-xs mt-0.5 ${dark ? "text-zinc-400" : "text-slate-600"}`}>
-                    {prof.dept} • {prof.institute}
-                  </p>
-                </div>
-                <button
-                  onClick={() => setSelectedProf(null)}
-                  className={`rounded-lg p-1.5 ${dark ? "hover:bg-zinc-800 text-zinc-400" : "hover:bg-slate-100 text-slate-500"}`}
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-
-              {/* Email & Stats Row */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className={`rounded-xl border p-3 ${dark ? "border-zinc-800 bg-zinc-950/60" : "border-slate-200 bg-slate-50"}`}>
-                  <div className={`text-[11px] ${dark ? "text-zinc-400" : "text-slate-500"}`}>Emails Sent</div>
-                  <div className="text-lg font-bold mt-0.5 inline-flex items-center gap-1.5">
-                    <Send className="h-4 w-4 text-sky-500" />
-                    {emailsSentCount} {emailsSentCount === 1 ? "email" : "emails"}
-                  </div>
-                  <div className={`text-[11px] mt-0.5 ${dark ? "text-zinc-500" : "text-slate-500"}`}>
-                    Initial: {prof.dateSent}
-                  </div>
-                </div>
-
-                <div className={`rounded-xl border p-3 ${dark ? "border-zinc-800 bg-zinc-950/60" : "border-slate-200 bg-slate-50"}`}>
-                  <div className={`text-[11px] ${dark ? "text-zinc-400" : "text-slate-500"}`}>Reply Status</div>
-                  <div className={`text-sm font-bold mt-1 ${prof.replied ? "text-emerald-500" : prof.bounced ? "text-rose-500" : "text-amber-500"}`}>
-                    {prof.replied ? "Replied" : prof.bounced ? "Bounced" : "Awaiting Reply"}
-                  </div>
-                  <div className={`text-[11px] mt-0.5 truncate ${dark ? "text-zinc-400" : "text-slate-500"}`}>
-                    {prof.status}
-                  </div>
-                </div>
-
-                <div className={`rounded-xl border p-3 ${dark ? "border-zinc-800 bg-zinc-950/60" : "border-slate-200 bg-slate-50"}`}>
-                  <div className={`text-[11px] ${dark ? "text-zinc-400" : "text-slate-500"}`}>Contact Email</div>
-                  <a
-                    href={`mailto:${prof.email}`}
-                    className="mt-1 block truncate text-xs font-mono text-sky-500 hover:underline"
-                  >
-                    {prof.email}
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      void navigator.clipboard.writeText(prof.email);
-                      setCopiedEmail(true);
-                    }}
-                    className="mt-1 text-[11px] font-medium text-emerald-500 hover:underline"
-                  >
-                    {copiedEmail ? "Copied!" : "Copy Email"}
-                  </button>
-                </div>
-              </div>
-
-              {/* Full Reply & Thread Details */}
-              <div className={`rounded-xl border p-4 space-y-2 ${dark ? "border-zinc-800 bg-zinc-950/70" : "border-slate-200 bg-slate-50/70"}`}>
-                <div className="text-xs font-semibold flex items-center gap-1.5">
-                  <MessageSquare className="h-3.5 w-3.5 text-emerald-500" />
-                  Reply &amp; Thread Summary
-                </div>
-                <p className={`text-xs leading-relaxed ${dark ? "text-zinc-300" : "text-slate-700"}`}>
-                  {prof.summary}
-                </p>
-              </div>
-
-              {/* Quick Local Note Update */}
-              <div className="space-y-2">
-                <label className={`block text-xs font-semibold ${dark ? "text-zinc-300" : "text-slate-700"}`}>
-                  Update Notes / Latest Reply (saved locally)
-                </label>
-                <textarea
-                  rows={3}
-                  value={profNoteDraft}
-                  onChange={(e) => setProfNoteDraft(e.target.value)}
-                  className={`w-full rounded-xl border p-3 text-xs focus:border-emerald-500 focus:outline-none ${
-                    dark ? "border-zinc-800 bg-zinc-950 text-zinc-100" : "border-slate-300 bg-white text-slate-900"
-                  }`}
-                />
-                <div className="flex items-center justify-end gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProf(null)}
-                    className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
-                      dark ? "border-zinc-700 hover:bg-zinc-800" : "border-slate-300 hover:bg-slate-100"
-                    }`}
-                  >
-                    Close
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (!vault) return;
-                      const key = track === "Full-Time Ph.D." ? "professors" : "partTimeProfessors";
-                      const list = (vault[key] ?? []).map((item) =>
-                        item.id === prof.id ? { ...item, summary: profNoteDraft } : item
-                      );
-                      persistVault({
-                        ...vault,
-                        lastSynced: new Date().toISOString(),
-                        [key]: list,
-                      });
-                      setSelectedProf({
-                        prof: { ...prof, summary: profNoteDraft },
-                        track,
-                      });
-                    }}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-emerald-500"
-                  >
-                    <Save className="h-3.5 w-3.5" />
-                    Save Note
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        );
-      })()}
+      {selectedProf && (
+        <ProfessorModal
+          prof={selectedProf.prof}
+          track={selectedProf.track}
+          dark={dark}
+          onClose={() => setSelectedProf(null)}
+          onSaveNote={(updatedSummary) => {
+            if (!vault) return;
+            const key =
+              selectedProf.track === "Full-Time Ph.D."
+                ? "professors"
+                : "partTimeProfessors";
+            const list = (vault[key] ?? []).map((item) =>
+              item.id === selectedProf.prof.id
+                ? { ...item, summary: updatedSummary }
+                : item
+            );
+            persistVault({
+              ...vault,
+              lastSynced: new Date().toISOString(),
+              [key]: list,
+            });
+            setSelectedProf({
+              prof: { ...selectedProf.prof, summary: updatedSummary },
+              track: selectedProf.track,
+            });
+          }}
+        />
+      )}
     </div>
   );
 }
