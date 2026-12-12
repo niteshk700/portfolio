@@ -1750,13 +1750,21 @@ export default function PhdVaultPage() {
                       </td>
                       <td className="px-4 py-3">
                         <div className="font-medium">{prof.institute}</div>
-                        {prof.nirfRank > 0 && (
+                        {prof.nirfRank > 0 ? (
                           <div
                             className={`text-[11px] ${
                               dark ? "text-zinc-500" : "text-slate-500"
                             }`}
                           >
-                            NIRF #{prof.nirfRank}
+                            NIRF Research #{prof.nirfRank}
+                          </div>
+                        ) : (
+                          <div
+                            className={`text-[11px] ${
+                              dark ? "text-zinc-600" : "text-slate-400"
+                            }`}
+                          >
+                            NIRF Research: Outside Top 50
                           </div>
                         )}
                       </td>
