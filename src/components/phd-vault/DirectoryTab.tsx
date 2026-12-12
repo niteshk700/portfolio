@@ -26,7 +26,8 @@ export function DirectoryTab({
       prof: p,
       track: "Part-Time Ph.D." as const,
     })),
-  ].filter(({ prof, track }) => {
+  ].sort((a, b) => (a.prof.nirfRank || 999) - (b.prof.nirfRank || 999) || a.prof.id - b.prof.id)
+   .filter(({ prof, track }) => {
     if (!q) return true;
     return (
       prof.professor.toLowerCase().includes(q) ||

@@ -483,7 +483,9 @@ export default function PhdVaultPage() {
   const filteredPartTime = useMemo(() => {
     if (!vault?.partTimeProfessors) return [];
     const q = search.trim().toLowerCase();
-    return [...vault.partTimeProfessors].filter((prof) => {
+    return [...vault.partTimeProfessors]
+      .sort((a, b) => (a.nirfRank || 999) - (b.nirfRank || 999) || a.id - b.id)
+      .filter((prof) => {
       if (ptFilter === "replied" && !prof.replied) return false;
       if (ptFilter === "bounced" && !prof.bounced) return false;
       if (ptFilter === "awaiting" && (prof.replied || prof.bounced)) return false;
