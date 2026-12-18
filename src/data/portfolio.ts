@@ -5,7 +5,7 @@ export interface Publication {
   title: string;
   date: string;
   year: string;
-  category: "Journal" | "Conference Paper" | "Conference Presentation";
+  category: "Journal" | "Preprint" | "Conference Paper" | "Conference Presentation";
   venue: string;
   volumeIssue?: string;
   pages?: string;
@@ -123,6 +123,19 @@ export const PUBLICATIONS: Publication[] = [
   {
     id: 1,
     title:
+      "TinyML Benchmarking on Resource-Constrained Espressif Microcontrollers (ESP32 and ESP8266): A Systematic Literature Review and Proposed Experimental Framework",
+    date: "December 2026",
+    year: "2026",
+    category: "Preprint",
+    venue: "Zenodo Preprint (OpenAIRE Indexed) — Nitesh Kumar, Lav Kumar Dixit",
+    doi: "10.5281/zenodo.25370973",
+    doiUrl: "https://doi.org/10.5281/zenodo.25370973",
+    url: "https://doi.org/10.5281/zenodo.25370973",
+    linkLabel: "Zenodo DOI",
+  },
+  {
+    id: 2,
+    title:
       "Artificial Intelligence-Based Dashboard for Solar Energy Generation Data Prediction",
     date: "September 2026",
     year: "2026",
@@ -138,7 +151,7 @@ export const PUBLICATIONS: Publication[] = [
     pdfUrl: "https://jieee.a2zjournals.com/index.php/ieee/article/download/231/178",
   },
   {
-    id: 2,
+    id: 3,
     title: "A SMART MILK PAN: An IoT-Based Project",
     date: "May 2025",
     year: "2025",
@@ -151,7 +164,7 @@ export const PUBLICATIONS: Publication[] = [
     pdfUrl: "https://ijirt.org/publishedpaper/IJIRT177504_PAPER.pdf",
   },
   {
-    id: 3,
+    id: 4,
     title:
       "Effective Utilization of Predictive AI and Aerial Traffic Intelligence System for Urban Traffic Management",
     date: "February 2026",
@@ -162,7 +175,7 @@ export const PUBLICATIONS: Publication[] = [
     linkLabel: "Conference Portal",
   },
   {
-    id: 4,
+    id: 5,
     title:
       "Public Transport and Traffic System Using AI Techniques with Drone-Based Traffic Monitoring",
     date: "December 2025",
@@ -174,7 +187,7 @@ export const PUBLICATIONS: Publication[] = [
     pdfUrl: `${BASE_PATH}/papers/ICTDISBP_2026_Public_Transport_AI_Drone_Abstract.pdf`,
   },
   {
-    id: 5,
+    id: 6,
     title: "A Review on Public Transport and Traffic System Using AI Techniques",
     date: "February 2025",
     year: "2025",
@@ -184,7 +197,7 @@ export const PUBLICATIONS: Publication[] = [
     linkLabel: "NITRA Index",
   },
   {
-    id: 6,
+    id: 7,
     title: "Cyberwar as a New Battlefield",
     date: "April 2024",
     year: "2024",
@@ -210,7 +223,9 @@ export const RESEARCH_PROJECTS: ResearchProject[] = [
     technologies: ["Edge AI", "TinyML", "Embedded Systems", "Python", "C++"],
     contribution:
       "Lead postgraduate researcher conducting ongoing M.Tech research.",
-    outcome: "Manuscript currently under peer review.",
+    outcome: "Zenodo Preprint published (DOI: 10.5281/zenodo.25370973); manuscript under peer review.",
+    link: "https://doi.org/10.5281/zenodo.25370973",
+    linkLabel: "Zenodo Preprint",
   },
   {
     title: "AI-Based Solar Energy Generation Prediction Dashboard",

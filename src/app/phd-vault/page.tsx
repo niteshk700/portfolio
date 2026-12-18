@@ -7,8 +7,12 @@ import {
   Briefcase,
   Building2,
   Calendar,
+  Check,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Clock,
+  Copy,
   Download,
   Edit3,
   Eye,
@@ -35,15 +39,26 @@ import {
   X,
 } from "lucide-react";
 import { ENCRYPTED_PHD_VAULT } from "@/data/phd-vault-encrypted";
+import { ENCRYPTED_PART_VAULT } from "@/data/part-vault-encrypted";
 import {
   decryptVault,
   type InstituteEntry,
   type PhdVaultData,
   type ProfessorEntry,
 } from "@/lib/phd-vault-crypto";
+import { PartTimeVaultSection, type PartVaultData } from "@/components/phd-vault/PartTimeVaultSection";
+import { DashboardInsights } from "@/components/phd-vault/DashboardInsights";
 import { DirectoryTab } from "@/components/phd-vault/DirectoryTab";
+import { ForeignTab } from "@/components/phd-vault/ForeignTab";
+import { GateSection } from "@/components/phd-vault/GateSection";
+import { LorsTab } from "@/components/phd-vault/LorsTab";
 import { ProfessorModal } from "@/components/phd-vault/ProfessorModal";
+import { UgcNetSection } from "@/components/phd-vault/UgcNetSection";
 import { getSelectionProbability } from "@/components/phd-vault/vault-helpers";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 
 const STORAGE_DATA_KEY = "nitesh_phd_vault_edits_v1";
 const STORAGE_GUARD_KEY = "nitesh_phd_vault_guard_v1";
@@ -216,8 +231,10 @@ export default function PhdVaultPage() {
   const [now, setNow] = useState(() => Date.now());
 
   const [vault, setVault] = useState<PhdVaultData | null>(null);
+  const [partVault, setPartVault] = useState<PartVaultData | null>(null);
+  const [copiedAll, setCopiedAll] = useState(false);
   const [activeTab, setActiveTab] = useState<
-    "highlights" | "directory" | "institutes" | "professors" | "part_time" | "foreign" | "admissions"
+    "highlights" | "directory" | "institutes" | "professors" | "part_time" | "foreign" | "admissions" | "lors" | "gate" | "ugc_net"
   >("highlights");
   const [search, setSearch] = useState("");
   const [instFilter, setInstFilter] = useState<
@@ -226,6 +243,7 @@ export default function PhdVaultPage() {
   const [profFilter, setProfFilter] = useState<"all" | "replied" | "awaiting">(
     "all"
   );
+  const [expandedLeadRank, setExpandedLeadRank] = useState<number | null>(1);
   const [ptFilter, setPtFilter] = useState<
     "all" | "replied" | "awaiting" | "bounced"
   >("all");
@@ -242,11 +260,6 @@ export default function PhdVaultPage() {
       const savedTheme = localStorage.getItem(STORAGE_THEME_KEY);
       if (savedTheme === "dark" || savedTheme === "light") {
         setTheme(savedTheme);
-      } else if (
-        window.matchMedia &&
-        window.matchMedia("(prefers-color-scheme: dark)").matches
-      ) {
-        setTheme("dark");
       }
 
       const rawGuard = localStorage.getItem(STORAGE_GUARD_KEY);
@@ -262,6 +275,10 @@ export default function PhdVaultPage() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+  }, [theme]);
 
   useEffect(() => {
     if (guard.lockedUntil <= Date.now()) return;
@@ -315,6 +332,12 @@ export default function PhdVaultPage() {
     if (!silent) setError(null);
     try {
       const decrypted = await decryptVault(ENCRYPTED_PHD_VAULT, passToTry);
+      try {
+        const decryptedPart = (await decryptVault(ENCRYPTED_PART_VAULT, passToTry)) as unknown as PartVaultData;
+        setPartVault(decryptedPart);
+      } catch {
+        setPartVault(null);
+      }
       const resetGuard: BruteForceGuard = { failures: 0, lockedUntil: 0 };
       setGuard(resetGuard);
       localStorage.setItem(STORAGE_GUARD_KEY, JSON.stringify(resetGuard));
@@ -404,6 +427,65 @@ export default function PhdVaultPage() {
     a.download = `nitesh-phd-tracker-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
+  }
+
+  async function handleCopyAllForAi() {
+    if (!vault) return;
+    const lines: string[] = [
+      `# NITESH KUMAR — Ph.D. VAULT FULL CONTEXT (Synced: ${vault.lastSynced})`,
+      `- Name: ${vault.candidate.name} | Email: ${vault.candidate.email} | Phone: ${vault.candidate.phone}`,
+      `- Profile: ${vault.candidate.profile}`,
+      `- Research Area: ${vault.candidate.researchArea}`,
+      "",
+      `## Applications & Portals (${vault.formalAdmissions.length})`,
+      ...vault.formalAdmissions.map(
+        (a, i) => `${i + 1}. **${a.institute}** (${a.date}) — [${a.status}] | Ref: ${a.reference} | ${a.details}`
+      ),
+      "",
+      `## Indian Institutes (${vault.institutes.length})`,
+      ...vault.institutes.map(
+        (inst) => `- #${inst.rank} **${inst.institute}** (${inst.shortName}, ${inst.city}) — ${inst.status} | Faculty: ${inst.faculty} | Response: ${inst.response} | Next: ${inst.nextFollowUp}`
+      ),
+      "",
+      `## Full-Time Professors (${vault.professors.length})`,
+      ...vault.professors.map(
+        (p) => `- **${p.professor}** (${p.institute}, ${p.dept}, ${p.email}) — ${p.status} | Sent: ${p.dateSent} | ${p.summary}`
+      ),
+      "",
+      `## Part-Time Professors (${vault.partTimeProfessors?.length ?? 0})`,
+      ...(vault.partTimeProfessors ?? []).map(
+        (p) => `- **${p.professor}** (${p.institute}, ${p.dept}, ${p.email}) — ${p.status} | Sent: ${p.dateSent} | ${p.summary}`
+      ),
+      "",
+      `## Foreign Outreach (${vault.foreignOutreach?.length ?? 0})`,
+      ...(vault.foreignOutreach ?? []).map(
+        (f) => `- **${f.professor}** (${f.university}, ${f.country}, ${f.email}) — ${f.status} | Focus: ${f.focus}`
+      ),
+      ...(partVault
+        ? [
+            "",
+            `## Part-Time Research Vault — What Mail Said (${partVault.partTimeThreads?.length ?? 0})`,
+            ...(partVault.partTimeThreads ?? []).map(
+              (t, i) => `${i + 1}. **${t.professor}** (${t.institute}, ${t.email}) [${t.mode}] — **${t.status}** | ${t.whatMailSaid} | Next: ${t.nextAction}`
+            ),
+            "",
+            `## All 23 IITs Part-Time Eligibility (${partVault.iits23.length})`,
+            ...partVault.iits23.map((r) => `- ${r.join(" | ")}`),
+            "",
+            `## All 31 NITs Part-Time Eligibility (${partVault.nits31.length})`,
+            ...partVault.nits31.map((r) => `- ${r.join(" | ")}`),
+            "",
+            `## Other Public Institutions (${partVault.otherInstitutions.length})`,
+            ...partVault.otherInstitutions.map((r) => `- ${r.join(" | ")}`),
+            "",
+            `## Uncontacted Professors (${partVault.uncontactedProfs.length})`,
+            ...partVault.uncontactedProfs.map((r) => `- ${r.join(" | ")}`),
+          ]
+        : []),
+    ];
+    await navigator.clipboard.writeText(lines.join("\n"));
+    setCopiedAll(true);
+    setTimeout(() => setCopiedAll(false), 2500);
   }
 
   function startEditing(entry: InstituteEntry) {
@@ -528,35 +610,21 @@ export default function PhdVaultPage() {
     return (
       <main
         className={`min-h-screen flex items-center justify-center p-4 transition-colors ${
-          dark ? "bg-zinc-950 text-zinc-100" : "bg-slate-50 text-slate-900"
+          dark
+            ? "bg-[#0B1320] text-slate-100"
+            : "bg-gradient-to-br from-slate-100 via-white to-orange-50/40 text-slate-900"
         }`}
       >
-        <div
-          className={`w-full max-w-md rounded-2xl border p-7 shadow-xl ${
-            dark
-              ? "border-zinc-800 bg-zinc-900"
-              : "border-slate-200 bg-white"
-          }`}
-        >
-          <div className="flex items-center justify-between mb-6">
+        <Card className="w-full max-w-md border-border bg-card shadow-xl overflow-hidden">
+          <div className="bg-[#0F172A] px-6 py-5 text-white flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div
-                className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
-                  dark
-                    ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-400"
-                    : "bg-emerald-50 border-emerald-200 text-emerald-600"
-                }`}
-              >
-                <ShieldCheck className="h-5 w-5" />
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-600 text-white shadow-sm">
+                <Lock className="h-5 w-5" />
               </div>
               <div>
-                <h1 className="text-lg font-semibold">Ph.D. Tracker</h1>
-                <p
-                  className={`text-xs ${
-                    dark ? "text-zinc-400" : "text-slate-500"
-                  }`}
-                >
-                  Private • Encrypted
+                <h1 className="text-base font-bold tracking-tight">Private Vault</h1>
+                <p className="text-[11px] text-slate-300">
+                  AES-256-GCM Encrypted
                 </p>
               </div>
             </div>
@@ -564,112 +632,83 @@ export default function PhdVaultPage() {
             <button
               type="button"
               onClick={toggleTheme}
-              className={`rounded-lg border p-2 transition ${
-                dark
-                  ? "border-zinc-700 bg-zinc-800 text-zinc-200 hover:bg-zinc-700"
-                  : "border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200"
-              }`}
+              className="rounded-full border border-slate-700 bg-slate-800/80 p-2 text-slate-200 hover:bg-slate-700 transition"
               title={dark ? "Switch to Light Mode" : "Switch to Dark Mode"}
             >
-              {dark ? (
-                <Sun className="h-4 w-4" />
-              ) : (
-                <Moon className="h-4 w-4" />
-              )}
+              {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
           </div>
 
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              void attemptUnlock(password);
-            }}
-            className="space-y-4"
-            autoComplete="off"
-          >
-            {/* Honeypot against automated bots */}
-            <div className="sr-only" aria-hidden="true">
-              <label htmlFor="website_url">Website</label>
-              <input
-                id="website_url"
-                name="website_url"
-                type="text"
-                tabIndex={-1}
-                value={honeypot}
-                onChange={(e) => setHoneypot(e.target.value)}
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="vault-password"
-                className={`block text-sm font-medium mb-1.5 ${
-                  dark ? "text-zinc-300" : "text-slate-700"
-                }`}
-              >
-                Password
-              </label>
-              <div className="relative">
-                <input
-                  id="vault-password"
-                  type={showPassword ? "text" : "password"}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter password..."
-                  disabled={unlocking || lockSecondsLeft > 0}
-                  className={`w-full rounded-xl border px-4 py-2.5 pr-11 text-sm focus:border-emerald-500 focus:outline-none ${
-                    dark
-                      ? "border-zinc-700 bg-zinc-950 text-zinc-100 placeholder-zinc-500"
-                      : "border-slate-300 bg-white text-slate-900 placeholder-slate-400"
-                  }`}
-                  autoFocus
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((v) => !v)}
-                  className={`absolute right-3 top-1/2 -translate-y-1/2 ${
-                    dark
-                      ? "text-zinc-400 hover:text-zinc-200"
-                      : "text-slate-400 hover:text-slate-700"
-                  }`}
-                  aria-label="Toggle password visibility"
-                >
-                  {showPassword ? (
-                    <EyeOff className="h-4 w-4" />
-                  ) : (
-                    <Eye className="h-4 w-4" />
-                  )}
-                </button>
-              </div>
-            </div>
-
-            {error && (
-              <div
-                className={`flex items-start gap-2 rounded-xl border p-3 text-xs ${
-                  dark
-                    ? "border-red-500/30 bg-red-500/10 text-red-300"
-                    : "border-red-200 bg-red-50 text-red-700"
-                }`}
-              >
-                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-                <span>{error}</span>
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={unlocking || lockSecondsLeft > 0}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 px-4 py-2.5 text-sm font-medium text-white transition"
+          <CardContent className="p-6 space-y-5">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                void attemptUnlock(password);
+              }}
+              className="space-y-4"
+              autoComplete="off"
             >
-              <Lock className="h-4 w-4" />
-              {unlocking
-                ? "Unlocking..."
-                : lockSecondsLeft > 0
-                  ? `Locked (${lockSecondsLeft}s)`
-                  : "Open Tracker"}
-            </button>
-          </form>
-        </div>
+              {/* Honeypot against automated bots */}
+              <div className="sr-only" aria-hidden="true">
+                <label htmlFor="website_url">Website</label>
+                <input
+                  id="website_url"
+                  name="website_url"
+                  type="text"
+                  tabIndex={-1}
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label htmlFor="vault-password" className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                  Vault Passphrase
+                </label>
+                <div className="relative">
+                  <Input
+                    id="vault-password"
+                    type={showPassword ? "text" : "password"}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Enter your vault password..."
+                    disabled={unlocking || lockSecondsLeft > 0}
+                    className="h-10 pr-10 text-sm"
+                    autoFocus
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((v) => !v)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                    aria-label="Toggle password visibility"
+                  >
+                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  </button>
+                </div>
+              </div>
+
+              {error && (
+                <div className="flex items-start gap-2 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-600 dark:text-red-300">
+                  <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+                  <span>{error}</span>
+                </div>
+              )}
+
+              <Button
+                type="submit"
+                disabled={unlocking || lockSecondsLeft > 0}
+                className="w-full h-10 bg-orange-600 hover:bg-orange-500 text-white font-semibold"
+              >
+                <Lock className="h-4 w-4 mr-2" />
+                {unlocking
+                  ? "Unlocking..."
+                  : lockSecondsLeft > 0
+                    ? `Locked (${lockSecondsLeft}s)`
+                    : "Unlock Academic Vault"}
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
       </main>
     );
   }
@@ -695,40 +734,62 @@ export default function PhdVaultPage() {
   return (
     <div
       className={`min-h-screen flex transition-colors print:block print:bg-white print:text-black ${
-        dark ? "bg-zinc-950 text-zinc-100" : "bg-slate-100/70 text-slate-900"
+        dark ? "bg-[#0B1320] text-slate-100" : "bg-[#F8FAFC] text-slate-900"
       }`}
     >
-      {/* Left CRM Sidebar */}
-      <aside
-        className={`hidden lg:flex lg:w-56 lg:shrink-0 lg:flex-col border-r print:hidden ${
-          dark ? "border-zinc-800 bg-zinc-900/80" : "border-slate-200 bg-white"
-        }`}
-      >
-        <div
-          className={`flex items-center gap-2.5 px-4 py-4 border-b ${
-            dark ? "border-zinc-800" : "border-slate-200"
-          }`}
-        >
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-white dark:bg-emerald-600">
+      {/* Left CRM Sidebar (Always Dark Navy like reference) */}
+      <aside className="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col border-r border-slate-800 bg-[#0F172A] text-slate-100 print:hidden">
+        <div className="flex items-center gap-3 px-5 py-4 border-b border-slate-800">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-600 text-white shadow-xs">
             <GraduationCap className="h-5 w-5" />
           </div>
           <div>
-            <div className="text-sm font-bold leading-tight">Ph.D. Outreach</div>
-            <div className={`text-[11px] ${dark ? "text-zinc-400" : "text-slate-500"}`}>
-              Research Applications
+            <div className="text-sm font-bold tracking-tight leading-tight text-white">Academic Vault</div>
+            <div className="text-[11px] text-slate-400">
+              UGC-NET • GATE • Ph.D.
             </div>
           </div>
         </div>
 
-        <nav className="flex-1 px-2.5 py-3 space-y-1 text-xs font-medium">
+        {/* 3-Track Quick Switcher */}
+        <div className="px-3 pt-3 pb-1 grid grid-cols-3 gap-1">
           {[
-            { id: "highlights", label: "Dashboard", icon: LayoutDashboard },
-            { id: "directory", label: "All Profiles", icon: Award },
-            { id: "institutes", label: "Institutes (30)", icon: Building2 },
-            { id: "professors", label: "Full-Time Ph.D.", icon: Users },
-            { id: "part_time", label: "Part-Time Ph.D.", icon: Briefcase },
-            { id: "foreign", label: "Foreign Outreach", icon: Layers },
-            { id: "admissions", label: "Applications", icon: FileText },
+            { id: "ugc_net", label: "NET" },
+            { id: "gate", label: "GATE" },
+            { id: "highlights", label: "Ph.D." },
+          ].map((track) => {
+            const isTrackActive =
+              track.id === "ugc_net"
+                ? activeTab === "ugc_net"
+                : track.id === "gate"
+                  ? activeTab === "gate"
+                  : activeTab !== "ugc_net" && activeTab !== "gate";
+            return (
+              <button
+                key={track.id}
+                onClick={() => {
+                  setActiveTab(track.id as typeof activeTab);
+                  setPipelineStage(null);
+                }}
+                className={`rounded-md py-1.5 text-[11px] font-semibold transition ${
+                  isTrackActive
+                    ? "bg-orange-600 text-white"
+                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-800"
+                }`}
+              >
+                {track.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <nav className="flex-1 px-2.5 py-2 space-y-1 text-xs font-medium overflow-y-auto">
+          <div className="pt-1 pb-1 px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+            Exams
+          </div>
+          {[
+            { id: "ugc_net", label: "UGC-NET & JRF", count: "92.58%", icon: ShieldCheck },
+            { id: "gate", label: "GATE CSE 2027", count: "9 Subj", icon: GraduationCap },
           ].map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;
@@ -739,23 +800,69 @@ export default function PhdVaultPage() {
                   setActiveTab(item.id as typeof activeTab);
                   setPipelineStage(null);
                 }}
-                className={`w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-left transition ${
+                className={`w-full flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-left transition ${
                   active
-                    ? dark
-                      ? "bg-emerald-600 text-white"
-                      : "bg-slate-900 text-white"
-                    : dark
-                      ? "text-zinc-300 hover:bg-zinc-800"
-                      : "text-slate-600 hover:bg-slate-100"
+                    ? "bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-sm"
+                    : "text-slate-300 hover:bg-slate-800/80 hover:text-white"
                 }`}
               >
-                <Icon className="h-4 w-4 shrink-0" />
-                <span>{item.label}</span>
+                <span className="flex items-center gap-2.5 truncate">
+                  <Icon className={`h-4 w-4 shrink-0 ${active ? "text-white" : "text-slate-400"}`} />
+                  <span className="truncate">{item.label}</span>
+                </span>
+                <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${active ? "bg-white/20 text-white" : "bg-slate-800 text-slate-300"}`}>
+                  {item.count}
+                </span>
               </button>
             );
           })}
 
-          <div className={`pt-4 pb-1 px-3 text-[10px] font-semibold uppercase tracking-wider ${dark ? "text-zinc-500" : "text-slate-400"}`}>
+          <div className="pt-3 pb-1 px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+            Ph.D. Outreach
+          </div>
+          {[
+            { id: "highlights", label: "Dashboard", count: visibleActiveLeads.length, icon: LayoutDashboard },
+            { id: "directory", label: "All Profiles", count: vault.professors.length + (vault.partTimeProfessors?.length ?? 0), icon: Award },
+            { id: "institutes", label: "Institutes", count: vault.institutes.length, icon: Building2 },
+            { id: "professors", label: "Full-Time Ph.D.", count: vault.professors.length, icon: Users },
+            { id: "part_time", label: "Part-Time Ph.D.", count: vault.partTimeProfessors?.length ?? 0, icon: Briefcase },
+            { id: "foreign", label: "Foreign Outreach", count: vault.foreignOutreach?.length ?? 0, icon: Layers },
+            { id: "admissions", label: "Applications", count: vault.formalAdmissions?.length ?? 0, icon: FileText },
+            { id: "lors", label: "LORs & Docs", count: 2, icon: FileText },
+          ].map((item) => {
+            const Icon = item.icon;
+            const active = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => {
+                  setActiveTab(item.id as typeof activeTab);
+                  setPipelineStage(null);
+                }}
+                className={`w-full flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-left transition ${
+                  active
+                    ? "bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-sm"
+                    : "text-slate-300 hover:bg-slate-800/80 hover:text-white"
+                }`}
+              >
+                <span className="flex items-center gap-2.5 truncate">
+                  <Icon className={`h-4 w-4 shrink-0 ${active ? "text-white" : "text-slate-400"}`} />
+                  <span className="truncate">{item.label}</span>
+                </span>
+                <span
+                  className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                    active
+                      ? "bg-white/20 text-white"
+                      : "bg-slate-800 text-slate-300"
+                  }`}
+                >
+                  {item.count}
+                </span>
+              </button>
+            );
+          })}
+
+          <div className="pt-4 pb-1 px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
             Shortcuts
           </div>
           <button
@@ -763,123 +870,138 @@ export default function PhdVaultPage() {
               setActiveTab("institutes");
               if (vault.institutes[0]) startEditing(vault.institutes[0]);
             }}
-            className={`w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-left transition ${
-              dark ? "text-zinc-300 hover:bg-zinc-800" : "text-slate-600 hover:bg-slate-100"
-            }`}
+            className="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-left text-slate-300 hover:bg-slate-800/80 hover:text-white transition"
           >
-            <Plus className="h-4 w-4 shrink-0" />
+            <Plus className="h-4 w-4 shrink-0 text-slate-400" />
             <span>Update Institute</span>
           </button>
           <button
             onClick={() => window.print()}
-            className={`w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-left transition ${
-              dark ? "text-zinc-300 hover:bg-zinc-800" : "text-slate-600 hover:bg-slate-100"
-            }`}
+            className="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-left text-slate-300 hover:bg-slate-800/80 hover:text-white transition"
           >
-            <Printer className="h-4 w-4 shrink-0" />
+            <Printer className="h-4 w-4 shrink-0 text-slate-400" />
             <span>Print / PDF</span>
           </button>
           <button
             onClick={handleExportJson}
-            className={`w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-left transition ${
-              dark ? "text-zinc-300 hover:bg-zinc-800" : "text-slate-600 hover:bg-slate-100"
-            }`}
+            className="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-left text-slate-300 hover:bg-slate-800/80 hover:text-white transition"
           >
-            <Download className="h-4 w-4 shrink-0" />
+            <Download className="h-4 w-4 shrink-0 text-slate-400" />
             <span>Backup Data</span>
           </button>
         </nav>
+
+        <div className="border-t border-slate-800 p-3 flex items-center gap-2.5">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-orange-600/20 text-orange-400 text-xs font-bold">
+            NK
+          </div>
+          <div className="min-w-0">
+            <div className="text-xs font-semibold text-white truncate">{vault.candidate.name}</div>
+            <div className="text-[10px] text-slate-400 truncate">M.Tech CSE Research</div>
+          </div>
+        </div>
       </aside>
 
       <main className="flex-1 min-w-0 px-4 py-5 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-6xl space-y-5">
-          {/* Clean Header with Exact Last Updated Date & Time */}
+        <div className="mx-auto max-w-7xl space-y-5">
+          {/* Header matching reference */}
           <header
-            className={`flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b pb-4 ${
-              dark ? "border-zinc-800" : "border-slate-200"
+            className={`flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between border-b pb-4 ${
+              dark ? "border-slate-800" : "border-slate-200"
             }`}
           >
-            <div>
-              <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
-                  Ph.D. Applications &amp; Outreach
-                </h1>
-                <span
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
-                    dark
-                      ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-300"
-                      : "border-emerald-200 bg-emerald-50 text-emerald-700"
-                  }`}
-                >
-                  <CheckCircle2 className="h-3 w-3" />
-                  Last Updated: {formatLastUpdated(vault.lastSynced)}
-                </span>
-              </div>
-              <p
-                className={`text-xs sm:text-sm mt-1 ${
-                  dark ? "text-zinc-400" : "text-slate-600"
-                }`}
-              >
-                {vault.candidate.name} • Sorted by NIRF Rank • {vault.candidate.profile}
+            <div className="min-w-0">
+              <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
+                {activeTab === "highlights"
+                  ? "Ph.D. Applications & Outreach"
+                  : activeTab === "ugc_net"
+                    ? "UGC-NET & JRF Tracker"
+                    : activeTab === "gate"
+                      ? "GATE CSE 2027 — 2-Month Plan"
+                      : activeTab === "directory"
+                        ? "All Professor Profiles"
+                        : activeTab === "institutes"
+                          ? "30 Institutes (NIRF Ranked)"
+                          : activeTab === "professors"
+                            ? "Full-Time Ph.D. Outreach"
+                            : activeTab === "part_time"
+                              ? "Part-Time Ph.D. Outreach"
+                              : activeTab === "foreign"
+                                ? "Foreign Outreach & IST Times"
+                                : activeTab === "admissions"
+                                  ? "Formal Applications"
+                                  : "Letters of Recommendation"}
+              </h1>
+              <p className={`text-xs mt-1 truncate ${dark ? "text-slate-400" : "text-slate-600"}`}>
+                {vault.candidate.name} &nbsp;|&nbsp; {vault.candidate.profile}
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 print:hidden">
+            <div className="flex flex-wrap items-center gap-2 shrink-0 print:hidden">
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium ${
+                  dark
+                    ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-300"
+                    : "border-emerald-200 bg-emerald-50 text-emerald-700"
+                }`}
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                Last Updated: {formatLastUpdated(vault.lastSynced)}
+              </span>
+
               <button
                 onClick={toggleTheme}
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium ${
+                title={dark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition ${
                   dark
-                    ? "border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-zinc-200"
+                    ? "border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200"
                     : "border-slate-300 bg-white hover:bg-slate-100 text-slate-700"
                 }`}
               >
-                {dark ? (
-                  <>
-                    <Sun className="h-3.5 w-3.5" /> Light
-                  </>
-                ) : (
-                  <>
-                    <Moon className="h-3.5 w-3.5" /> Dark
-                  </>
-                )}
+                {dark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
               </button>
+
+              <button
+                onClick={handleCopyAllForAi}
+                className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition ${
+                  copiedAll
+                    ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-600 dark:text-emerald-300"
+                    : dark
+                      ? "border-orange-500/40 bg-orange-500/15 hover:bg-orange-500/25 text-orange-300"
+                      : "border-orange-300 bg-orange-50 hover:bg-orange-100 text-orange-700"
+                }`}
+              >
+                {copiedAll ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                {copiedAll ? "Copied!" : "Copy All for AI"}
+              </button>
+
               <button
                 onClick={() => window.print()}
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium ${
+                className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition ${
                   dark
-                    ? "border-zinc-700 bg-zinc-900 hover:bg-zinc-800"
-                    : "border-slate-300 bg-white hover:bg-slate-100"
+                    ? "border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200"
+                    : "border-slate-300 bg-white hover:bg-slate-100 text-slate-700"
                 }`}
               >
                 <Printer className="h-3.5 w-3.5" />
                 Print / PDF
               </button>
+
               <button
                 onClick={handleExportJson}
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium ${
+                className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition ${
                   dark
-                    ? "border-zinc-700 bg-zinc-900 hover:bg-zinc-800"
-                    : "border-slate-300 bg-white hover:bg-slate-100"
+                    ? "border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200"
+                    : "border-slate-300 bg-white hover:bg-slate-100 text-slate-700"
                 }`}
               >
                 <Download className="h-3.5 w-3.5" />
                 Backup
               </button>
-              <button
-                onClick={() => void handleResetToSynced()}
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium ${
-                  dark
-                    ? "border-zinc-700 bg-zinc-900 hover:bg-zinc-800"
-                    : "border-slate-300 bg-white hover:bg-slate-100"
-                }`}
-                title="Restore latest synced data"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                Reset
-              </button>
+
               <button
                 onClick={handleLock}
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium ${
+                className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition ${
                   dark
                     ? "bg-red-500/15 border-red-500/30 text-red-300 hover:bg-red-500/25"
                     : "bg-red-50 border-red-200 text-red-700 hover:bg-red-100"
@@ -891,8 +1013,43 @@ export default function PhdVaultPage() {
             </div>
           </header>
 
-          {/* 4 KPI Summary Cards */}
-          {stats && (
+          {/* Mobile Page Navigation (since sidebar is desktop-only) */}
+          <nav className="flex lg:hidden items-center gap-2 overflow-x-auto pb-1 print:hidden">
+            {[
+              { id: "ugc_net", label: "UGC-NET" },
+              { id: "gate", label: "GATE 2027" },
+              { id: "highlights", label: `Ph.D. (${visibleActiveLeads.length})` },
+              { id: "directory", label: `All Profiles (${vault.professors.length + (vault.partTimeProfessors?.length ?? 0)})` },
+              { id: "institutes", label: `Institutes (${vault.institutes.length})` },
+              { id: "professors", label: `Full-Time (${vault.professors.length})` },
+              { id: "part_time", label: `Part-Time (${vault.partTimeProfessors?.length ?? 0})` },
+              { id: "foreign", label: `Foreign (${vault.foreignOutreach?.length ?? 0})` },
+              { id: "admissions", label: `Applications (${vault.formalAdmissions?.length ?? 0})` },
+              { id: "lors", label: "LORs (2)" },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => {
+                  setActiveTab(tab.id as typeof activeTab);
+                  setPipelineStage(null);
+                }}
+                className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                  activeTab === tab.id
+                    ? dark
+                      ? "bg-emerald-600 text-white"
+                      : "bg-slate-900 text-white"
+                    : dark
+                      ? "bg-zinc-900 text-zinc-300 border border-zinc-800"
+                      : "bg-white text-slate-700 border border-slate-200"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </nav>
+
+          {/* 4 KPI Summary Cards (Dashboard Page Only) */}
+          {activeTab === "highlights" && stats && (
             <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div
                 className={`rounded-xl border p-4 flex items-center gap-3 ${
@@ -985,7 +1142,8 @@ export default function PhdVaultPage() {
             </section>
           )}
 
-          {/* Application Pipeline (Workflow Stages) */}
+          {/* Application Pipeline (Dashboard Page Only) */}
+          {activeTab === "highlights" && (
           <section
             className={`rounded-xl border p-4 print:hidden ${
               dark ? "border-zinc-800 bg-zinc-900/60" : "border-slate-200 bg-white shadow-xs"
@@ -1036,57 +1194,48 @@ export default function PhdVaultPage() {
               })}
             </div>
           </section>
+          )}
 
-          {/* Navigation Tabs & Search */}
+          {/* Clean Page Title & Search Bar */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between print:hidden">
-            <div className="flex flex-wrap gap-2">
-              {[
-                { id: "highlights", label: `Active Leads (${visibleActiveLeads.length})` },
-                { id: "directory", label: `All Profiles (${vault.professors.length + (vault.partTimeProfessors?.length ?? 0)})` },
-                { id: "institutes", label: "30 Institutes (NIRF)" },
-                { id: "professors", label: `Full-Time Ph.D. (${vault.professors.length})` },
-                { id: "part_time", label: `Part-Time Ph.D. (${vault.partTimeProfessors?.length ?? 0})` },
-                { id: "foreign", label: `Foreign (${vault.foreignOutreach?.length ?? 0})` },
-                { id: "admissions", label: "Admissions" },
-              ].map((tab) => (
+            <div className="flex items-center gap-3">
+              {activeTab !== "highlights" && (
                 <button
-                  key={tab.id}
-                  onClick={() =>
-                    setActiveTab(tab.id as typeof activeTab)
-                  }
-                  className={`rounded-lg px-3.5 py-2 text-xs font-medium transition ${
-                    activeTab === tab.id
-                      ? dark
-                        ? "bg-emerald-600 text-white"
-                        : "bg-slate-900 text-white"
-                      : dark
-                        ? "bg-zinc-900 text-zinc-300 border border-zinc-800 hover:bg-zinc-800"
-                        : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
+                  onClick={() => {
+                    setActiveTab("highlights");
+                    setPipelineStage(null);
+                  }}
+                  className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
+                    dark
+                      ? "border-zinc-800 bg-zinc-900 text-zinc-300 hover:bg-zinc-800"
+                      : "border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
                   }`}
                 >
-                  {tab.label}
+                  ← Dashboard
                 </button>
-              ))}
+              )}
+              <h2 className="text-base sm:text-lg font-semibold tracking-tight">
+                {activeTab === "highlights" && `Active Leads (${visibleActiveLeads.length})`}
+                {activeTab === "directory" && `All Professor Profiles (${vault.professors.length + (vault.partTimeProfessors?.length ?? 0)})`}
+                {activeTab === "institutes" && `30 Institutes — NIRF Ranked (${vault.institutes.length})`}
+                {activeTab === "professors" && `Full-Time Ph.D. Outreach (${vault.professors.length})`}
+                {activeTab === "part_time" && `Part-Time Ph.D. Outreach (${vault.partTimeProfessors?.length ?? 0})`}
+                {activeTab === "foreign" && `Foreign Outreach & IST Connect Windows (${vault.foreignOutreach?.length ?? 0})`}
+                {activeTab === "admissions" && `Formal Applications (${vault.formalAdmissions?.length ?? 0})`}
+                {activeTab === "lors" && "Letters of Recommendation & Docs (2)"}
+              </h2>
             </div>
 
-            {activeTab !== "admissions" && (
+            {activeTab !== "admissions" && activeTab !== "lors" && activeTab !== "gate" && activeTab !== "ugc_net" && (
               <div className="flex flex-wrap items-center gap-2">
                 <div className="relative">
-                  <Search
-                    className={`h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 ${
-                      dark ? "text-zinc-500" : "text-slate-400"
-                    }`}
-                  />
-                  <input
+                  <Search className="h-3.5 w-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                  <Input
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search institute, contact, note..."
-                    className={`w-60 rounded-lg border pl-9 pr-3 py-1.5 text-xs focus:border-emerald-500 focus:outline-none ${
-                      dark
-                        ? "border-zinc-800 bg-zinc-900 text-zinc-100 placeholder-zinc-500"
-                        : "border-slate-300 bg-white text-slate-900 placeholder-slate-400"
-                    }`}
+                    placeholder="Search institute, professor, note..."
+                    className="w-64 pl-8 h-8 text-xs bg-card"
                   />
                 </div>
 
@@ -1152,12 +1301,14 @@ export default function PhdVaultPage() {
             )}
           </div>
 
-          {/* TAB 1: Active Leads (Rich CRM Pipeline Cards) */}
+          {/* TAB 1: Active Leads + Right Insights Rail (2-Column Dashboard) */}
           {activeTab === "highlights" && (
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid gap-6 xl:grid-cols-[1fr_320px] items-start">
+            <div className="grid gap-4 md:grid-cols-1">
               {visibleActiveLeads.map((lead) => {
                 const stage = getInstituteStage(lead);
                 const prob = getSelectionProbability(lead, vault);
+                const isExpanded = expandedLeadRank === lead.rank;
                 const matchingProfs = vault.professors
                   .filter((p) => p.nirfRank === lead.rank && p.replied)
                   .slice(0, 3);
@@ -1165,7 +1316,7 @@ export default function PhdVaultPage() {
                 return (
                   <div
                     key={lead.rank}
-                    className={`rounded-xl border p-5 space-y-4 ${getCardAccentBorder(
+                    className={`rounded-xl border p-4 sm:p-5 space-y-4 transition-all ${getCardAccentBorder(
                       lead.priority,
                       stage
                     )} ${
@@ -1175,19 +1326,30 @@ export default function PhdVaultPage() {
                     }`}
                   >
                     {/* Card Header */}
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-start gap-3">
+                    <div
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => setExpandedLeadRank(isExpanded ? null : lead.rank)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setExpandedLeadRank(isExpanded ? null : lead.rank);
+                        }
+                      }}
+                      className="flex items-center justify-between gap-3 cursor-pointer"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
                         <div
-                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border text-xs font-bold ${
+                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border text-xs font-bold ${
                             dark
-                              ? "border-zinc-700 bg-zinc-800 text-emerald-400"
-                              : "border-slate-200 bg-slate-50 text-slate-700"
+                              ? "border-zinc-700 bg-zinc-800 text-orange-400"
+                              : "border-orange-200 bg-orange-50 text-orange-700"
                           }`}
                         >
                           {lead.shortName.slice(0, 5)}
                         </div>
-                        <div>
-                          <h2 className="text-base font-bold leading-snug">
+                        <div className="min-w-0">
+                          <h2 className="text-sm sm:text-base font-bold leading-snug truncate">
                             {lead.institute}
                           </h2>
                           <div
@@ -1199,15 +1361,27 @@ export default function PhdVaultPage() {
                           </div>
                         </div>
                       </div>
-                      <span
-                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium shrink-0 ${getBadgeClass(
-                          lead.priority,
-                          dark
-                        )}`}
-                      >
-                        {lead.status}
-                      </span>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <span
+                          className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${getBadgeClass(
+                            lead.priority,
+                            dark
+                          )}`}
+                        >
+                          {lead.status}
+                        </span>
+                        <span className="p-1 rounded-md text-muted-foreground hover:bg-muted">
+                          {isExpanded ? (
+                            <ChevronUp className="h-4 w-4" />
+                          ) : (
+                            <ChevronDown className="h-4 w-4" />
+                          )}
+                        </span>
+                      </div>
                     </div>
+
+                    {isExpanded && (
+                      <>
 
                     {/* Contacts & Next Step */}
                     <div className="grid gap-2 sm:grid-cols-2 text-xs">
@@ -1360,9 +1534,19 @@ export default function PhdVaultPage() {
                         <Edit3 className="h-3 w-3" /> Update
                       </button>
                     </div>
+                      </>
+                    )}
                   </div>
                 );
               })}
+            </div>
+            {stats && (
+              <DashboardInsights
+                stats={stats}
+                pipelineCounts={pipelineCounts}
+                pipelineLabels={PIPELINE_STAGES.map((s) => s.label)}
+              />
+            )}
             </div>
           )}
 
@@ -1835,140 +2019,49 @@ export default function PhdVaultPage() {
                 </tbody>
               </table>
             </div>
+            {partVault && <PartTimeVaultSection partVault={partVault} dark={dark} />}
           </div>
         )}
 
         {/* TAB 5: Foreign Outreach (41) */}
         {activeTab === "foreign" && (
-          <div
-            className={`overflow-x-auto rounded-xl border ${
-              dark
-                ? "border-zinc-800 bg-zinc-900/40"
-                : "border-slate-200 bg-white shadow-xs"
-            }`}
-          >
-            <table className="w-full text-left text-xs">
-              <thead
-                className={`border-b ${
-                  dark
-                    ? "border-zinc-800 bg-zinc-900 text-zinc-400"
-                    : "border-slate-200 bg-slate-50 text-slate-600"
-                }`}
-              >
-                <tr>
-                  <th className="px-4 py-3 font-medium">#</th>
-                  <th className="px-4 py-3 font-medium">Country</th>
-                  <th className="px-4 py-3 font-medium">University</th>
-                  <th className="px-4 py-3 font-medium">Professor</th>
-                  <th className="px-4 py-3 font-medium">Email</th>
-                  <th className="px-4 py-3 font-medium">Research Focus</th>
-                  <th className="px-4 py-3 font-medium">Status</th>
-                </tr>
-              </thead>
-              <tbody
-                className={`divide-y ${
-                  dark ? "divide-zinc-800/70" : "divide-slate-100"
-                }`}
-              >
-                {(vault.foreignOutreach ?? [])
-                  .filter((f) => {
-                    const q = search.trim().toLowerCase();
-                    if (!q) return true;
-                    return (
-                      f.country.toLowerCase().includes(q) ||
-                      f.university.toLowerCase().includes(q) ||
-                      f.professor.toLowerCase().includes(q) ||
-                      f.email.toLowerCase().includes(q) ||
-                      f.focus.toLowerCase().includes(q)
-                    );
-                  })
-                  .map((f) => (
-                    <tr
-                      key={f.id}
-                      className={`align-top ${
-                        dark ? "hover:bg-zinc-900/60" : "hover:bg-slate-50"
-                      }`}
-                    >
-                      <td className="px-4 py-3 font-mono">{f.id}</td>
-                      <td className="px-4 py-3">{f.country}</td>
-                      <td className="px-4 py-3 font-medium">{f.university}</td>
-                      <td className="px-4 py-3">{f.professor}</td>
-                      <td className="px-4 py-3">
-                        <a
-                          href={`mailto:${f.email}`}
-                          className="inline-flex items-center gap-1 text-sky-500 hover:underline font-mono text-[11px]"
-                        >
-                          <Mail className="h-3 w-3" />
-                          {f.email}
-                        </a>
-                      </td>
-                      <td
-                        className={`px-4 py-3 max-w-xs ${
-                          dark ? "text-zinc-300" : "text-slate-700"
-                        }`}
-                      >
-                        {f.focus}
-                      </td>
-                      <td className="px-4 py-3">
-                        <span
-                          className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] ${
-                            dark
-                              ? "border-sky-500/30 bg-sky-500/15 text-sky-300"
-                              : "border-sky-200 bg-sky-50 text-sky-700"
-                          }`}
-                        >
-                          {f.status}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
-          </div>
+          <ForeignTab entries={vault.foreignOutreach ?? []} search={search} />
         )}
 
         {/* TAB 5: Admissions */}
         {activeTab === "admissions" && (
           <div className="grid gap-4 md:grid-cols-2">
             {vault.formalAdmissions.map((item) => (
-              <div
-                key={item.institute}
-                className={`rounded-xl border p-5 space-y-2 ${
-                  dark
-                    ? "border-zinc-800 bg-zinc-900/60"
-                    : "border-slate-200 bg-white shadow-xs"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-semibold">{item.institute}</h3>
-                  <span
-                    className={`rounded-full border px-2.5 py-0.5 text-[11px] ${
-                      dark
-                        ? "border-sky-500/30 bg-sky-500/15 text-sky-300"
-                        : "border-sky-200 bg-sky-50 text-sky-700"
-                    }`}
-                  >
-                    {item.status}
-                  </span>
-                </div>
-                <div
-                  className={`text-xs ${
-                    dark ? "text-zinc-400" : "text-slate-500"
-                  }`}
-                >
-                  {item.date} • Ref: <code>{item.reference}</code>
-                </div>
-                <p
-                  className={`text-xs leading-relaxed ${
-                    dark ? "text-zinc-300" : "text-slate-700"
-                  }`}
-                >
-                  {item.details}
-                </p>
-              </div>
+              <Card key={item.institute} className="border-border bg-card shadow-xs">
+                <CardHeader className="pb-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <CardTitle className="text-sm font-semibold">{item.institute}</CardTitle>
+                    <Badge variant="secondary" className="text-[11px] shrink-0">
+                      {item.status}
+                    </Badge>
+                  </div>
+                  <CardDescription className="text-xs">
+                    {item.date} • Ref: <code className="font-mono">{item.reference}</code>
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-xs leading-relaxed text-card-foreground/90">
+                    {item.details}
+                  </p>
+                </CardContent>
+              </Card>
             ))}
           </div>
         )}
+
+        {/* TAB 6: LORs & Docs */}
+        {activeTab === "lors" && <LorsTab />}
+
+        {/* TAB 7: GATE CSE 2027 */}
+        {activeTab === "gate" && <GateSection />}
+
+        {/* TAB 8: UGC-NET */}
+        {activeTab === "ugc_net" && <UgcNetSection />}
         </div>
       </main>
 

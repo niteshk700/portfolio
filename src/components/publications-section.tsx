@@ -7,16 +7,21 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Reveal } from "@/components/reveal";
 import { BookOpen, Check, Copy, ExternalLink, FileDown } from "lucide-react";
 
-type FilterType = "All" | "Journal" | "Conferences";
+type FilterType = "All" | "Journal" | "Preprint" | "Conferences";
 
 function toBibtex(pub: Publication): string {
-  const entryType = pub.category === "Journal" ? "article" : "inproceedings";
+  const entryType =
+    pub.category === "Journal"
+      ? "article"
+      : pub.category === "Preprint"
+        ? "misc"
+        : "inproceedings";
   const key = `kumar${pub.year}pub${pub.id}`;
   const lines = [
     `@${entryType}{${key},`,
     `  author = {Nitesh Kumar},`,
     `  title = {${pub.title}},`,
-    `  ${pub.category === "Journal" ? "journal" : "booktitle"} = {${pub.venue}},`,
+    `  ${pub.category === "Journal" ? "journal" : pub.category === "Preprint" ? "howpublished" : "booktitle"} = {${pub.venue}},`,
     `  year = {${pub.year}},`,
   ];
   if (pub.volumeIssue) lines.push(`  note = {${pub.volumeIssue}},`);
@@ -32,8 +37,12 @@ export function PublicationsSection() {
   const [copiedId, setCopiedId] = useState<number | null>(null);
 
   const journals = PUBLICATIONS.filter((p) => p.category === "Journal");
-  const conferences = PUBLICATIONS.filter((p) => p.category !== "Journal");
+  const preprints = PUBLICATIONS.filter((p) => p.category === "Preprint");
+  const conferences = PUBLICATIONS.filter(
+    (p) => p.category !== "Journal" && p.category !== "Preprint"
+  );
 
+  const showPreprints = filter === "All" || filter === "Preprint";
   const showJournals = filter === "All" || filter === "Journal";
   const showConferences = filter === "All" || filter === "Conferences";
 
@@ -161,6 +170,9 @@ export function PublicationsSection() {
                 <TabsTrigger value="Journal" className="text-xs">
                   Journals ({journals.length})
                 </TabsTrigger>
+                <TabsTrigger value="Preprint" className="text-xs">
+                  Preprints ({preprints.length})
+                </TabsTrigger>
                 <TabsTrigger value="Conferences" className="text-xs">
                   Conferences ({conferences.length})
                 </TabsTrigger>
@@ -169,6 +181,17 @@ export function PublicationsSection() {
           </div>
 
           <div className="space-y-5 sm:space-y-7">
+            {showPreprints && preprints.length > 0 && (
+              <div>
+                <h3 className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:text-sm">
+                  Preprints ({preprints.length})
+                </h3>
+                <ol className="grid gap-3 md:grid-cols-2 md:gap-4">
+                  {preprints.map(renderItem)}
+                </ol>
+              </div>
+            )}
+
             {showJournals && (
               <div>
                 <h3 className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:text-sm">
