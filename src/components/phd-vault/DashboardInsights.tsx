@@ -128,7 +128,7 @@ export function DashboardInsights({
           </div>
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
-            <span>Adobe, Microsoft (2), Google &amp; Meta Research submitted</span>
+            <span>MS (3), Google (3), Meta (2), Adobe, Samsung &amp; Qualcomm</span>
           </div>
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
@@ -152,7 +152,7 @@ export function DashboardInsights({
         <CardContent className="space-y-2.5 text-xs">
           {[
             { title: "Rice: NITRA MOI / DET + 2 LORs", date: "Before Jan 1" },
-            { title: "Edinburgh CDT Stage 1 Outcome", date: "7 Jan" },
+            { title: "MS Research: Request LORs (200067811, 200049575)", date: "ASAP" },
             { title: "KIT GradExcPro (€0, KCDS)", date: "10 Jan" },
             { title: "Monash FIT R1 (€/$0) + Supervisor", date: "28 Feb" },
             { title: "IISc Aug 2027 Portal + Prob/LA Prep", date: "Feb–Mar" },
@@ -181,8 +181,8 @@ export function DashboardInsights({
         <CardContent className="space-y-3 text-xs">
           {[
             {
-              title: "Industry Research Apps Submitted (5)",
-              sub: "Adobe R173016 • MS Research Fellow & Applied Sci • Google • Meta",
+              title: "11 Industry Research Apps Confirmed",
+              sub: "MS (3) • Google (3) • Meta (2) • Adobe • Samsung • Qualcomm",
               date: "Dec 18",
               dot: "bg-emerald-500",
             },
