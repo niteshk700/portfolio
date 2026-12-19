@@ -187,8 +187,8 @@ export function DashboardInsights({
         <CardContent className="space-y-3 text-xs">
           {[
             {
-              title: "20 PhD & Fellowship Emails Sent (19 Delivered)",
-              sub: "ELLIS • ETH AI • ISTA • Turing • Vector • Mila • Amii • MBZUAI • KAUST • OIST • RIKEN • TIFR • IMSc • Adobe • TCS • Qualcomm • A*STAR • Amazon",
+              title: "46 PhD & Fellowship Emails Sent (45 Delivered)",
+              sub: "EU • UK • Canada • UAE • Saudi • Japan • Singapore • Australia • India • 1 NVIDIA bounce",
               date: "Dec 19",
               dot: "bg-sky-500",
             },
