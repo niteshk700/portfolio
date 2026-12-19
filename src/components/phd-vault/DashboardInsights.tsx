@@ -187,8 +187,8 @@ export function DashboardInsights({
         <CardContent className="space-y-3 text-xs">
           {[
             {
-              title: "PhD Fellowship Inquiries Sent",
-              sub: "TCS RSP & Qualcomm QIF delivered • NVIDIA bounced (portal only)",
+              title: "PhD Fellowship Inquiries Sent (5)",
+              sub: "TCS RSP • Qualcomm QIF • A*STAR • Amazon AI delivered • NVIDIA bounced",
               date: "Dec 19",
               dot: "bg-sky-500",
             },
