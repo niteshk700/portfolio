@@ -733,12 +733,12 @@ export default function PhdVaultPage() {
 
   return (
     <div
-      className={`min-h-screen flex transition-colors print:block print:bg-white print:text-black ${
+      className={`min-h-screen lg:h-screen lg:overflow-hidden flex transition-colors print:block print:bg-white print:text-black ${
         dark ? "bg-[#0B1320] text-slate-100" : "bg-[#F8FAFC] text-slate-900"
       }`}
     >
       {/* Left CRM Sidebar (Always Dark Navy like reference) */}
-      <aside className="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col border-r border-slate-800 bg-[#0F172A] text-slate-100 print:hidden">
+      <aside className="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:h-screen lg:sticky lg:top-0 border-r border-slate-800 bg-[#0F172A] text-slate-100 print:hidden">
         <div className="flex items-center gap-3 px-5 py-4 border-b border-slate-800">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-600 text-white shadow-xs">
             <GraduationCap className="h-5 w-5" />
@@ -902,7 +902,7 @@ export default function PhdVaultPage() {
         </div>
       </aside>
 
-      <main className="flex-1 min-w-0 px-4 py-5 sm:px-6 lg:px-8">
+      <main className="flex-1 min-w-0 lg:h-screen lg:overflow-y-auto px-4 py-5 sm:px-6 lg:px-8 print:overflow-visible print:h-auto">
         <div className="mx-auto max-w-7xl space-y-5">
           {/* Header matching reference */}
           <header
