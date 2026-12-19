@@ -234,7 +234,7 @@ export default function PhdVaultPage() {
   const [partVault, setPartVault] = useState<PartVaultData | null>(null);
   const [copiedAll, setCopiedAll] = useState(false);
   const [activeTab, setActiveTab] = useState<
-    "highlights" | "directory" | "institutes" | "professors" | "part_time" | "foreign" | "admissions" | "lors" | "gate" | "ugc_net"
+    "highlights" | "directory" | "institutes" | "professors" | "part_time" | "foreign" | "admissions" | "mailed" | "lors" | "gate" | "ugc_net"
   >("highlights");
   const [search, setSearch] = useState("");
   const [instFilter, setInstFilter] = useState<
@@ -731,6 +731,20 @@ export default function PhdVaultPage() {
     return matchStage && matchSearch;
   });
 
+  const isMailedEntry = (item: { reference?: string; status?: string }) => {
+    const s = (item.status || "").toLowerCase();
+    const r = (item.reference || "").toLowerCase();
+    return (
+      s.includes("inquiry sent") ||
+      s.includes("bounced") ||
+      s.includes("delivered") ||
+      (r.includes("@") && !s.includes("rejected"))
+    );
+  };
+
+  const mailedEntries = (vault.formalAdmissions ?? []).filter(isMailedEntry);
+  const formalPortalEntries = (vault.formalAdmissions ?? []).filter((item) => !isMailedEntry(item));
+
   return (
     <div
       className={`min-h-screen lg:h-screen lg:overflow-hidden flex transition-colors print:block print:bg-white print:text-black ${
@@ -827,7 +841,8 @@ export default function PhdVaultPage() {
             { id: "professors", label: "Full-Time Ph.D.", count: vault.professors.length, icon: Users },
             { id: "part_time", label: "Part-Time Ph.D.", count: vault.partTimeProfessors?.length ?? 0, icon: Briefcase },
             { id: "foreign", label: "Foreign Outreach", count: vault.foreignOutreach?.length ?? 0, icon: Layers },
-            { id: "admissions", label: "Applications", count: vault.formalAdmissions?.length ?? 0, icon: FileText },
+            { id: "admissions", label: "Applications", count: formalPortalEntries.length, icon: FileText },
+            { id: "mailed", label: "Mailed Companies", count: mailedEntries.length, icon: Mail },
             { id: "lors", label: "LORs & Docs", count: 2, icon: FileText },
           ].map((item) => {
             const Icon = item.icon;
@@ -930,7 +945,9 @@ export default function PhdVaultPage() {
                                 ? "Foreign Outreach & IST Times"
                                 : activeTab === "admissions"
                                   ? "Formal Applications"
-                                  : "Letters of Recommendation"}
+                                  : activeTab === "mailed"
+                                    ? "Mailed Companies & Fellowships"
+                                    : "Letters of Recommendation"}
               </h1>
               <p className={`text-xs mt-1 truncate ${dark ? "text-slate-400" : "text-slate-600"}`}>
                 {vault.candidate.name} &nbsp;|&nbsp; {vault.candidate.profile}
@@ -1024,7 +1041,8 @@ export default function PhdVaultPage() {
               { id: "professors", label: `Full-Time (${vault.professors.length})` },
               { id: "part_time", label: `Part-Time (${vault.partTimeProfessors?.length ?? 0})` },
               { id: "foreign", label: `Foreign (${vault.foreignOutreach?.length ?? 0})` },
-              { id: "admissions", label: `Applications (${vault.formalAdmissions?.length ?? 0})` },
+              { id: "admissions", label: `Applications (${formalPortalEntries.length})` },
+              { id: "mailed", label: `Mailed (${mailedEntries.length})` },
               { id: "lors", label: "LORs (2)" },
             ].map((tab) => (
               <button
@@ -1221,12 +1239,13 @@ export default function PhdVaultPage() {
                 {activeTab === "professors" && `Full-Time Ph.D. Outreach (${vault.professors.length})`}
                 {activeTab === "part_time" && `Part-Time Ph.D. Outreach (${vault.partTimeProfessors?.length ?? 0})`}
                 {activeTab === "foreign" && `Foreign Outreach & IST Connect Windows (${vault.foreignOutreach?.length ?? 0})`}
-                {activeTab === "admissions" && `Formal Applications (${vault.formalAdmissions?.length ?? 0})`}
+                {activeTab === "admissions" && `Formal Applications (${formalPortalEntries.length})`}
+                {activeTab === "mailed" && `Mailed Companies & Fellowships (${mailedEntries.length})`}
                 {activeTab === "lors" && "Letters of Recommendation & Docs (2)"}
               </h2>
             </div>
 
-            {activeTab !== "admissions" && activeTab !== "lors" && activeTab !== "gate" && activeTab !== "ugc_net" && (
+            {activeTab !== "admissions" && activeTab !== "mailed" && activeTab !== "lors" && activeTab !== "gate" && activeTab !== "ugc_net" && (
               <div className="flex flex-wrap items-center gap-2">
                 <div className="relative">
                   <Search className="h-3.5 w-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
@@ -2028,11 +2047,11 @@ export default function PhdVaultPage() {
           <ForeignTab entries={vault.foreignOutreach ?? []} search={search} />
         )}
 
-        {/* TAB 5: Admissions */}
+        {/* TAB 5: Formal Portal Applications */}
         {activeTab === "admissions" && (
           <div className="grid gap-4 md:grid-cols-2">
-            {vault.formalAdmissions.map((item) => (
-              <Card key={item.institute} className="border-border bg-card shadow-xs">
+            {formalPortalEntries.map((item) => (
+              <Card key={`${item.institute}-${item.reference}`} className="border-border bg-card shadow-xs">
                 <CardHeader className="pb-2">
                   <div className="flex items-start justify-between gap-2">
                     <CardTitle className="text-sm font-semibold">{item.institute}</CardTitle>
@@ -2042,6 +2061,39 @@ export default function PhdVaultPage() {
                   </div>
                   <CardDescription className="text-xs">
                     {item.date} • Ref: <code className="font-mono">{item.reference}</code>
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-xs leading-relaxed text-card-foreground/90">
+                    {item.details}
+                  </p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
+
+        {/* TAB 5B: Mailed Companies & Fellowships */}
+        {activeTab === "mailed" && (
+          <div className="grid gap-4 md:grid-cols-2">
+            {mailedEntries.map((item) => (
+              <Card key={`${item.institute}-${item.reference}`} className="border-border bg-card shadow-xs">
+                <CardHeader className="pb-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <CardTitle className="text-sm font-semibold">{item.institute}</CardTitle>
+                    <Badge
+                      variant="secondary"
+                      className={`text-[11px] shrink-0 ${
+                        item.status.toLowerCase().includes("bounced")
+                          ? "bg-rose-500/15 text-rose-500"
+                          : "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                      }`}
+                    >
+                      {item.status}
+                    </Badge>
+                  </div>
+                  <CardDescription className="text-xs">
+                    {item.date} • To: <code className="font-mono">{item.reference}</code>
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
