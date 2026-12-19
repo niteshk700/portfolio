@@ -155,13 +155,14 @@ export function DashboardInsights({
         </CardHeader>
         <CardContent className="space-y-2.5 text-xs">
           {[
+            { title: "🔥 Reply to Prof. Arup Polley (IISc) — Call Req!", date: "TODAY" },
+            { title: "KAUST Fall 2027 PhD Deadline (Apply Now)", date: "Jan 3" },
             { title: "MS Research: Request LORs (200067811, 200049575)", date: "ASAP" },
-            { title: "Follow up: Tyagi (MNIT), Garg (IITR), Gandhi (IITD)", date: "Dec 22–24" },
+            { title: "MBZUAI PhD (MOI OK, Fee Waived ≥75%)", date: "ASAP" },
             { title: "Rice: NITRA MOI / DET + 2 remaining LORs", date: "Before Jan 1" },
             { title: "AEGIS (Step 2 Submit) & ISTA Austria (€0)", date: "Jan 8" },
-            { title: "KIT GradExcPro (€0) + Prof. Langendoen OOO", date: "Jan 10–18" },
-            { title: "IISc Aug 2027 (Simmhan/Mehta) & IITD (Chattopadhyay)", date: "Feb–Mar" },
-            { title: "Monash FIT R1 ($0) + IIT/NIT Regular Cycles", date: "Feb–Apr" },
+            { title: "KIT GradExcPro (€0) + ELLIS returns Jan 11", date: "Jan 10–11" },
+            { title: "IISc Aug 2027 & IITD (Chattopadhyay)", date: "Feb–Mar" },
           ].map((item) => (
             <div key={item.title} className="flex items-center justify-between gap-2">
               <span className="flex items-center gap-2 truncate">
@@ -186,6 +187,12 @@ export function DashboardInsights({
         </CardHeader>
         <CardContent className="space-y-3 text-xs">
           {[
+            {
+              title: "🔥 Prof. Arup Polley (IISc DESE) Replied!",
+              sub: '"Can we have a call sometime?" • Send slots ASAP!',
+              date: "Dec 19",
+              dot: "bg-rose-500",
+            },
             {
               title: "46 PhD & Fellowship Emails Sent (45 Delivered)",
               sub: "EU • UK • Canada • UAE • Saudi • Japan • Singapore • Australia • India • 1 NVIDIA bounce",
