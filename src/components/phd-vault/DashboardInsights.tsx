@@ -187,6 +187,12 @@ export function DashboardInsights({
         <CardContent className="space-y-3 text-xs">
           {[
             {
+              title: "PhD Fellowship Inquiries Sent",
+              sub: "TCS RSP & Qualcomm QIF delivered • NVIDIA bounced (portal only)",
+              date: "Dec 19",
+              dot: "bg-sky-500",
+            },
+            {
               title: "4 EU PhD Apps Confirmed (Gmail)",
               sub: "IDLab UGent/imec • Chalmers PRISM • TU/e • UTwente WILD-EDGE",
               date: "Dec 19",
