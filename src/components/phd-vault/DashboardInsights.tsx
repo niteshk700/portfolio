@@ -128,7 +128,11 @@ export function DashboardInsights({
           </div>
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
-            <span>MS (3), Google (3), Meta (2), Adobe, Samsung &amp; Qualcomm</span>
+            <span>4 EU PhDs submitted: UGent/imec, Chalmers, TU/e, UTwente</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
+            <span>MS (3), Google (3), Meta (2), Adobe, Samsung, Qualcomm, Scale AI, HUD, Phonic</span>
           </div>
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
@@ -151,11 +155,13 @@ export function DashboardInsights({
         </CardHeader>
         <CardContent className="space-y-2.5 text-xs">
           {[
-            { title: "Rice: NITRA MOI / DET + 2 LORs", date: "Before Jan 1" },
             { title: "MS Research: Request LORs (200067811, 200049575)", date: "ASAP" },
-            { title: "KIT GradExcPro (€0, KCDS)", date: "10 Jan" },
-            { title: "Monash FIT R1 (€/$0) + Supervisor", date: "28 Feb" },
-            { title: "IISc Aug 2027 Portal + Prob/LA Prep", date: "Feb–Mar" },
+            { title: "Follow up: Tyagi (MNIT), Garg (IITR), Gandhi (IITD)", date: "Dec 22–24" },
+            { title: "Rice: NITRA MOI / DET + 2 remaining LORs", date: "Before Jan 1" },
+            { title: "AEGIS (Step 2 Submit) & ISTA Austria (€0)", date: "Jan 8" },
+            { title: "KIT GradExcPro (€0) + Prof. Langendoen OOO", date: "Jan 10–18" },
+            { title: "IISc Aug 2027 (Simmhan/Mehta) & IITD (Chattopadhyay)", date: "Feb–Mar" },
+            { title: "Monash FIT R1 ($0) + IIT/NIT Regular Cycles", date: "Feb–Apr" },
           ].map((item) => (
             <div key={item.title} className="flex items-center justify-between gap-2">
               <span className="flex items-center gap-2 truncate">
@@ -181,28 +187,28 @@ export function DashboardInsights({
         <CardContent className="space-y-3 text-xs">
           {[
             {
-              title: "11 Industry Research Apps Confirmed",
-              sub: "MS (3) • Google (3) • Meta (2) • Adobe • Samsung • Qualcomm",
-              date: "Dec 18",
+              title: "4 EU PhD Apps Confirmed (Gmail)",
+              sub: "IDLab UGent/imec • Chalmers PRISM • TU/e • UTwente WILD-EDGE",
+              date: "Dec 19",
               dot: "bg-emerald-500",
             },
             {
-              title: "Rice University CS Ph.D. Submitted",
-              sub: "Ref 375095392 • $85 Fee Waived • 1/3 LORs",
-              date: "Dec 18",
+              title: "14 Industry Research Apps Confirmed",
+              sub: "Phonic • HUD • Scale AI • MS (3) • Google (3) • Meta (2) • Adobe • Samsung • Qualcomm",
+              date: "Dec 18–19",
               dot: "bg-emerald-500",
             },
             {
-              title: "JSA Elsevier (Q1) + Zenodo Preprint",
-              sub: "JSA-D-26-03210 • DOI 10.5281/zenodo.25370973",
+              title: "New Prof Replies (IITR / MNIT / IISc / IITD)",
+              sub: "Garg (Dec 18), Tyagi & Mehta & Chanak (Dec 17), Gandhi (Dec 16)",
+              date: "Dec 16–18",
+              dot: "bg-sky-500",
+            },
+            {
+              title: "Rice CS Ph.D. + JSA Elsevier + Zenodo",
+              sub: "Rice Ref 375095392 ($85 waived) • JSA-D-26-03210 • 10.5281/zenodo.25370973",
               date: "Dec 18",
               dot: "bg-orange-500",
-            },
-            {
-              title: "80 Follow-ups + 4 Replies (0 Bounces)",
-              sub: "Prof. Mehta (IISc), Tyagi (MNIT), Chanak, Gautam",
-              date: "Dec 17",
-              dot: "bg-sky-500",
             },
             {
               title: "Harvard SEAS Ph.D. 100% Complete",
