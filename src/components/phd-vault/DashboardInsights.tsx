@@ -136,11 +136,11 @@ export function DashboardInsights({
           </div>
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
-            <span>Harvard (3/3 LORs) &amp; Rice ($85 waived) submitted</span>
+            <span>Harvard (3/3 LORs) &amp; Rice (2/3 LORs, $85 waived)</span>
           </div>
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
-            <span>Zenodo DOI + JSA Elsevier (Q1) submitted</span>
+            <span>Zenodo indexed on Scholar • JSA → Array transfer</span>
           </div>
         </CardContent>
       </Card>
@@ -155,14 +155,14 @@ export function DashboardInsights({
         </CardHeader>
         <CardContent className="space-y-2.5 text-xs">
           {[
-            { title: "🔥 Reply to Prof. Arup Polley (IISc) — Call Req!", date: "TODAY" },
-            { title: "KAUST Fall 2027 PhD Deadline (Apply Now)", date: "Jan 3" },
-            { title: "MS Research: Request LORs (200067811, 200049575)", date: "ASAP" },
-            { title: "MBZUAI PhD (MOI OK, Fee Waived ≥75%)", date: "ASAP" },
-            { title: "Rice: NITRA MOI / DET + 2 remaining LORs", date: "Before Jan 1" },
-            { title: "AEGIS (Step 2 Submit) & ISTA Austria (€0)", date: "Jan 8" },
-            { title: "KIT GradExcPro (€0) + ELLIS returns Jan 11", date: "Jan 10–11" },
-            { title: "IISc Aug 2027 & IITD (Chattopadhyay)", date: "Feb–Mar" },
+            { title: "Array (Elsevier): Approve transferred submission", date: "ASAP" },
+            { title: "Adobe R173582 & IIT KGP Advt 102 finish", date: "ASAP" },
+            { title: "Await Prof. Arup Polley (IISc) call slot", date: "Pending" },
+            { title: "Rice: NITRA MOI / DET + 3rd LOR", date: "Before Jan 1" },
+            { title: "Check ISI Kolkata 2027–28 prospectus", date: "End Dec" },
+            { title: "KAUST Fall 2027 PhD Deadline", date: "Jan 3" },
+            { title: "ISTA Austria (€0) & KIT GradExcPro (€0)", date: "Jan 8–10" },
+            { title: "Monash FIT R1 Scholarship (was Feb 28)", date: "Jan 31" },
           ].map((item) => (
             <div key={item.title} className="flex items-center justify-between gap-2">
               <span className="flex items-center gap-2 truncate">
@@ -188,46 +188,34 @@ export function DashboardInsights({
         <CardContent className="space-y-3 text-xs">
           {[
             {
-              title: "🔥 Prof. Arup Polley (IISc DESE) Replied!",
-              sub: '"Can we have a call sometime?" • Send slots ASAP!',
+              title: "4 New Univ Replies (Monash/OIST/NTU/ISI)",
+              sub: "Monash R1 Jan 31 • OIST Nov 15 • ISI late Dec • NTU routed",
+              date: "Dec 21",
+              dot: "bg-emerald-500",
+            },
+            {
+              title: "JSA → Array (Elsevier) Transfer Confirmed",
+              sub: "Complete draft at editorialmanager.com/ARRAY/",
+              date: "Dec 21",
+              dot: "bg-orange-500",
+            },
+            {
+              title: "2 LORs Received (K. K. Dewan) + Scholar",
+              sub: "Rice (2/3 LORs) • MS 200067811 • Zenodo indexed on Scholar",
+              date: "Dec 20",
+              dot: "bg-purple-500",
+            },
+            {
+              title: "Prof. Arup Polley (IISc DESE) — Replied!",
+              sub: "Sent flexibility reply at 2:26 PM • Awaiting call slot",
               date: "Dec 19",
               dot: "bg-rose-500",
             },
             {
               title: "46 PhD & Fellowship Emails Sent (45 Delivered)",
-              sub: "EU • UK • Canada • UAE • Saudi • Japan • Singapore • Australia • India • 1 NVIDIA bounce",
+              sub: "UniMelb replied (portal only) • 0 new bounces",
               date: "Dec 19",
               dot: "bg-sky-500",
-            },
-            {
-              title: "4 EU PhD Apps Confirmed (Gmail)",
-              sub: "IDLab UGent/imec • Chalmers PRISM • TU/e • UTwente WILD-EDGE",
-              date: "Dec 19",
-              dot: "bg-emerald-500",
-            },
-            {
-              title: "14 Industry Research Apps Confirmed",
-              sub: "Phonic • HUD • Scale AI • MS (3) • Google (3) • Meta (2) • Adobe • Samsung • Qualcomm",
-              date: "Dec 18–19",
-              dot: "bg-emerald-500",
-            },
-            {
-              title: "New Prof Replies (IITR / MNIT / IISc / IITD)",
-              sub: "Garg (Dec 18), Tyagi & Mehta & Chanak (Dec 17), Gandhi (Dec 16)",
-              date: "Dec 16–18",
-              dot: "bg-sky-500",
-            },
-            {
-              title: "Rice CS Ph.D. + JSA Elsevier + Zenodo",
-              sub: "Rice Ref 375095392 ($85 waived) • JSA-D-26-03210 • 10.5281/zenodo.25370973",
-              date: "Dec 18",
-              dot: "bg-orange-500",
-            },
-            {
-              title: "Harvard SEAS Ph.D. 100% Complete",
-              sub: "3/3 LORs Received • $105 Fee Waived",
-              date: "Dec 16",
-              dot: "bg-purple-500",
             },
           ].map((ev) => (
             <div key={ev.title} className="flex items-start justify-between gap-2">
