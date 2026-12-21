@@ -155,7 +155,7 @@ export function DashboardInsights({
         </CardHeader>
         <CardContent className="space-y-2.5 text-xs">
           {[
-            { title: "Array (Elsevier): Approve transferred submission", date: "ASAP" },
+            { title: "Resubmit TinyML review ($0 hybrid journal)", date: "ASAP" },
             { title: "Adobe R173582 & IIT KGP Advt 102 finish", date: "ASAP" },
             { title: "Await Prof. Arup Polley (IISc) call slot", date: "Pending" },
             { title: "Rice: NITRA MOI / DET + 3rd LOR", date: "Before Jan 1" },
