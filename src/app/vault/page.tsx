@@ -48,6 +48,7 @@ import {
 } from "@/lib/phd-vault-crypto";
 import { PartTimeVaultSection, type PartVaultData } from "@/components/phd-vault/PartTimeVaultSection";
 import { DashboardInsights } from "@/components/phd-vault/DashboardInsights";
+import { ApplicationsTab } from "@/components/phd-vault/ApplicationsTab";
 import { DirectoryTab } from "@/components/phd-vault/DirectoryTab";
 import { ForeignTab } from "@/components/phd-vault/ForeignTab";
 import { GateSection } from "@/components/phd-vault/GateSection";
@@ -2049,28 +2050,7 @@ export default function PhdVaultPage() {
 
         {/* TAB 5: Formal Portal Applications */}
         {activeTab === "admissions" && (
-          <div className="grid gap-4 md:grid-cols-2">
-            {formalPortalEntries.map((item) => (
-              <Card key={`${item.institute}-${item.reference}`} className="border-border bg-card shadow-xs">
-                <CardHeader className="pb-2">
-                  <div className="flex items-start justify-between gap-2">
-                    <CardTitle className="text-sm font-semibold">{item.institute}</CardTitle>
-                    <Badge variant="secondary" className="text-[11px] shrink-0">
-                      {item.status}
-                    </Badge>
-                  </div>
-                  <CardDescription className="text-xs">
-                    {item.date} • Ref: <code className="font-mono">{item.reference}</code>
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-xs leading-relaxed text-card-foreground/90">
-                    {item.details}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+          <ApplicationsTab entries={formalPortalEntries} dark={dark} />
         )}
 
         {/* TAB 5B: Mailed Companies & Fellowships */}
