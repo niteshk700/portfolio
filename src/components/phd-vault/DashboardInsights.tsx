@@ -156,13 +156,12 @@ export function DashboardInsights({
         <CardContent className="space-y-2.5 text-xs">
           {[
             { title: "Resubmit TinyML review ($0 hybrid journal)", date: "ASAP" },
-            { title: "Adobe R173582 & IIT KGP Advt 102 finish", date: "ASAP" },
-            { title: "Await Prof. Arup Polley (IISc) call slot", date: "Pending" },
+            { title: "Amazon Dev ID Verify (Appstore)", date: "28 Dec" },
             { title: "Rice: NITRA MOI / DET + 3rd LOR", date: "Before Jan 1" },
             { title: "Check ISI Kolkata 2027–28 prospectus", date: "End Dec" },
-            { title: "KAUST Fall 2027 PhD Deadline", date: "Jan 3" },
-            { title: "ISTA Austria (€0) & KIT GradExcPro (€0)", date: "Jan 8–10" },
-            { title: "Monash FIT R1 Scholarship (was Feb 28)", date: "Jan 31" },
+            { title: "KAUST (Jan 3) • ISTA & KIT (€0)", date: "Jan 3–10" },
+            { title: "Monash FIT R1 (€/$0) + Supervisor", date: "Jan 31" },
+            { title: "CMI Online App (Exam May 15) + JNCASR", date: "Feb 2027" },
           ].map((item) => (
             <div key={item.title} className="flex items-center justify-between gap-2">
               <span className="flex items-center gap-2 truncate">
@@ -188,14 +187,20 @@ export function DashboardInsights({
         <CardContent className="space-y-3 text-xs">
           {[
             {
-              title: "4 New Univ Replies (Monash/OIST/NTU/ISI)",
-              sub: "Monash R1 Jan 31 • OIST Nov 15 • ISI late Dec • NTU routed",
+              title: "CMI (May 15 Exam) • TIFR • JNCASR • Chalmers",
+              sub: "MS Research (200067811, 200041777) Rejected Dec 22",
+              date: "Dec 22–23",
+              dot: "bg-sky-500",
+            },
+            {
+              title: "4 New Univ Replies (Monash/OIST/NTU/MBZUAI)",
+              sub: "Monash R1 Jan 31 • OIST Nov 15 • MBZUAI Closed • NTU routed",
               date: "Dec 21",
               dot: "bg-emerald-500",
             },
             {
               title: "JSA → Array (Elsevier) Transfer Confirmed",
-              sub: "Complete draft at editorialmanager.com/ARRAY/",
+              sub: "Skipped Array ($2,770 APC) • Resubmit to $0 hybrid journal",
               date: "Dec 21",
               dot: "bg-orange-500",
             },
@@ -210,12 +215,6 @@ export function DashboardInsights({
               sub: "Sent flexibility reply at 2:26 PM • Awaiting call slot",
               date: "Dec 19",
               dot: "bg-rose-500",
-            },
-            {
-              title: "46 PhD & Fellowship Emails Sent (45 Delivered)",
-              sub: "UniMelb replied (portal only) • 0 new bounces",
-              date: "Dec 19",
-              dot: "bg-sky-500",
             },
           ].map((ev) => (
             <div key={ev.title} className="flex items-start justify-between gap-2">
