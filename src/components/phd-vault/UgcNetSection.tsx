@@ -69,16 +69,23 @@ export function UgcNetSection() {
             </thead>
             <tbody className="divide-y divide-border/60">
               <tr>
+                <td className="py-2 pr-4 font-medium">June 2025</td>
+                <td className="py-2 pr-4 font-mono">17/50 (34)</td>
+                <td className="py-2 pr-4 font-mono">39/100 (78)*</td>
+                <td className="py-2 pr-4 font-mono font-semibold">116 / 300</td>
+                <td className="py-2"><Badge variant="outline" className="text-[10.5px]">Raw 112 • +2 drop Qs</Badge></td>
+              </tr>
+              <tr>
                 <td className="py-2 pr-4 font-medium">Dec 2025</td>
-                <td className="py-2 pr-4 text-muted-foreground">—</td>
-                <td className="py-2 pr-4 text-muted-foreground">—</td>
+                <td className="py-2 pr-4 font-mono">18/50 (36)</td>
+                <td className="py-2 pr-4 font-mono">48/100 (96)</td>
                 <td className="py-2 pr-4 font-mono font-semibold">132 / 300</td>
                 <td className="py-2"><Badge variant="outline" className="text-[10.5px]">84.18%ile • Cat. 3 (Ph.D.)</Badge></td>
               </tr>
               <tr>
                 <td className="py-2 pr-4 font-medium">June 2026</td>
-                <td className="py-2 pr-4 text-muted-foreground">—</td>
-                <td className="py-2 pr-4 text-muted-foreground">—</td>
+                <td className="py-2 pr-4 font-mono text-sky-500">26/50 (52)</td>
+                <td className="py-2 pr-4 font-mono text-emerald-500">58/100 (116)</td>
                 <td className="py-2 pr-4 font-mono font-semibold">168 / 300</td>
                 <td className="py-2"><Badge variant="default" className="text-[10.5px]">92.58%ile • Cat. 2 (AP + Ph.D.)</Badge></td>
               </tr>
@@ -87,7 +94,7 @@ export function UgcNetSection() {
                 <td className="py-2 pr-4 font-mono text-rose-500">20/50 (40)</td>
                 <td className="py-2 pr-4 font-mono text-emerald-500">56/100 (112)</td>
                 <td className="py-2 pr-4 font-mono font-semibold">152 / 300</td>
-                <td className="py-2"><Badge variant="secondary" className="text-[10.5px]">+20 vs Dec 2025 • Paper 1 gap</Badge></td>
+                <td className="py-2"><Badge variant="secondary" className="text-[10.5px]">-6 P1 Qs vs Jun 26 • CS steady</Badge></td>
               </tr>
               <tr className="bg-emerald-500/5">
                 <td className="py-2 pr-4 font-semibold text-emerald-600 dark:text-emerald-400">June 2027 Target</td>
