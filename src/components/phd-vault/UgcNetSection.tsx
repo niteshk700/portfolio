@@ -106,7 +106,9 @@ export function UgcNetSection() {
             </tbody>
           </table>
           <p className="mt-3 text-[11px] text-muted-foreground">
-            <strong>Key insight:</strong> Paper 2 (CS) is already at <strong>56%</strong>. Pushing Paper 1 from <strong>20/50 → 36–40/50</strong> is the highest-ROI lever for clearing <strong>JRF (Cat. 1)</strong>. KnowledgeGate Paper 1 Complete Course (₹1,799 / 180d, batch starts Dec 29, 2026) covers all 10 units + 10,806 PYQs + 15 tests.
+            <strong>4-Cycle Running Average:</strong> Paper 1: <strong>40.5/100</strong> (34→35→40.7→40.5) • Paper 2 CS: <strong>101.5/200</strong> (82→89→98→101.5) • Total: <strong>142.0/300</strong> (116→124→138.7→142.0).
+            <br />
+            <strong>Key insight:</strong> Paper 2 (CS) average just crossed <strong>100/200</strong>. Pushing Paper 1 from <strong>20/50 → 36–40/50</strong> is the highest-ROI lever for clearing <strong>JRF (Cat. 1)</strong>. KnowledgeGate Paper 1 Complete Course (₹1,799 / 180d, plan to buy Jan 3, 2027) covers all 10 units + 10,806 PYQs + 15 tests.
           </p>
         </CardContent>
       </Card>
