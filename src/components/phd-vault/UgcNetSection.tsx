@@ -23,13 +23,13 @@ export function UgcNetSection() {
 
         <Card className="border-border bg-card shadow-xs">
           <CardHeader className="pb-2">
-            <CardDescription className="text-xs">Latest Attempt</CardDescription>
+            <CardDescription className="text-xs">Dec 2026 (Provisional Key)</CardDescription>
             <CardTitle className="text-xl font-bold text-orange-500 flex items-center gap-2">
-              <Clock className="h-5 w-5" /> JRF Cycle (Dec 14, 2026)
+              <Clock className="h-5 w-5" /> 152 / 300 (50.67%)
             </CardTitle>
           </CardHeader>
           <CardContent className="text-xs text-muted-foreground">
-            Appeared on Dec 14, 2026 • Awaiting Answer Key &amp; Result
+            Paper 1: 20/50 (40/100) • Paper 2 CS: 56/100 (112/200)
           </CardContent>
         </Card>
 
@@ -41,10 +41,68 @@ export function UgcNetSection() {
             </CardTitle>
           </CardHeader>
           <CardContent className="text-xs text-muted-foreground">
-            Own UGC-JRF fellowship bypasses institute funding limits at IITs/NITs
+            Paper 1 jump (20→38/50) adds +36 marks → 188+/300 (JRF zone)
           </CardContent>
         </Card>
       </div>
+
+      {/* Attempt-by-Attempt Comparison */}
+      <Card className="border-border bg-card shadow-xs">
+        <CardHeader className="border-b border-border pb-3">
+          <CardTitle className="text-base font-semibold">
+            UGC-NET CS (087) Score History &amp; JRF Gap Analysis
+          </CardTitle>
+          <CardDescription className="text-xs">
+            Dec 2026 checked against provisional answer key (Method A vs B diff: 0)
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="pt-4 overflow-x-auto">
+          <table className="w-full text-xs border-collapse">
+            <thead>
+              <tr className="border-b border-border text-left text-muted-foreground">
+                <th className="py-2 pr-4 font-semibold">Cycle</th>
+                <th className="py-2 pr-4 font-semibold">Paper 1</th>
+                <th className="py-2 pr-4 font-semibold">Paper 2 (CS)</th>
+                <th className="py-2 pr-4 font-semibold">Total</th>
+                <th className="py-2 font-semibold">Outcome / Note</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border/60">
+              <tr>
+                <td className="py-2 pr-4 font-medium">Dec 2025</td>
+                <td className="py-2 pr-4 text-muted-foreground">—</td>
+                <td className="py-2 pr-4 text-muted-foreground">—</td>
+                <td className="py-2 pr-4 font-mono font-semibold">132 / 300</td>
+                <td className="py-2"><Badge variant="outline" className="text-[10.5px]">84.18%ile • Cat. 3 (Ph.D.)</Badge></td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-4 font-medium">June 2026</td>
+                <td className="py-2 pr-4 text-muted-foreground">—</td>
+                <td className="py-2 pr-4 text-muted-foreground">—</td>
+                <td className="py-2 pr-4 font-mono font-semibold">168 / 300</td>
+                <td className="py-2"><Badge variant="default" className="text-[10.5px]">92.58%ile • Cat. 2 (AP + Ph.D.)</Badge></td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-4 font-medium">Dec 2026 (Prov.)</td>
+                <td className="py-2 pr-4 font-mono text-rose-500">20/50 (40)</td>
+                <td className="py-2 pr-4 font-mono text-emerald-500">56/100 (112)</td>
+                <td className="py-2 pr-4 font-mono font-semibold">152 / 300</td>
+                <td className="py-2"><Badge variant="secondary" className="text-[10.5px]">+20 vs Dec 2025 • Paper 1 gap</Badge></td>
+              </tr>
+              <tr className="bg-emerald-500/5">
+                <td className="py-2 pr-4 font-semibold text-emerald-600 dark:text-emerald-400">June 2027 Target</td>
+                <td className="py-2 pr-4 font-mono font-semibold">38/50 (76)</td>
+                <td className="py-2 pr-4 font-mono font-semibold">60/100 (120)</td>
+                <td className="py-2 pr-4 font-mono font-bold text-emerald-600 dark:text-emerald-400">196 / 300</td>
+                <td className="py-2"><Badge variant="outline" className="text-[10.5px] border-emerald-500/40 text-emerald-600 dark:text-emerald-400">JRF Target (OBC-NCL)</Badge></td>
+              </tr>
+            </tbody>
+          </table>
+          <p className="mt-3 text-[11px] text-muted-foreground">
+            <strong>Key insight:</strong> Paper 2 (CS) is already at <strong>56%</strong>. Pushing Paper 1 from <strong>20/50 → 36–40/50</strong> is the highest-ROI lever for clearing <strong>JRF (Cat. 1)</strong>. KnowledgeGate Paper 1 Complete Course (₹1,799 / 180d, batch starts Dec 29, 2026) covers all 10 units + 10,806 PYQs + 15 tests.
+          </p>
+        </CardContent>
+      </Card>
 
       <Card className="border-border bg-card shadow-xs">
         <CardHeader className="border-b border-border pb-4">
