@@ -69,6 +69,13 @@ export function UgcNetSection() {
             </thead>
             <tbody className="divide-y divide-border/60">
               <tr>
+                <td className="py-2 pr-4 font-medium">June 2025</td>
+                <td className="py-2 pr-4 font-mono">17/50 (34)</td>
+                <td className="py-2 pr-4 font-mono">39/100 (78)*</td>
+                <td className="py-2 pr-4 font-mono font-semibold">116 / 300</td>
+                <td className="py-2"><Badge variant="outline" className="text-[10.5px]">Raw 112 • +2 drop Qs</Badge></td>
+              </tr>
+              <tr>
                 <td className="py-2 pr-4 font-medium">Dec 2025</td>
                 <td className="py-2 pr-4 font-mono">18/50 (36)</td>
                 <td className="py-2 pr-4 font-mono">48/100 (96)</td>
