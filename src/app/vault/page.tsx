@@ -55,6 +55,8 @@ import { GateSection } from "@/components/phd-vault/GateSection";
 import { LorsTab } from "@/components/phd-vault/LorsTab";
 import { ProfessorModal } from "@/components/phd-vault/ProfessorModal";
 import { UgcNetSection } from "@/components/phd-vault/UgcNetSection";
+import { MtechCalendarSection } from "@/components/phd-vault/MtechCalendarSection";
+import { CareerPlanSection } from "@/components/phd-vault/CareerPlanSection";
 import { getSelectionProbability } from "@/components/phd-vault/vault-helpers";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -235,7 +237,7 @@ export default function PhdVaultPage() {
   const [partVault, setPartVault] = useState<PartVaultData | null>(null);
   const [copiedAll, setCopiedAll] = useState(false);
   const [activeTab, setActiveTab] = useState<
-    "highlights" | "directory" | "institutes" | "professors" | "part_time" | "foreign" | "admissions" | "mailed" | "lors" | "gate" | "ugc_net"
+    "highlights" | "calendar" | "career" | "directory" | "institutes" | "professors" | "part_time" | "foreign" | "admissions" | "mailed" | "lors" | "gate" | "ugc_net"
   >("highlights");
   const [search, setSearch] = useState("");
   const [instFilter, setInstFilter] = useState<
@@ -800,6 +802,40 @@ export default function PhdVaultPage() {
 
         <nav className="flex-1 px-2.5 py-2 space-y-1 text-xs font-medium overflow-y-auto">
           <div className="pt-1 pb-1 px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+            Planning &amp; Calendar
+          </div>
+          {[
+            { id: "highlights", label: "Dashboard", count: visibleActiveLeads.length, icon: LayoutDashboard },
+            { id: "calendar", label: "M.Tech Calendar", count: "Jan–Jun", icon: Calendar },
+            { id: "career", label: "Career & PT Matrix", count: "6 Inst", icon: Briefcase },
+          ].map((item) => {
+            const Icon = item.icon;
+            const active = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => {
+                  setActiveTab(item.id as typeof activeTab);
+                  setPipelineStage(null);
+                }}
+                className={`w-full flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-left transition ${
+                  active
+                    ? "bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-sm"
+                    : "text-slate-300 hover:bg-slate-800/80 hover:text-white"
+                }`}
+              >
+                <span className="flex items-center gap-2.5 truncate">
+                  <Icon className={`h-4 w-4 shrink-0 ${active ? "text-white" : "text-slate-400"}`} />
+                  <span className="truncate">{item.label}</span>
+                </span>
+                <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${active ? "bg-white/20 text-white" : "bg-slate-800 text-slate-300"}`}>
+                  {item.count}
+                </span>
+              </button>
+            );
+          })}
+
+          <div className="pt-3 pb-1 px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
             Exams
           </div>
           {[
@@ -836,7 +872,6 @@ export default function PhdVaultPage() {
             Ph.D. Outreach
           </div>
           {[
-            { id: "highlights", label: "Dashboard", count: visibleActiveLeads.length, icon: LayoutDashboard },
             { id: "directory", label: "All Profiles", count: vault.professors.length + (vault.partTimeProfessors?.length ?? 0), icon: Award },
             { id: "institutes", label: "Institutes", count: vault.institutes.length, icon: Building2 },
             { id: "professors", label: "Full-Time Ph.D.", count: vault.professors.length, icon: Users },
@@ -930,6 +965,10 @@ export default function PhdVaultPage() {
               <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
                 {activeTab === "highlights"
                   ? "Ph.D. Applications & Outreach"
+                  : activeTab === "calendar"
+                    ? "M.Tech & Academic Calendar (2027)"
+                    : activeTab === "career"
+                      ? "Career Plan & Part-Time Ph.D. Matrix"
                   : activeTab === "ugc_net"
                     ? "UGC-NET & JRF Tracker"
                     : activeTab === "gate"
@@ -1034,9 +1073,11 @@ export default function PhdVaultPage() {
           {/* Mobile Page Navigation (since sidebar is desktop-only) */}
           <nav className="flex lg:hidden items-center gap-2 overflow-x-auto pb-1 print:hidden">
             {[
+              { id: "highlights", label: `Dashboard (${visibleActiveLeads.length})` },
+              { id: "calendar", label: "M.Tech Calendar" },
+              { id: "career", label: "Career & PT" },
               { id: "ugc_net", label: "UGC-NET" },
               { id: "gate", label: "GATE 2027" },
-              { id: "highlights", label: `Ph.D. (${visibleActiveLeads.length})` },
               { id: "directory", label: `All Profiles (${vault.professors.length + (vault.partTimeProfessors?.length ?? 0)})` },
               { id: "institutes", label: `Institutes (${vault.institutes.length})` },
               { id: "professors", label: `Full-Time (${vault.professors.length})` },
@@ -1066,6 +1107,47 @@ export default function PhdVaultPage() {
               </button>
             ))}
           </nav>
+
+          {/* Upcoming Schedule Strip (Dashboard Only) */}
+          {activeTab === "highlights" && (
+            <section
+              className={`rounded-xl border p-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between ${
+                dark
+                  ? "border-orange-500/25 bg-gradient-to-r from-orange-950/30 via-slate-900/60 to-emerald-950/25"
+                  : "border-orange-200/80 bg-gradient-to-r from-orange-50/80 via-white to-emerald-50/70 shadow-xs"
+              }`}
+            >
+              <div className="space-y-1 min-w-0">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">
+                  Upcoming January 2027 Highlights
+                </div>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
+                  <span><strong>Jan 6 (9 AM):</strong> IIT KGP <em>TribeEyeAI</em></span>
+                  <span><strong>Jan 7 (11 AM):</strong> IIT Roorkee — Dr. Jagnyashini (<a href="https://meet.google.com/fwd-ftwv-ypg" target="_blank" rel="noreferrer" className="underline text-emerald-600 dark:text-emerald-400">Meet</a>)</span>
+                  <span><strong>Jan 9 (10 AM):</strong> TiHAN IIT Hyderabad</span>
+                  <span><strong>Jan 31:</strong> SMU Ph.D. &amp; Google Pre-Doc</span>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <Button
+                  size="sm"
+                  onClick={() => setActiveTab("calendar")}
+                  className="bg-orange-600 hover:bg-orange-500 text-white text-xs h-8"
+                >
+                  <Calendar className="h-3.5 w-3.5 mr-1.5" />
+                  M.Tech Calendar
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setActiveTab("career")}
+                  className="text-xs h-8"
+                >
+                  Career &amp; PT Matrix
+                </Button>
+              </div>
+            </section>
+          )}
 
           {/* 4 KPI Summary Cards (Dashboard Page Only) */}
           {activeTab === "highlights" && stats && (
@@ -2094,6 +2176,12 @@ export default function PhdVaultPage() {
 
         {/* TAB 8: UGC-NET */}
         {activeTab === "ugc_net" && <UgcNetSection />}
+
+        {/* TAB 9: M.Tech & Academic Calendar */}
+        {activeTab === "calendar" && <MtechCalendarSection dark={dark} />}
+
+        {/* TAB 10: Career Plan & Part-Time Ph.D. Matrix */}
+        {activeTab === "career" && <CareerPlanSection />}
         </div>
       </main>
 
