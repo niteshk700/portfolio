@@ -806,7 +806,7 @@ export default function PhdVaultPage() {
           </div>
           {[
             { id: "highlights", label: "Dashboard", count: visibleActiveLeads.length, icon: LayoutDashboard },
-            { id: "calendar", label: "M.Tech Calendar", count: "Jan–Jun", icon: Calendar },
+            { id: "calendar", label: "M.Tech Calendar", count: "Jan–Oct", icon: Calendar },
             { id: "career", label: "Career & PT Matrix", count: "6 Inst", icon: Briefcase },
           ].map((item) => {
             const Icon = item.icon;

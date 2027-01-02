@@ -153,6 +153,42 @@ const EVENTS: VaultCalendarEvent[] = [
     location: "R.D. Engineering College / NITRA",
     notes: "Target final CGPA >= 7.5 (unlocks IIIT-Delhi cutoff). Request formal written AP offer + signed NOC on official letterhead.",
   },
+  {
+    id: "ielts-book-may",
+    date: "2027-05-01",
+    title: "Book IELTS Academic & Finalize DAAD Proposal",
+    category: "deadline",
+    gcalUrl:
+      "https://www.google.com/calendar/event?eid=NmdhdjM5ZzZsYWxsY2l1ZzI4bG5ic3Examsgbml0ZXNoa3VtYXIuZ2twQG0",
+    notes: "Book IELTS Academic (Computer) for mid–late June 2027. Finalize 3–5 page TinyML/Edge AI research proposal for DAAD Germany (Zenodo survey + IEEE Paper 2845).",
+  },
+  {
+    id: "ielts-daad-jun",
+    date: "2027-06-20",
+    title: "IELTS Academic Exam (7.0–7.5+) & DAAD Portal",
+    category: "deadline",
+    gcalUrl:
+      "https://www.google.com/calendar/event?eid=dm5pMmZyM210aDQxazZjNGxlOWUzcnViMm8gbml0ZXNoa3VtYXIuZ2twQG0",
+    notes: "Target Overall 7.0–7.5+ (no band < 6.5). Check DAAD Doctoral Grant portal opening (daad.de) and email shortlisted German supervisors (TUM, KIT, TU Dresden, Ruhr Bochum, Max Planck / Fraunhofer).",
+  },
+  {
+    id: "aps-daad-jul",
+    date: "2027-07-01",
+    title: "Apply APS India & Get DAAD Supervisor Letter",
+    category: "deadline",
+    gcalUrl:
+      "https://www.google.com/calendar/event?eid=dWNobDE5OGNrOHMwbjRyODlqcTE5M29yYWsgbml0ZXNoa3VtYXIuZ2twQG0",
+    notes: "Apply for APS India Certificate (mandatory for German visa) once M.Tech final transcripts/provisional degree are ready. Secure official Supervisor Confirmation Letter + 2–3 LORs.",
+  },
+  {
+    id: "daad-submit-oct",
+    date: "2027-10-15",
+    title: "DAAD Doctoral Research Grant (Germany) Deadline",
+    category: "deadline",
+    gcalUrl:
+      "https://www.google.com/calendar/event?eid=OTM4ZGtjNWlibDR1YjRqZ2UybHNkczVxc2sgbml0ZXNoa3VtYXIuZ2twQG0",
+    notes: "Target submission (verify exact Oct 2027 date on daad.de; 2027 cycle closed Oct 21, 2026). €1,400/mo tax-free + insurance + travel allowance. Also track TV-L E13 salaried Ph.D. jobs.",
+  },
 ];
 
 const MONTHS = [
@@ -162,6 +198,10 @@ const MONTHS = [
   { year: 2027, month: 3, label: "April 2027" },
   { year: 2027, month: 4, label: "May 2027" },
   { year: 2027, month: 5, label: "June 2027" },
+  { year: 2027, month: 6, label: "July 2027" },
+  { year: 2027, month: 7, label: "August 2027" },
+  { year: 2027, month: 8, label: "September 2027" },
+  { year: 2027, month: 9, label: "October 2027" },
 ];
 
 const CAT_META: Record<
@@ -356,7 +396,7 @@ export function MtechCalendarSection({ dark }: { dark: boolean }) {
                   return <div key={`empty-${idx}`} className="min-h-[70px] sm:min-h-[82px] rounded-lg bg-muted/20" />;
                 }
                 const dayEvents = filteredEvents.filter((e) => e.date === cell.dateStr);
-                const isToday = cell.dateStr === "2027-01-01";
+                const isToday = cell.dateStr === "2027-01-02";
                 return (
                   <div
                     key={cell.dateStr}
